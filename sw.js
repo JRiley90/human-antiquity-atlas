@@ -1,4 +1,4 @@
-/* Atlas offline shell — lane6-v335 template.
+/* Atlas offline shell — lane6-v336 template.
    patch.py stamps BUILD and SHELL_CORE from index.html so build id and
    fix-layer filename can never drift from the shipped page.
    CORE (boot shell + core index) is precached. Lazy doors (map/lab/
@@ -9,9 +9,9 @@
    Navigations: network raced against 3.5s, then cached shell.
    .pack archive shards: network-only, honest 504 offline.
    Big data shards are never runtime-cached (byte quota); core index is.
-   Hi-res files the user actually zoomed to (Wikimedia) are kept, capped,
+   Hi-res files the user actually zoomed to are kept, capped,
    so a plate sharpened online still sharpens offline. */
-var BUILD = "v4.80.0-v335";
+var BUILD = "v4.81.0-v336";
 var SHELL_CACHE = "atlas-shell-" + BUILD;
 var RUNTIME_CACHE = "atlas-runtime-" + BUILD;
 var IMAGE_CACHE = "atlas-images-" + BUILD;
@@ -19,15 +19,15 @@ var HIRES_CACHE = "atlas-hires-" + BUILD;
 var SHELL_CORE = [
   "./",
   "index.html",
-  "assets/data/atlas-core-index.json?v=v4.80.0-v335",
-  "assets/app.js?v=v4.80.0-v335",
-  "assets/critic25.js?v=v4.80.0-v335",
-  "assets/verified313.js?v=v4.80.0-v335",
-  "assets/inspect-all.js?v=v4.80.0-v335",
-  "assets/best326.js?v=v4.80.0-v335",
-  "assets/lane5.js?v=v4.80.0-v335",
-  "assets/image-first-home.js?v=v4.80.0-v335",
-  "assets/v335-fix.js?v=v4.80.0-v335",
+  "assets/data/atlas-core-index.json?v=v4.81.0-v336",
+  "assets/app.js?v=v4.81.0-v336",
+  "assets/critic25.js?v=v4.81.0-v336",
+  "assets/verified313.js?v=v4.81.0-v336",
+  "assets/inspect-all.js?v=v4.81.0-v336",
+  "assets/best326.js?v=v4.81.0-v336",
+  "assets/lane5.js?v=v4.81.0-v336",
+  "assets/image-first-home.js?v=v4.81.0-v336",
+  "assets/v336-fix.js?v=v4.81.0-v336",
   "assets/logo-mark.webp",
   "icon.webp"
 ];
@@ -69,15 +69,20 @@ self.addEventListener("message", function (e) {
   if (!e.data || e.data.type !== "ATLAS_SHELL_STATUS") return;
   var port = e.ports && e.ports[0];
   caches.open(SHELL_CACHE).then(function (c) { return c.keys(); }).then(function (ks) {
-    var have = {};
-    ks.forEach(function (r) {
+    /* lane6-v336: match the full path suffix, never the basename —
+       a cached assets/lab.js must not count as assets/app.js saved. */
+    var have = ks.map(function (r) {
       var u = new URL(r.url);
-      have[u.pathname.replace(/^\//, "") + u.search] = 1;
-      have[u.pathname.split("/").pop() + u.search] = 1;
+      return u.pathname + u.search;
     });
     var missing = SHELL_CORE.filter(function (u) {
       var clean = u.replace(/^\.\//, "");
-      return !have[clean] && !have[clean.split("/").pop()];
+      if (clean === "" || clean === "index.html") {
+        return !have.some(function (h) { return /(^|\/)index\.html(\?|$)/.test(h) || /\/$/.test(h); });
+      }
+      return !have.some(function (h) {
+        return h === "/" + clean || h.slice(-(clean.length + 1)) === "/" + clean;
+      });
     });
     var msg = { type: "ATLAS_SHELL_STATUS", build: BUILD,
       saved: SHELL_CORE.length - missing.length,
@@ -93,11 +98,18 @@ function trim(cacheName) {
   var cap = CAPS[cacheName] || { entries: 30, bytes: 12 * 1024 * 1024 };
   return caches.open(cacheName).then(function (c) {
     return c.keys().then(function (ks) {
+      /* lane6-v336: sizes from content-length headers first. The old
+         trim cloned and measured EVERY cached blob on every put —
+         with a 64 MB hi-res cache that re-read megabytes to store
+         one file. Blob measurement is now only the fallback for
+         headerless entries when the entry cap is already exceeded. */
+      var overEntries = ks.length > cap.entries;
       var sizes = ks.map(function (k) {
         return c.match(k).then(function (r) {
           if (!r) return 0;
           var len = Number(r.headers.get("content-length")) || 0;
-          return len || r.clone().blob().then(function (b) { return b.size; }).catch(function () { return 0; });
+          if (len || !overEntries) return len;
+          return r.clone().blob().then(function (b) { return b.size; }).catch(function () { return 0; });
         }).catch(function () { return 0; });
       });
       return Promise.all(sizes).then(function (sz) {
@@ -129,12 +141,16 @@ self.addEventListener("fetch", function (e) {
   var u;
   try { u = new URL(e.request.url); } catch (err) { return; }
 
-  /* Cross-origin hi-res (Wikimedia serves CORS *): keep only files the
-     user actually fetched for zoom/loupe, capped — offline zoom then
-     still uses the original, not the bundled thumbnail. Everything
-     else cross-origin passes through untouched. */
+  /* Cross-origin hi-res: keep only files the user actually fetched
+     for zoom/loupe, capped — offline zoom then still uses the
+     original, not the bundled thumbnail. Wikimedia serves CORS *;
+     Met originals are attempted the same way and only cached when
+     the response is a readable CORS response (opaque responses are
+     never stored: they carry huge quota padding and cannot be
+     verified). Everything else cross-origin passes through. */
   if (u.origin !== location.origin) {
-    if (!/(^|\.)wikimedia\.org$/.test(u.hostname)) return;
+    if (!/(^|\.)wikimedia\.org$/.test(u.hostname)
+        && u.hostname !== "images.metmuseum.org") return;
     e.respondWith(
       caches.match(e.request, { cacheName: HIRES_CACHE }).then(function (cached) {
         if (cached) return cached;

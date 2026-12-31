@@ -17,7 +17,7 @@ window.__atlasSentinel=false;
 window.__atlasPrevNameBooting=false;
 try{ window.__atlasPrevNameBooting = (window.__atlasBootMark==="ATLAS_BOOTING") || String(window.name||"").indexOf("ATLAS_SENTINEL:")===0; }catch(e){}
 
-window.__ATLAS_BUILD_ID="v4.80.0-v335";
+window.__ATLAS_BUILD_ID="v4.81.0-v336";
 
 window.__atlasPerf={bootStart:Date.now(),readyMs:null,lcpMs:null,cls:0,longTasks:0,longTaskMs:0,routes:{},searchMs:null,mapMountMs:null};
 try{
@@ -189,8 +189,8 @@ window.__atlasWatchdog=(function(){
 <!-- Clunky/slow fix: core index and app script download in parallel
      with first paint instead of sequentially after it. URLs must match
      the boot loader's ?v= build id exactly or the preload is wasted. -->
-<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.80.0-v335" crossorigin="anonymous" />
-<link rel="preload" as="script" href="assets/app.js?v=v4.80.0-v335" />
+<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.81.0-v336" crossorigin="anonymous" />
+<link rel="preload" as="script" href="assets/app.js?v=v4.81.0-v336" />
 <!-- review: no webfonts — system font stacks only. -->
 <!-- Leaflet stylesheets are NOT loaded here (review): render-blocking CSS in
      the head delays the boot splash's first paint, and the map is now lazy —
@@ -2542,9 +2542,60 @@ document.documentElement.style.setProperty("--vvh",h+"px");}catch(e){}}
 set();if(window.visualViewport){window.visualViewport.addEventListener("resize",set);
 window.visualViewport.addEventListener("scroll",set);}window.addEventListener("orientationchange",set);})();
 </script>
+<style id="lane6-v336">
+/* lane6-v336 CLS reserve: the image-first shell and the newly-added
+   section are static in index.html now; these min-heights (measured
+   on the v335 package at 360/390/430/768/1280 widths) hold their
+   final box from the first frame so late card/photo mounts grow
+   inside the reserve instead of pushing the hero thousands of px.
+   Over-reserve leaves a small gap; under-reserve re-creates the
+   shift, so values sit at/above the measured final heights.
+   content-visibility is deliberately NOT used (Round 55: blank rows
+   on fast phone scroll). */
+#image-first-home{min-height:1580px}
+#image-first-home #hero-photo,.lane6-photo-reserve{min-height:940px!important}
+".lane6-photo-reserve{margin:0;background:linear-gradient(145deg,#2a2115,#171410)}
+/* fillHeroPhoto hides the figure when the deck is not ready yet;
+   inside the shell that collapsed the reserve and shifted controls
+   by the full photo height when it unhid. Text mode still hides. */
+body:not(.textmode) #image-first-home #hero-photo[hidden]{display:flex!important}
+#v330-new[data-lane6-placeholder]{min-height:calc(13900px - 17.5vw)}
+.lane6-home-loading{margin:0;padding:18px 6px;font-weight:600}
+@media(max-width:640px){
+ #image-first-home #hero-photo figcaption{min-height:400px}
+}
+@media(min-width:641px) and (max-width:899px){
+ #image-first-home{min-height:1600px}
+ #image-first-home #hero-photo,.lane6-photo-reserve{min-height:1000px!important}
+ #v330-new[data-lane6-placeholder]{min-height:5600px}
+}
+@media(min-width:900px){
+ #image-first-home{min-height:1000px}
+ #image-first-home #hero-photo,.lane6-photo-reserve{min-height:980px!important}
+ #v330-new[data-lane6-placeholder]{min-height:5300px}
+}
+/* Large text grows every card: reserve more, growth stays in-box. */
+html.large-text #image-first-home{min-height:1900px}
+@media(min-width:900px){html.large-text #image-first-home{min-height:1200px}}
+</style>
+<script>
+/* lane6-v336: if a home layer fails to fill its static shell, collapse
+   the reserve instead of leaving a multi-thousand-px blank. */
+setTimeout(function(){
+ ["image-first-home","v330-new"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el&&el.hasAttribute("data-lane6-placeholder")){
+   el.removeAttribute("data-lane6-placeholder");
+   el.style.minHeight="0";
+   var p=el.querySelector("[role=status]");
+   if(p)p.textContent="This part of the Atlas did not load — everything below still works.";
+  }
+ });
+},12000);
+</script>
 </head>
 <body>
-<noscript><div style="padding:24px;font-family:Georgia,serif;max-width:640px;margin:0 auto"><h1>The Ancient History Cyclopedia Atlas</h1><p>This atlas needs JavaScript to show its 2,084 records, photographs and maps. Please enable JavaScript, or use a browser with JavaScript turned on — nothing else is required and no account is needed.</p></div></noscript>
+<noscript><div style="padding:24px;font-family:Georgia,serif;max-width:640px;margin:0 auto"><h1>The Ancient History Cyclopedia Atlas</h1><p>This atlas needs JavaScript to show its 2,099 records, photographs and maps. Please enable JavaScript, or use a browser with JavaScript turned on — nothing else is required and no account is needed.</p></div></noscript>
 <a class="skip-link" href="#main">Skip to Atlas content</a>
 <div class="boot-veil" id="boot-veil" role="status" aria-live="polite">
   <div class="boot-card">
@@ -2590,6 +2641,8 @@ window.visualViewport.addEventListener("scroll",set);}window.addEventListener("o
 </header>
 <main class="wrap" id="main" tabindex="-1">
   <section id="view-explore">
+    <section id="image-first-home" aria-label="Start with a photograph, today's discovery and search" data-lane6-placeholder="1"><figure class="lane6-photo-reserve" aria-hidden="true"></figure><div class="ifh-controls"><p class="lane6-home-loading" role="status">Loading today&rsquo;s photograph and ways in&hellip;</p></div></section>
+    <section id="v330-new" aria-label="Newly added records" data-lane6-placeholder="1"><h2>Newly added records</h2><p style="margin:0;font-size:14px" role="status">Loading the newly added records&hellip;</p></section>
     <div class="hero">
       <div>
         <div class="hero-crest"><img class="hero-mark" src="assets/logo-mark.webp" alt="The Ancient History Cyclopedia Atlas — cast-bronze world disc" width="192" height="192" fetchpriority="high" decoding="async"><div class="hero-words"><div class="hero-line1">THE ANCIENT HISTORY</div><div class="hero-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="hero-tag">EVIDENCE-BASED ARCHAEOLOGICAL ARCHIVE</div></div></div>
@@ -2597,7 +2650,7 @@ window.visualViewport.addEventListener("scroll",set);}window.addEventListener("o
         <p class="lede">Human antiquity, claim by claim — each with its evidence grade and a traceable source. Nothing is fact because an AI says so.</p>
         <div class="hero-rule"></div>
         <div class="rule"><strong>The rule of this Atlas:</strong> each record separates what was physically discovered, how it was dated, what researchers infer, what remains uncertain, and what is disputed — claim by claim, each with its classification and sources open for inspection.</div>
-        <div class="hero-search-row"><button class="hero-search-door" id="hero-search-door" type="button">Search 2,084 records — try Göbekli Tepe, Gilgamesh, Ledi-Geraru…</button><button class="hero-large-text" id="large-text-toggle" type="button" aria-pressed="false">Large text</button></div>
+        <div class="hero-search-row"><button class="hero-search-door" id="hero-search-door" type="button">Search 2,099 records — try Göbekli Tepe, Gilgamesh, Ledi-Geraru…</button><button class="hero-large-text" id="large-text-toggle" type="button" aria-pressed="false">Large text</button></div>
         <div class="hero-cta" role="group" aria-label="Start exploring">
           <button class="cta-primary cta-reader" id="cta-reader">Read ancient texts in English →</button>
           <button class="cta-btn" id="cta-tour">Start an expedition →</button>
@@ -3058,8 +3111,8 @@ window.visualViewport.addEventListener("scroll",set);}window.addEventListener("o
     <div class="foot-lockup"><img class="brand-mark" src="assets/logo-mark.webp" alt="" width="160" height="160"><span class="brand-words"><span class="brand-line1">THE ANCIENT HISTORY</span><span class="brand-line2">CYCLOPEDIA ATLAS</span><span class="tick-rule" aria-hidden="true"></span></span></div>
     <p class="foot-tag">The evidence is the authority — an evidence-based archaeological archive in which every claim carries its own evidence classification and a traceable source.</p>
     <p>An evidence-based atlas of the ancient world. This collection was checked against cited sources (whether each source was opened is not recorded); background references are labelled and never counted for any grade — background-only claims are quarantined with their confidence grade withdrawn, and Established requires at least two counted sources. Records carry claim-level evidence classifications; retracted material remains visible, clearly quarantined, so the correction is part of the record.</p>
-    <p class="foot-meta"><span id="foot-pack">Data pack v4.36.0 · 2,084 records (2,038 main collection + 46 newly added) · 23,454 claims in the main collection (+258 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</span><br>
-    <span id="foot-build">Build v4.80.0-v335</span><br>
+    <p class="foot-meta"><span id="foot-pack">Data pack v4.36.0 · 2,099 records (2,038 main collection + 61 newly added) · 23,454 claims in the main collection (+333 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</span><br>
+    <span id="foot-build">Build v4.81.0-v336</span><br>
     Photographs are reproduced under the licences shown beside each image. Map coastlines and rivers drawn from Natural Earth (public domain); timeline periods from PeriodO (CC0). Ancient texts via Perseus, CDLI/ORACC/ePSD2 and the Bible translations named in the reader (including the World English Bible, WEB); the flat map is drawn with Leaflet. One generic picture credit remains — the Shanidar photograph, whose source names no author; every other incomplete credit is labelled incomplete beside its image.<br>
     Produced by The Ancient History Cyclopedia Atlas research programme — architecture, research operations and AI-assisted checking inside this project, not independently reviewed.</p>
   </div>
@@ -3068,7 +3121,7 @@ window.visualViewport.addEventListener("scroll",set);}window.addEventListener("o
   <div class="insp-scrim" id="charter-scrim"></div>
   <div class="insp-panel charter-panel">
     <div class="insp-head charter-head"><button class="insp-close" id="charter-close">Close ✕</button></div>
-    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">2,084 records (2,038 main collection + 46 newly added) · 23,454 claims in the main collection (+258 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</div></div></div>
+    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">2,099 records (2,038 main collection + 61 newly added) · 23,454 claims in the main collection (+333 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</div></div></div>
     <p class="coll-tag">The rules of this Atlas</p>
     <h3>Evidence Charter &amp; Gates</h3>
     <p style="color:var(--ink2)">Nothing in The Ancient History Cyclopedia Atlas is promoted to historical fact because an AI says so. Every claim carries one of eight evidence classifications, assigned by the AI-assisted pipeline, AI-assisted and checked inside the same project. Review status: AI-audited, not peer-reviewed. No independent scholar has refereed this collection. Screenshot/interface audits check that screens follow the Atlas's own labelling rules and that totals reconcile; they do not validate the claim grades. Expert or independent review, if it ever happens, will be listed here with who reviewed what, and when.</p>
@@ -3120,7 +3173,7 @@ window.visualViewport.addEventListener("scroll",set);}window.addEventListener("o
     <section class="charter-tabpanel" id="cpanel-health" data-cpanel="health" role="tabpanel" aria-labelledby="ctab-health" hidden>
     <h4>System health</h4>
     <p style="color:var(--ink2)">On every visit the Atlas runs a self-test after it opens: it re-counts the data pack, checks that every claim links to a source ID in the pack (whether each source was opened is not recorded), that every relationship points at a real record, that undeciphered scripts stay locked, and that the map rendered cleanly. The results appear here — nothing is hidden.</p>
-    <p id="sys-health-build" style="color:var(--ink2)">Build v4.80.0-v335</p>
+    <p id="sys-health-build" style="color:var(--ink2)">Build v4.81.0-v336</p>
     <p id="sys-health-summary" style="color:var(--ink2)">Self-test runs a moment after the Atlas opens…</p>
     <dl class="charter-dl" id="sys-health"></dl><p style="color:var(--ink2)">Coverage &amp; quality metrics (derived live, denominators shown, poor numbers included) and the corrections ledger live in the academic layer — loaded on first tap, never at boot.</p><p><button class="backbtn" data-academic="health">Coverage &amp; quality</button> <button class="backbtn" data-academic="corrections">Corrections &amp; report an error</button></p>
     <p style="color:var(--ink2)">Seven plain-language checks are recomputed live on every visit; the evidence checks must read zero, and thin-record debt is shown as a live count, never hidden: no Established claim, dating or relationship resting on a background reference alone; no background-only claim carrying a confidence grade (1,589 quarantined, status retained where disputed/retracted/superseded); no single-source Established claim; records with fewer than twenty-five claims are counted live (swarm v308 thin records are labelled in their dossiers and queued for deepening, never padded); no record resting on a single cited source; no text without its catalogue details; and no picture with an incomplete licence or credit. The live counts are in the list above. Part of the library is counted in the totals but not yet cited by a claim — that is disclosed, not hidden, and the Sources library shows what each source is cited by.</p>
@@ -3132,7 +3185,7 @@ window.visualViewport.addEventListener("scroll",set);}window.addEventListener("o
     <p><span class="prefrow"><button class="backbtn" id="dg-safe">Safe Mode preview</button><button class="backbtn" id="dg-data">Corrupt-data test</button><button class="backbtn" id="dg-squeeze">Squeezed-map test</button></span></p>
     <p id="dg-status" style="color:var(--ink2)"></p>
     </section>
-    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,084. Expert-reviewed: 0 of 2,084.</p>
+    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,099. Expert-reviewed: 0 of 2,099.</p>
   </div>
 </div>
 <nav class="bottomnav" aria-label="Atlas sections">
@@ -3221,10 +3274,10 @@ window.visualViewport.addEventListener("scroll",set);}window.addEventListener("o
       window.__atlasEarlyQueue.push({type:"expedition",ids:x.ids.slice(),name:x.name});
       armStallWatch();
       var t=document.getElementById("tour");
-      if(t){t.innerHTML='<div class="tour-head"><div><span class="tour-step">Expedition</span><h3 tabindex="-1">Opening '+esc(x.name)+'\u2026</h3></div><button class="insp-close" id="tour-exit">Close \u2715</button></div><p class="tour-opening">Loading the evidence library \u2014 your expedition starts at stop 1 of '+x.ids.length+' as soon as it lands.</p>';}
+      if(t){t.innerHTML='<div class="tour-head"><div><span class="tour-step">Expedition</span><h3 tabindex="-1">Opening '+esc(x.name)+'\u2026</h3></div><button class="insp-close" id="tour-exit-early">Close \u2715</button></div><p class="tour-opening">Loading the evidence library \u2014 your expedition starts at stop 1 of '+x.ids.length+' as soon as it lands.</p>';}
       return;
     }
-    if(el.closest("#tour-exit")){var _t=document.getElementById("tour");if(_t&&(_t.querySelector("[data-early-exp]")||_t.querySelector(".tour-opening"))){e.preventDefault();e.stopPropagation();window.__atlasEarlyQueue=(window.__atlasEarlyQueue||[]).filter(function(a){return a.type!=="expedition";});closeChooser();return;}}
+    if(el.closest("#tour-exit,#tour-exit-early")){var _t=document.getElementById("tour");if(_t&&(_t.querySelector("[data-early-exp]")||_t.querySelector(".tour-opening"))){e.preventDefault();e.stopPropagation();window.__atlasEarlyQueue=(window.__atlasEarlyQueue||[]).filter(function(a){return a.type!=="expedition";});closeChooser();return;}}
     if(el.closest("#cta-tour")){e.preventDefault();e.stopPropagation();openChooser();return;}
     if(window.__atlasControlsReady)return;
     /* Boot veil recovery controls work on their own handlers. */
@@ -3461,7 +3514,13 @@ function mergeRecordDetail(stub, detail) {
        alternate names, materials and media_min merge after first paint;
        boot-parsed gzip stays within the 500,000 budget, nothing dropped. */
     window.__atlasCoreDetailReady=new Promise(function(res){
-      setTimeout(function(){
+      /* lane6-v336: summaries/media_min merge at idle (2.5s cap), not
+         600ms after core parse in the middle of first paint; Data
+         Saver / slow connections wait longer — cards already paint
+         from core stubs and re-render when detail lands. */
+      var _cdConn=navigator.connection;
+      var _cdWait=(_cdConn&&(_cdConn.saveData||_cdConn.effectiveType==="slow-2g"||_cdConn.effectiveType==="2g"))?6000:2500;
+      var _cdGo=function(){
         fetchText("assets/data/atlas-core-detail.json?v="+window.__ATLAS_BUILD_ID).then(function(txt){
           try{
             var det=JSON.parse(txt);
@@ -3479,7 +3538,9 @@ function mergeRecordDetail(stub, detail) {
           }catch(e){ window.__ATLAS_CORE_DETAIL={error:String(e&&e.message||e)}; }
           res(window.__ATLAS_CORE_DETAIL);
         },function(err){ shardPlaque("core-detail","record summary file",err,function(){ location.reload(); return new Promise(function(){}); }); res(null); });
-      },600);
+      };
+      if(window.requestIdleCallback) requestIdleCallback(_cdGo,{timeout:_cdWait});
+      else setTimeout(_cdGo,600);
     });
     var collState={}, collPromise={};
     function ensureCollection(coll){
@@ -3843,8 +3904,8 @@ function mergeRecordDetail(stub, detail) {
   window.__atlasExpandedWatchdog=watchdog;
 })();
 </script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.80.0-v335"></script><script defer src="assets/verified313.js?v=v4.80.0-v335"></script><script defer src="assets/inspect-all.js?v=v4.80.0-v335"></script><script defer src="assets/best326.js?v=v4.80.0-v335"></script><script defer src="assets/lane5.js?v=v4.80.0-v335"></script><script defer src="assets/image-first-home.js?v=v4.80.0-v335"></script>
-<script defer src="assets/v335-fix.js?v=v4.80.0-v335"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.81.0-v336"></script><script defer src="assets/verified313.js?v=v4.81.0-v336"></script><script defer src="assets/inspect-all.js?v=v4.81.0-v336"></script><script defer src="assets/best326.js?v=v4.81.0-v336"></script><script defer src="assets/lane5.js?v=v4.81.0-v336"></script><script defer src="assets/image-first-home.js?v=v4.81.0-v336"></script>
+<script defer src="assets/v336-fix.js?v=v4.81.0-v336"></script>
 <script>
 /* v318: home search door delegates to existing search; large-text toggle persists. */
 (function(){var d=document.getElementById("hero-search-door");if(d)d.addEventListener("click",function(){var t=document.getElementById("top-search")||document.getElementById("fb-search");if(t)t.click();});

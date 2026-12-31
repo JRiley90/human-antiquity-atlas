@@ -451,7 +451,11 @@
     if(!targets.length) return;
     function go(){ if(window.__atlasEnsureMedia&&!window.__atlasMediaReady) window.__atlasEnsureMedia().then(fillFeatured,fillFeatured); else fillFeatured(); }
     if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){io.disconnect();go();} },{rootMargin:"600px"}); targets.forEach(function(t){io.observe(t);}); }
-    else go(); setTimeout(go,2500); window.addEventListener("scroll",function onScroll(){ if(featuredDone){window.removeEventListener("scroll",onScroll);return;} go(); },{passive:true});
+    else go();
+    /* lane6-v336: no unconditional timer/scroll go() — on a record
+       deep link Explore is hidden and the timer fetched the 874 KB
+       media shard for a strip nobody could see. The IO above fires
+       when the hero/strip actually approach the viewport. */
   }
   window.__atlasInspectAll = { decorate: decorate, openFor: openFor, isContent: isContent,
     resolveItem: resolveItem, galleryItems: galleryItems };

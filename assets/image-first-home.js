@@ -63,7 +63,11 @@ function ensureShell(){
 
 function movePhoto(){
  var photo=document.getElementById("hero-photo");
- if(photo&&photo.parentNode!==shell)shell.insertBefore(photo,controls);
+ /* lane6-v336: swap the static photo reserve for the real figure in
+    the same box — inserting before controls pushed them 940px. */
+ var reserve=shell&&shell.querySelector(".lane6-photo-reserve");
+ if(photo&&reserve&&photo.parentNode!==shell)reserve.replaceWith(photo);
+ else if(photo&&photo.parentNode!==shell)shell.insertBefore(photo,controls);
  var note=shell&&shell.querySelector(".hcar-count-note");
  if(note&&!note.closest(".ifh-count")){
   var details=document.createElement("details");
@@ -89,6 +93,13 @@ function tidyVerified(card){
 function merge(){
  queued=false;
  if(!ensureShell())return;
+ /* lane6-v336: static shell from index.html — drop the loading line
+    once the real surfaces start landing in it. */
+ if(shell.hasAttribute("data-lane6-placeholder")){
+  shell.removeAttribute("data-lane6-placeholder");
+  var loading=shell.querySelector(".lane6-home-loading");
+  if(loading)loading.remove();
+ }
  movePhoto();
  ["b326-card-home","c25-strip","v313-card"].forEach(function(id){
   var card=document.getElementById(id);
