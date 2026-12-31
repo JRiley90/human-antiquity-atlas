@@ -1,4 +1,6 @@
-# Ancient History Cyclopedia Atlas v338 (v4.83.0-v338, data pack v4.36.0)
+# Ancient History Cyclopedia Atlas v339 (v4.84.0-v339, data pack v4.36.0)
+
+v339 (31 Dec 2026, private, NOT published): benchmark-gap round, 20 lanes. 2,133 records total (2,038 main collection + 95 newly added, 509 newly-added claims, 55 exact photographs, 40 honest plates). Findability: robots.txt, sitemap.xml (7 real URLs), 6 static wing landing pages listing all 2,133 records, canonical/OG/JSON-LD, Atom feed.xml. Featured deck curated 1,234 -> 96 of 1,608 shown main photographs (Plate Room unchanged). 25 Met Museum CC0 exact photographs added (23 main photoless + 2 newly added; newly added now 55 exact images / 40 honest plates; main counted media 1,678 = 1,608 shown + 68 suppressed + 1 withheld + 1 NC not displayed). 105 reviewed Pleiades pins (CC BY 3.0 representative points; core pinned 575 -> 680, total plotted 684). Dating labels 95/95 newly added, timeline includes overlay, 24 main spot-dates. Authority renderer (39 links, exact/close labelled), trust/cite/rights, Made-Found-Held, in-brief/FAQ/Basics/2-min Today, facets/type-ahead/entities, Journey Checkpoints/learner state, Close-Looking/boards/notes/share, RSS/.ics/read-aloud, Map&Time duration bands/play/semantic zoom/layers, chronology matrix, accessibility patch, teacher pack, derived Connected links (labelled, not evidence). File consolidation 499 -> 464 zero-loss before additions; final 492 files. Staged with reasons in v339 REPORT: per-record static pages (file ceiling), people entities (no person field), 7 sourced relationship edges (shard parity), dataset licence/contact route (Jake decisions).
 
 v338 (31 Dec 2026, private): 17 new source-opened records via the newly-added overlay (lane2 10 gap cultures + lane3 7 recent discoveries, honest plates), 2,133 records total (2,038 main collection + 95 newly added, 509 newly-added claims, 53 exact photographs or other exact images, 42 honest plates); lane1 62 fact/dating/source ops applied (Sanam span nulled with dating label, URL/DOI canonicalisation; 4 DOI-adds staged pending resolution); lane4 14 further exact lawful photographs bundled into existing photo pack (Gumelnita already photographed, skipped); lane5 Plate Room/Sources shareable-state links folded; lane6 inspector hi-res/offline/keyboard patch; lane7 wing-filter disclosure + hero loading plate + no-blue; lane8 phone-critic P0 patch (search replace-not-merge, first-tap auto-close, modal edges, landscape nav, staging notes stripped). Lane9 authority links verified 39/41 ship-ready, staged not yet rendered. Not published.
 
@@ -31,10 +33,39 @@ v323 private package (31 Dec 2026): v322 + universal image inspection — every 
 
 v320 prototype (31 Dec 2026): v316 base + v317 count/NC-copy fixes + swarm3 integration — 362 new records (lane47 dedupe merge unions, lane48 grade caps, weak/dev/copy-host URLs stripped), B28 35 + B26 7 exact lawful images with caption caveats, design P0 subset (home search door/5-door hierarchy, era-weighted docked map slider, Texts sticky/covers contain, search era chip, claims/sources styling, cyan/teal palette out, working large-text, plate contain + fullscreen caption, lazy paint, dialog bounds, declutter). Prototype only — not published; Jake phone verdict, Gemini audit and GitHub push tap owed.
 
-Counts: assets/data/atlas-manifest.json. NC excluded: NC-SUPPRESSED.md.
+Counts: assets/data/atlas-manifest.json. NC excluded: appendix at end of this README (formerly NC-SUPPRESSED.md, folded v339).
 
 v320 (31 Dec 2026): phone fixes only — epistemic-wing/era rows no longer overflow 20px at 390px (2-column grid, label stacked over count); "What the evidence labels mean" dialog title no longer runs under Close and card clears bottom nav/host bottom padding. Counts unchanged: 2,038 records.
 
 v327 pixel fix (31 Dec 2026): inspector/loupe progressive sharpening — 2,048px rendition paints first, original full-resolution file loads behind and swaps in; IIIF full/max, Met original, Special:FilePath and direct remote originals upgrade; source URLs extracted from credits; sharp rendition preloads at touch-down. Fallback honest: bundled exact file, no invented detail.
 
 v327 benchmark layer (31 Dec 2026): Today in Deep Time daily prediction discovery + gentle streak, five-minute journeys, Meanwhile-elsewhere grouped contemporaries, Near-me (location stays on device), Fading spaced review, offline shell (https). Lawful mechanics benchmark only; no competitor content copied. Counts unchanged: 2,038 records.
+
+---
+
+<!-- lane9 v339: NC-SUPPRESSED.md folded verbatim below -->
+
+# NC-SUPPRESSED — v315
+
+21 CC BY-NC-SA files excluded from public package:
+- `assets/rm-0b478c887476.webp`
+- `assets/rm-0b6e8af5cc5c.webp`
+- `assets/rm-115986617866.webp`
+- `assets/rm-3c9982a7542f.webp`
+- `assets/rm-62f118d07c3b.webp`
+- `assets/rm-785f6eca37e1.webp`
+- `assets/rm-8a03a20d56c8.webp`
+- `assets/rm-96b5e27bd306.webp`
+- `assets/rm-96f361e2ebe9.webp`
+- `assets/rm-986b15e330c5.webp`
+- `assets/rm-99e8d1e7ac4f.webp`
+- `assets/rm-a398d99fa0ba.webp`
+- `assets/rm-aac25a274490.webp`
+- `assets/rm-b4a37ce8438a.webp`
+- `assets/rm-c3120e57d35f.webp`
+- `assets/rm-c97663cb67f8.webp`
+- `assets/rm-d1d0cb6d21e2.webp`
+- `assets/rm-e4dcfd063316.webp`
+- `assets/rm-eba4fe0a9d6c.webp`
+- `assets/rm-f514fdf52fa9.webp`
+- `assets/singa-cranium-fig2-1985.webp`
