@@ -25,14 +25,14 @@ function strip(id,hostId,text,hash){
   d.setAttribute("style","display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;padding:10px 12px;border:1px solid var(--line,#c9b896);border-radius:12px;font-size:14px");
   var s=document.createElement("span");s.textContent=text;s.style.flex="1 1 220px";
   var btn=document.createElement("button");btn.type="button";btn.textContent="Copy link to this view";
-  btn.setAttribute("style","min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer");
+  btn.setAttribute("style","min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--bronze-dim,#8a6d3f);background:var(--bg-surface,#fff8ea);color:var(--ink,#241c12);font:inherit;font-weight:700");
   btn.addEventListener("click",function(){try{history.replaceState(null,"",hash);}catch(e){}copyLink(hash,btn);});
   d.appendChild(s);d.appendChild(btn);
   host.insertBefore(d,host.firstChild);
 }
 function coverage(){
-  strip("lane5-map-coverage","view-map","Coverage, honestly: 575 of 2,038 records have a grounded pin (28%); 388 are both pinned and dated. Unlocated records are never plotted or guessed.","#/map");
-  strip("lane5-timeline-coverage","view-timeline","Coverage, honestly: 1,119 of 2,038 records are dated (55%); 919 undated records are listed separately, never given invented dates.","#/timeline");
+  strip("lane5-map-coverage","view-map","Coverage, honestly: 575 of the 2,047 records in the Atlas are plotted with a grounded pin (28%); 388 of those are both pinned and dated. Records without a single grounded point are never plotted or guessed.","#/map");
+  strip("lane5-timeline-coverage","view-timeline","Coverage, honestly: 1,128 of the 2,047 records in the Atlas are dated (55%), including all 9 newly added records; 919 undated records are listed separately, never given invented dates.","#/timeline");
   strip("lane5-graph-coverage","view-graph","Connections show recorded relationships only. Retracted links are never walked; weak and disputed links stay labelled.","#/graph");
 }
 function recent(){
