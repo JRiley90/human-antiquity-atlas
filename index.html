@@ -17,7 +17,7 @@ window.__atlasSentinel=false;
 window.__atlasPrevNameBooting=false;
 try{ window.__atlasPrevNameBooting = (window.__atlasBootMark==="ATLAS_BOOTING") || String(window.name||"").indexOf("ATLAS_SENTINEL:")===0; }catch(e){}
 
-window.__ATLAS_BUILD_ID="v4.59.0-v313";
+window.__ATLAS_BUILD_ID="v4.60.0-v314";
 
 window.__atlasPerf={bootStart:Date.now(),readyMs:null,lcpMs:null,cls:0,longTasks:0,longTaskMs:0,routes:{},searchMs:null,mapMountMs:null};
 try{
@@ -188,8 +188,8 @@ window.__atlasWatchdog=(function(){
 <!-- Clunky/slow fix: core index and app script download in parallel
      with first paint instead of sequentially after it. URLs must match
      the boot loader's ?v= build id exactly or the preload is wasted. -->
-<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.59.0-v313" crossorigin="anonymous" />
-<link rel="preload" as="script" href="assets/app.js?v=v4.59.0-v313" />
+<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.60.0-v314" crossorigin="anonymous" />
+<link rel="preload" as="script" href="assets/app.js?v=v4.60.0-v314" />
 <!-- review: no webfonts — system font stacks only. -->
 <!-- Leaflet stylesheets are NOT loaded here (review): render-blocking CSS in
      the head delays the boot splash's first paint, and the map is now lazy —
@@ -2946,8 +2946,8 @@ window.__atlasPlain=plain;
     <div class="foot-lockup"><img class="brand-mark" src="assets/logo-mark.webp" alt="" width="160" height="160"><span class="brand-words"><span class="brand-line1">THE ANCIENT HISTORY</span><span class="brand-line2">CYCLOPEDIA ATLAS</span><span class="tick-rule" aria-hidden="true"></span></span></div>
     <p class="foot-tag">The evidence is the authority — an evidence-based archaeological archive in which every claim carries its own evidence classification and a traceable source.</p>
     <p>An evidence-based atlas of the ancient world. This collection was checked against cited sources (whether each source was opened is not recorded); background references are labelled and never counted for any grade — background-only claims are quarantined with their confidence grade withdrawn, and Established requires at least two counted sources. Records carry claim-level evidence classifications; retracted material remains visible, clearly quarantined, so the correction is part of the record.</p>
-    <p class="foot-meta"><span id="foot-pack">Data pack v4.32.0 · 1,684 records · 22,079 claims · 6,439 sources<br>1,785 relationships · 1,615 counted media (1,602 shown on 973 records; 710 photoless honest plates; Madjedbebe withheld)</span><br>
-    <span id="foot-build">Build v4.59.0-v313</span><br>
+    <p class="foot-meta"><span id="foot-pack">Data pack v4.34.0 · 1,683 records · 22,139 claims · 6,446 sources<br>1,785 relationships · 1,615 counted record media = 1,207 core media + 408 record photographs (1,602 shown on 973 records; 709 photoless honest plates; 12 suppressed + Madjedbebe withheld; texts-wing photographs counted separately)</span><br>
+    <span id="foot-build">Build v4.60.0-v314</span><br>
     Photographs are reproduced under the licences shown beside each image. Map coastlines and rivers drawn from Natural Earth (public domain); timeline periods from PeriodO (CC0). Ancient texts via Perseus, CDLI/ORACC/ePSD2 and the Bible translations named in the reader (including the World English Bible, WEB); the flat map is drawn with Leaflet. One generic picture credit remains — the Shanidar photograph, whose source names no author; every other incomplete credit is labelled incomplete beside its image.<br>
     Produced by The Ancient History Cyclopedia Atlas research programme — architecture, research operations and AI-assisted checking inside this project, not independently reviewed.</p>
   </div>
@@ -2956,7 +2956,7 @@ window.__atlasPlain=plain;
   <div class="insp-scrim" id="charter-scrim"></div>
   <div class="insp-panel charter-panel">
     <div class="insp-head charter-head"><button class="insp-close" id="charter-close">Close ✕</button></div>
-    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">1,684 records · 22,079 claims · 6,439 sources<br>1,785 relationships · 1,615 counted media (1,602 shown on 973 records; 710 photoless honest plates; Madjedbebe withheld)</div></div></div>
+    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">1,683 records · 22,139 claims · 6,446 sources<br>1,785 relationships · 1,615 counted record media = 1,207 core media + 408 record photographs (1,602 shown on 973 records; 709 photoless honest plates; 12 suppressed + Madjedbebe withheld; texts-wing photographs counted separately)</div></div></div>
     <p class="coll-tag">The rules of this Atlas</p>
     <h3>Evidence Charter &amp; Gates</h3>
     <p style="color:var(--ink2)">Nothing in The Ancient History Cyclopedia Atlas is promoted to historical fact because an AI says so. Every claim carries one of eight evidence classifications, assigned by the AI-assisted pipeline, AI-assisted and checked inside the same project. Review status: AI-audited, not peer-reviewed. No independent scholar has refereed this collection. Screenshot/interface audits check that screens follow the Atlas's own labelling rules and that totals reconcile; they do not validate the claim grades. Expert or independent review, if it ever happens, will be listed here with who reviewed what, and when.</p>
@@ -3008,7 +3008,7 @@ window.__atlasPlain=plain;
     <section class="charter-tabpanel" id="cpanel-health" data-cpanel="health" role="tabpanel" aria-labelledby="ctab-health" hidden>
     <h4>System health</h4>
     <p style="color:var(--ink2)">On every visit the Atlas runs a self-test after it opens: it re-counts the data pack, checks that every claim links to a source ID in the pack (whether each source was opened is not recorded), that every relationship points at a real record, that undeciphered scripts stay locked, and that the map rendered cleanly. The results appear here — nothing is hidden.</p>
-    <p id="sys-health-build" style="color:var(--ink2)">Build v4.59.0-v313</p>
+    <p id="sys-health-build" style="color:var(--ink2)">Build v4.60.0-v314</p>
     <p id="sys-health-summary" style="color:var(--ink2)">Self-test runs a moment after the Atlas opens…</p>
     <dl class="charter-dl" id="sys-health"></dl><p style="color:var(--ink2)">Coverage &amp; quality metrics (derived live, denominators shown, poor numbers included) and the corrections ledger live in the academic layer — loaded on first tap, never at boot.</p><p><button class="backbtn" data-academic="health">Coverage &amp; quality</button> <button class="backbtn" data-academic="corrections">Corrections &amp; report an error</button></p>
     <p style="color:var(--ink2)">Seven plain-language checks are recomputed live on every visit; the evidence checks must read zero, and thin-record debt is shown as a live count, never hidden: no Established claim, dating or relationship resting on a background reference alone; no background-only claim carrying a confidence grade (1,589 quarantined, status retained where disputed/retracted/superseded); no single-source Established claim; records with fewer than twenty-five claims are counted live (swarm v308 thin records are labelled in their dossiers and queued for deepening, never padded); no record resting on a single cited source; no text without its catalogue details; and no picture with an incomplete licence or credit. The live counts are in the list above. Part of the library is counted in the totals but not yet cited by a claim — that is disclosed, not hidden, and the Sources library shows what each source is cited by.</p>
@@ -3020,7 +3020,7 @@ window.__atlasPlain=plain;
     <p><span class="prefrow"><button class="backbtn" id="dg-safe">Safe Mode preview</button><button class="backbtn" id="dg-data">Corrupt-data test</button><button class="backbtn" id="dg-squeeze">Squeezed-map test</button></span></p>
     <p id="dg-status" style="color:var(--ink2)"></p>
     </section>
-    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 1,684. Expert-reviewed: 0 of 1,684.</p>
+    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 1,683. Expert-reviewed: 0 of 1,683.</p>
   </div>
 </div>
 <nav class="bottomnav" aria-label="Atlas sections">
@@ -3442,7 +3442,7 @@ function mergeRecordDetail(stub, detail) {
        Sources/relationships arrive with the lazy sources shard, so at
        boot their counts-block totals are checked here and re-counted
        live by System Health once that shard lands. */
-    var EXPECT={records:1684,claims:22079,sources:6439,relationships:1785,media:1207,established:1920,ancestry:138,techdev:101,polsuc:78};
+    var EXPECT={records:1683,claims:22139,sources:6446,relationships:1785,media:1207,established:1920,ancestry:138,techdev:101,polsuc:78};
     window.__ATLAS_PARITY={records:stubs.length, claims:claims, sources:core.counts.sources, relationships:core.counts.relationships, media:media, established:established, ancestry:anc, techdev:tech, polsuc:pol, expected:EXPECT};
     window.__ATLAS_PARITY.ok=(stubs.length===EXPECT.records && claims===EXPECT.claims && core.counts.sources===EXPECT.sources && core.counts.relationships===EXPECT.relationships && media===EXPECT.media && established===EXPECT.established && anc===EXPECT.ancestry && tech===EXPECT.techdev && pol===EXPECT.polsuc && stubs.length===core.counts.records && claims===core.counts.claims && media===core.counts.media);
     function allReady(){
@@ -3731,5 +3731,5 @@ function mergeRecordDetail(stub, detail) {
   window.__atlasExpandedWatchdog=watchdog;
 })();
 </script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.59.0-v313"></script><script defer src="assets/verified313.js?v=v4.59.0-v313"></script></body>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.60.0-v314"></script><script defer src="assets/verified313.js?v=v4.60.0-v314"></script></body>
 </html>
