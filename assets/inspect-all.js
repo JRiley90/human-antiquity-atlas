@@ -347,20 +347,22 @@
   var warmed = {};
   document.addEventListener("pointerdown", function (e) {
     down = { x: e.clientX, y: e.clientY, t: Date.now() };
-    /* v325: start the sharp rendition downloading at touch-down, so
-       by the time Jake zooms the better pixels are already there. */
+    /* lane6-v333: warm ONLY the up-to-1,920px rendition at touch-down,
+       so zoom has better pixels ready. The original is never preloaded
+       on spec: it used to download in parallel (competing with the
+       rendition for the same phone bandwidth, and wasted entirely if
+       the tap became a scroll). The inspector fetches the original on
+       zoom/loupe intent. Data Saver skips the warm-up too. */
     try {
+      var conn = navigator.connection;
+      if (conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g")) return;
       var img = e.target && e.target.tagName === "IMG" ? e.target : null;
       if (img && isContent(img) && typeof window.hiResUrlFor === "function") {
         var it = resolveItem(img);
         if (it && it.m && !warmed[it.m.id]) {
           var u = window.hiResUrlFor(it.m, 1920);
           if (u) { warmed[it.m.id] = 1; var pre = new Image();
-            pre.referrerPolicy = "no-referrer"; pre.src = u;
-            /* v329: preload the ORIGINAL behind the rendition too. */
-            var uo = window.hiResUrlFor(it.m, "original");
-            if (uo && uo !== u) { var pre2 = new Image();
-              pre2.referrerPolicy = "no-referrer"; pre2.src = uo; } }
+            pre.referrerPolicy = "no-referrer"; pre.decoding = "async"; pre.src = u; }
         }
       }
     } catch (err) {}
