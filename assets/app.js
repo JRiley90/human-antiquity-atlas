@@ -1045,6 +1045,7 @@ return r.arrayBuffer().then(function(buf){__rpBufs[file]=buf;slice(buf);});}).ca
 if(window.MutationObserver){new MutationObserver(function(){hydrateRecordPhotos(document);}).observe(document.documentElement,{childList:true,subtree:true});}
 function plateHtml(r){
 if(r && RECORD_PHOTOS[r.id] && !window.__atlasTextMode){var _rp=RECORD_PHOTOS[r.id];return '<figure class="card-photo" data-record-photo="exact"><img data-rp="'+esc(r.id)+'" alt="'+esc(_rp[3])+'" loading="lazy" decoding="async"><figcaption><span class="cap">'+esc(_rp[3])+'</span><span class="cmeta"><span>'+esc(_rp[4])+'</span> · <span>'+esc(_rp[5])+' (as recorded)</span></span></figcaption></figure>';}
+if(r && r.id==="jebel-irhoud-contemporary-singa-calvarium-sudan") return '<div class="plate plate-honest" role="note"><span class="plate-reason">A photograph of this record is counted in the Atlas media total but is not displayed here due to non-commercial licence restrictions \u2014 this plate is left blank rather than showing it outside its licence terms.</span></div>';
 if(r && PHOTO_WITHHELD[r.id]) return '<div class="plate plate-withheld" role="note"><span class="plate-withheld-text">'+esc(PHOTO_WITHHELD[r.id])+'</span></div>';
 if(r && PHOTO_PLATE_IDS[r.id]){ ensurePhotoPlates(); var pp=PHOTO_PLATES&&PHOTO_PLATES[r.id];
 return '<div class="plate plate-honest" role="note" data-photo-plate="'+esc(r.id)+'">'+(pp? plateInnerHtml(pp) : '<span class="plate-reason">No photograph with a recorded licence is held for this record yet \u2014 this plate is left blank rather than showing an unchecked or unrelated image.</span>')+'</div>'; }
@@ -1408,10 +1409,11 @@ stubTotal+=(r.media_count||0);
 if(!(r.media_count||0) && RECORD_PHOTOS[r.id]){ stubTotal++; recs++; }
 else if(!(r.media_count||0)) noMedia++;
 else if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]){ withheld+=(r.media_count||0); withheldRecs++; }
+else if(r.id==="jebel-irhoud-contemporary-singa-calvarium-sudan"){ noMedia++; }
 else recs++;
 });
 suppressed=Object.keys(PICTURE_SUPPRESS).length;
-shown=stubTotal-suppressed-withheld;
+shown=stubTotal-suppressed-withheld-1; /* NC Singa counted, not displayed */
 return {shown:shown, records:recs, suppressed:suppressed, withheld:withheld,
 noMedia:noMedia, notShown:RECORDS.length-recs-noMedia, noShown:RECORDS.length-recs};
 }
@@ -2690,7 +2692,7 @@ return '<article class="claim" id="claim-'+esc(d.id)+'" data-claim="'+esc(d.id)+
 /* ---------- record page: hero banner, deep-time strip, related rail ---------- */
 function heroBannerHtml(r){
 var vm=visibleMedia(r);
-if(!vm.length){var _hasRp=(typeof RECORD_PHOTOS!=="undefined" && RECORD_PHOTOS[r.id] && !window.__atlasTextMode); return '<div class="detail-hero plate-hero">'+plateHtml(r)+(_hasRp? '' : (typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]? '<p class="nophoto-note">This record stands on its written evidence and sources below.</p>' : '<p class="nophoto-note">No photograph with recorded licence is held for this record, so none is shown — the Atlas does not substitute a lookalike or an illustration. This record stands on its written evidence and sources below.</p>'))+'</div>';}
+if(!vm.length){var _hasRp=(typeof RECORD_PHOTOS!=="undefined" && RECORD_PHOTOS[r.id] && !window.__atlasTextMode); return '<div class="detail-hero plate-hero">'+plateHtml(r)+(_hasRp? '' : ((typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]) || r.id==="jebel-irhoud-contemporary-singa-calvarium-sudan"? '<p class="nophoto-note">This record stands on its written evidence and sources below.</p>' : '<p class="nophoto-note">No photograph with recorded licence is held for this record, so none is shown — the Atlas does not substitute a lookalike or an illustration. This record stands on its written evidence and sources below.</p>'))+'</div>';}
 var m=vm[0];
 return '<figure class="detail-hero shimmer" id="d-hero" aria-label="'+esc(mediaAlt(m))+'"><div class="d-hero-stage" id="d-hero-stage"'+(vm.length>1?' role="group" aria-label="Specimen image — swipe to view all '+vm.length+' images with recorded licence for this record"':"")+'><img class="fadeimg" id="d-hero-img" '+mediaImgAttrs(m)+' alt="'+esc(mediaAlt(m))+'" loading="eager" fetchpriority="high" decoding="async" /></div>'
 +'<figcaption><span id="d-hero-pill">'+castPillHtml(m)+'</span><p id="d-hero-cap">'+esc(shortCaption(m.caption))+'</p><div class="mrow"><span class="credit" id="d-hero-credit">'+esc(creditLabel(m))+'</span>'+(vm.length>1? '<span class="spec-count" id="d-spec-count">1 / '+vm.length+'</span>' : "")+'<span id="d-hero-lic">'+licBadge(m)+'</span><button type="button" class="inspect-btn" id="d-inspect" aria-label="Inspect this photograph at high resolution">Inspect</button></div></figcaption></figure>';

@@ -65,7 +65,7 @@ function recCard(r){
   '<p><a href="#/record/'+esc(r.id)+'">Open record</a></p><p>External IDs: '+extLinks(r)+"</p>";}
 function mount(){
  if(document.getElementById("v313-card"))return;
- var host=document.querySelector("main")||document.body;
+ var host=document.getElementById("view-explore")||document.body;
  var card=document.createElement("section");
  card.className="v313-card";card.id="v313-card";
  card.setAttribute("aria-label","Atlas in ten seconds");
@@ -79,7 +79,7 @@ function mount(){
   '<button class="v313-btn" data-v313="maplist">Map as a list (accessible)</button>'+
   '<button class="v313-btn" data-v313="datasets">New open datasets</button></div>'+
   '<div class="v313-out" id="v313-out" aria-live="polite"></div>';
- host.insertBefore(card,host.firstChild);
+ var strip=document.getElementById("c25-strip");if(strip&&strip.parentNode===host)host.insertBefore(card,strip.nextSibling);else host.insertBefore(card,host.firstChild);
  card.addEventListener("click",function(e){
   var b=e.target.closest("[data-v313]");if(!b)return;
   var out=document.getElementById("v313-out");out.textContent="Loading…";

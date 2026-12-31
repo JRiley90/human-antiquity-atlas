@@ -207,7 +207,7 @@ function fiveDoors(){var nav=document.querySelector(".mainnav");if(!nav||nav.dat
   if(k==="explore"){var l=b.querySelector("span,small")||b; if(l.childNodes.length)l.childNodes[l.childNodes.length-1].textContent="Home";}
   if(k==="map"){var l2=b.querySelector("span,small")||b; if(l2.childNodes.length)l2.childNodes[l2.childNodes.length-1].textContent="Map & Time";}});}
 /* ---- Home strip: first screen + Start in 60 ---- */
-function homeStrip(){var main=document.querySelector("main")||document.getElementById("main");if(!main||document.getElementById("c25-strip"))return;
+function homeStrip(){var main=document.getElementById("view-explore");if(!main||document.getElementById("c25-strip"))return;
  var s=readState();var strip=document.createElement("section");strip.className="c25-strip";strip.id="c25-strip";
  strip.setAttribute("aria-label","Start here");
  strip.innerHTML="<h2>An evidence-based atlas of the ancient world</h2>"+
@@ -228,7 +228,7 @@ function homeStrip(){var main=document.querySelector("main")||document.getElemen
 function injectRecordTools(){var m=location.hash.match(/^#\/record\/([^?]+)/);var old=document.getElementById("c25-record-tools");
  if(!m){if(old)old.remove();return;}
  var id=decodeURIComponent(m[1]);if(old&&old.dataset.id===id)return;if(old)old.remove();
- var main=document.querySelector("main")||document.getElementById("main");if(!main)return;
+ var main=document.getElementById("view-detail");if(!main)return;
  var bar=document.createElement("section");bar.className="c25-strip";bar.id="c25-record-tools";bar.dataset.id=id;
  bar.setAttribute("aria-label","Record tools");
  bar.innerHTML='<div class="c25-row">'+
@@ -242,8 +242,8 @@ function injectRecordTools(){var m=location.hash.match(/^#\/record\/([^?]+)/);va
 function preserveSearch(){var q=document.getElementById("q");if(!q||q.dataset.c25)return;q.dataset.c25="1";
  try{var saved=sessionStorage.getItem("atlas-c25-q");if(saved&&!q.value)q.value=saved;}catch(e){}
  q.addEventListener("input",function(){try{sessionStorage.setItem("atlas-c25-q",q.value);}catch(e){}});}
-function init(){ensureDlg();fiveDoors();homeStrip();injectRecordTools();preserveSearch();
- new MutationObserver(function(){fiveDoors();homeStrip();preserveSearch();}).observe(document.body,{childList:true,subtree:false});}
+function init(){ensureDlg();fiveDoors();homeStrip();injectRecordTools();preserveSearch();window.addEventListener("hashchange",function(){setTimeout(function(){homeStrip();injectRecordTools();},50);});
+ new MutationObserver(function(){fiveDoors();homeStrip();injectRecordTools();preserveSearch();}).observe(document.body,{childList:true,subtree:false});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,600);});
 else setTimeout(init,600);
 window.__atlasCritic25={version:"v312-prototype",tiers:TIERS,trails:TRAILS,loadCore:loadCore,

@@ -1,4 +1,4 @@
-# Ancient History Cyclopedia Atlas v320 (v4.65.0-v320, data pack v4.36.0)
+# Ancient History Cyclopedia Atlas v321 (v4.66.0-v321, data pack v4.36.0)
 
 2,038 records · 23,454 claims · 7,207 sources · 2,277 relationships · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; honest plates link to source pages. NC wording: not displayed here due to non-commercial licence restrictions.
 
