@@ -9394,7 +9394,9 @@ loupe:lb.querySelector("#lb-loupe"),loupeCanvas:lb.querySelector("#lb-loupe-canv
 loupeBadge:lb.querySelector("#lb-loupe-badge"),loupeRead:lb.querySelector("#lb-loupe-read"),
 loupeTools:lb.querySelector("#lb-loupe-tools"),reticle:lb.querySelector("#lb-reticle"),
 plaque:lb.querySelector("#lb-plaque"),count:lb.querySelector("#lb-count"),
-zoom:lb.querySelector("#lb-zoomread")};
+zoom:lb.querySelector("#lb-zoomread"),status:lb.querySelector("#lb-status"),
+zoomOut:lb.querySelector("#lb-zoom-out"),zoomIn:lb.querySelector("#lb-zoom-in"),
+loupeOut:lb.querySelector("#lb-loupe-out"),loupeIn:lb.querySelector("#lb-loupe-in")};
 }
 function inspFit(){
 var e=inspEls(); if(!e || !e.vp) return;
@@ -9419,25 +9421,46 @@ var my=Math.max(0,(imgInsp.scale-1)*imgInsp.fitH/2);
 imgInsp.tx=Math.max(-mx,Math.min(mx,imgInsp.tx));
 imgInsp.ty=Math.max(-my,Math.min(my,imgInsp.ty));
 }
+function inspAnnounce(msg){
+/* lane6-v333: settled-state announcements only (loaded / failed / held
+back), never byte-progress percentages. */
+var e=inspEls(); if(!e || !e.status) return;
+e.status.textContent=""; e.status.textContent=msg;
+}
+var _inspZoomAnnTimer=null;
+function inspAnnounceZoomSoon(){
+if(_inspZoomAnnTimer) clearTimeout(_inspZoomAnnTimer);
+_inspZoomAnnTimer=setTimeout(function(){
+_inspZoomAnnTimer=null;
+inspAnnounce("Zoom "+imgInsp.scale.toFixed(1)+" times, maximum "
++imgInsp.maxScale.toFixed(1)+" times from the loaded file's pixels"
++(imgInsp.loupe? ", loupe "+inspLoupeFactor().toFixed(1)+" times, total "
++(imgInsp.scale*inspLoupeFactor()).toFixed(1)+" times" : ""));
+},600);
+}
 function inspPaint(){
 var e=inspEls(); if(!e) return;
 /* FC-ZOOM-UPSCALE-PIXELATION: frame sized to fit*scale, only translated — never transform:scale(). */
 e.frame.style.width=(imgInsp.fitW*imgInsp.scale)+"px";
 e.frame.style.height=(imgInsp.fitH*imgInsp.scale)+"px";
 e.frame.style.transform="translate3d("+(imgInsp.tx-imgInsp.scale*imgInsp.fitW/2)+"px,"+(imgInsp.ty-imgInsp.scale*imgInsp.fitH/2)+"px,0)";
-if(e.zoom){ e.zoom.textContent=imgInsp.scale.toFixed(1)+"\u00d7 / "+imgInsp.maxScale.toFixed(1)+"\u00d7"; e.zoom.hidden=false;
+var zt=imgInsp.scale.toFixed(1)+"\u00d7 / "+imgInsp.maxScale.toFixed(1)+"\u00d7";
+if(e.zoom && e.zoom.textContent!==zt){ e.zoom.textContent=zt; e.zoom.hidden=false;
 e.zoom.setAttribute("aria-label","Zoom "+imgInsp.scale.toFixed(1)+" times, maximum "+imgInsp.maxScale.toFixed(1)
-+" times, crisp to "+(imgInsp.crispScale||1).toFixed(1)+" times from the source pixels"); }
-if(e.loupeRead) e.loupeRead.textContent="Loupe "+imgInsp.loupePower.toFixed(1)+"\u00d7 \u00b7 total "
-+(imgInsp.scale*imgInsp.loupePower).toFixed(1)+"\u00d7";
-var lbo=e.lb.querySelector("#lb-loupe-out"), lbi=e.lb.querySelector("#lb-loupe-in");
-if(lbo) lbo.disabled=imgInsp.loupePower<=2.001;
-if(lbi) lbi.disabled=imgInsp.loupePower>=11.999;
++" times, crisp to "+(imgInsp.crispScale||1).toFixed(1)+" times from the source pixels");
+inspAnnounceZoomSoon(); }
+/* Effective loupe factor (capped at the loaded bitmap's crisp limit),
+never the requested power — same number the loupe badge shows. */
+var lf=(typeof inspLoupeFactor==="function")? inspLoupeFactor() : imgInsp.loupePower;
+var lt="Loupe "+lf.toFixed(1)+"\u00d7 \u00b7 total "+(imgInsp.scale*lf).toFixed(1)+"\u00d7"
++(lf<imgInsp.loupePower-0.05? " (capped by loaded pixels)" : "");
+if(e.loupeRead && e.loupeRead.textContent!==lt) e.loupeRead.textContent=lt;
+if(e.loupeOut) e.loupeOut.disabled=imgInsp.loupePower<=1.001;
+if(e.loupeIn) e.loupeIn.disabled=imgInsp.loupePower>=11.999;
 if(imgInsp.loupe && imgInsp.loupePoint && typeof inspLoupeAt==="function" && !imgInsp._loupePainting)
 inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch);
-var zo=e.lb.querySelector("#lb-zoom-out"), zi=e.lb.querySelector("#lb-zoom-in");
-if(zo) zo.disabled=imgInsp.scale<=1.001;
-if(zi) zi.disabled=imgInsp.scale>=imgInsp.maxScale-0.001;
+if(e.zoomOut) e.zoomOut.disabled=imgInsp.scale<=1.001;
+if(e.zoomIn) e.zoomIn.disabled=imgInsp.scale>=imgInsp.maxScale-0.001;
 }
 function inspSetScale(ns,px,py){
 /* True focal zoom: point under (px,py) stays put; no centre snap. */
@@ -9499,13 +9522,17 @@ if(imgInsp.bundledW) parts.push("bundled file "+imgInsp.bundledW+"\u00d7"+imgIns
 if(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW) parts.push((imgInsp.hiresKind==="original"
 ? "ORIGINAL full-resolution file " : "high-res rendition ")
 +imgInsp.hiresW+"\u00d7"+imgInsp.hiresH+" px, fetched online from Wikimedia Commons under the licence recorded above; offline, zoom falls back to the bundled file");
-var basis=imgInsp.maxBasis==="hd"? (imgInsp.hiresKind==="original"? "Zoom uses the original full-resolution file" : "Zoom uses the high-res file")
-: imgInsp.maxBasis==="loading"? "High-res file loading \u2014 zoom sharpens when it lands; the cap is set from the recorded native size"
+var basis=imgInsp.maxBasis==="hd"? (imgInsp.hiresKind==="original"? "Zoom uses the original full-resolution file" : "Zoom uses the high-res rendition")
+: imgInsp.maxBasis==="loading"? "Higher-resolution file loading \u2014 the zoom cap rises only when those pixels actually land"
 : imgInsp.maxBasis==="bundled"? ("Zoom uses the bundled file"+(imgInsp.hiresStatus==="fallback"? " (high-res unavailable \u2014 offline cap)" : imgInsp.hiresStatus==="none"? " (no high-res source for this plate)" : ""))
 : "Zoom source loading\u2026";
+var extra="";
+if(imgInsp.hiresPending!=null) extra+=" The original full-resolution file loads when you zoom in or use the loupe.";
+else if(typeof inspDataSaver==="function" && inspDataSaver() && imgInsp.hiresKind!=="original"
+&& imgInsp.hiresStatus==="loaded") extra+=" The original file is held back while Data Saver or a slow connection is on.";
 return basis+(parts.length? " \u00b7 exact loaded size: "+parts.join(" \u00b7 ") : "")
 +" \u00b7 image zoom max "+imgInsp.maxScale.toFixed(1)+"\u00d7, crisp to "
-+(imgInsp.crispScale||1).toFixed(1)+"\u00d7 (one source pixel per screen pixel); past that, and in the loupe past its crisp point, source pixels are enlarged \u2014 no detail is invented. Loupe power is independent: 2\u201312\u00d7 on top of the image zoom";
++(imgInsp.crispScale||1).toFixed(1)+"\u00d7 (one source pixel per screen pixel); past that, and in the loupe past its crisp point, source pixels are enlarged \u2014 no detail is invented, and no enhancement is applied. Loupe magnification sits on top of the image zoom and is capped so the total never exceeds the loaded file's crisp limit"+extra;
 }
 function inspSyncZoomSrc(){
 var lb=document.getElementById("lightbox"); if(!lb) return;
@@ -9559,7 +9586,7 @@ imgInsp.maxScale=natW? inspHonestMax(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr) : 
 imgInsp.crispScale=natW? inspCrispScale(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr) : 1;
 if(imgInsp.hiresStatus==="loading"){ basis="loading"; }
 /* v329: cap stays at loaded-bitmap crisp while hi-res loads; it
-rises only when sharper pixels actually land. */
+rises only when bigger pixels actually land. */
 imgInsp.maxBasis=basis;
 if(typeof window!=="undefined") window.__ATLAS_ZOOM__={
 mediaId:imgInsp.mediaId,basis:basis,natW:natW,natH:natH,
@@ -9573,39 +9600,59 @@ inspPaint(); inspSyncZoomSrc();
 }
 function inspPickBitmap(){
 /* Show the larger loaded bitmap on top; never let a smaller
-hi-res derivative cover a sharper bundled file. */
+hi-res derivative cover a bigger bundled file. */
 var e=inspEls(); if(!e) return;
 var useHi=imgInsp.hiresStatus==="loaded" && imgInsp.hiresW>0
 && (!imgInsp.bundledW || imgInsp.hiresW>imgInsp.bundledW);
 e.hi.classList.toggle("on",!!useHi);
 }
+function inspDataSaver(){
+try{
+var c=navigator.connection;
+return !!(c && (c.saveData || c.effectiveType==="slow-2g" || c.effectiveType==="2g"));
+}catch(e){ return false; }
+}
+function inspClearHiResIdle(){
+if(imgInsp.hiresIdleTimer){ clearTimeout(imgInsp.hiresIdleTimer); imgInsp.hiresIdleTimer=null; }
+}
 function inspMaybeLoadHiRes(){
+/* Zoom/loupe intent: fetch the deferred original now. */
+if(imgInsp.hiresPending!=null){
+var idx=imgInsp.hiresPending; imgInsp.hiresPending=null; inspClearHiResIdle();
+inspLoadHiRes(idx,true); return;
+}
 if(imgInsp.hiresStatus==="idle") inspLoadHiRes();
 else if(imgInsp.hiresStatus==="fallback" && Date.now()-imgInsp.hiresTryAt>8000) inspLoadHiRes();
 }
 function inspHiResStages(m){
-/* v306 load ladder: ORIGINAL full-resolution file first for raster
-plates (jpg/png/webp/gif). Non-raster originals (svg/pdf/tif/djvu)
-cannot paint in an <img>, so they ask Wikimedia for an 8000px-wide
-rendition. Fallbacks step down only if a stage truly fails. */
+/* Load ladder: a 1,920px-wide rendition first (fast), then the ORIGINAL
+full-resolution file for raster plates. Non-raster originals
+(svg/pdf/tif/djvu) cannot paint in an <img>, so they ask Wikimedia for
+an up-to-8,000px-wide rendition instead. Rendition widths are ceilings:
+Wikimedia never upscales a smaller native file, so labels say "up to"
+and the loaded pill always quotes the exact pixels that landed.
+No stage is fetched when the recorded native size cannot beat what is
+already on screen, and Data Saver / slow connections stop at the
+rendition. Nothing is enhanced at any stage. */
 var meta=mediaMeta(m);
 var name=String(meta.source_url||m.file_path_or_url||"");
 var ext=(name.split(/[?#]/)[0].match(/\.([A-Za-z0-9]{2,5})$/)||[])[1];
 ext=ext? ext.toLowerCase() : "";
 var raster=/^(jpe?g|png|webp|gif)$/.test(ext);
-/* v325: progressive sharpening. The original alone can be 5-15 MB;
-zooming before it landed showed the ~900px bundled pixels (Jake,
-31 Dec). A 1,920px rendition (>2x bundled; 2,048 snaps to the original on Wikimedia) paints in a fraction of
-the time, then the ORIGINAL full-resolution file loads behind it and
-swaps in — pixels get better twice, never worse. */
-if(raster) return [{kind:"rendition",width:1920,label:"1,920px sharp rendition",then:1},
+var nativeW=meta.native_width||0;
+var bundledW=imgInsp.bundledW||0;
+if(nativeW && bundledW && nativeW<=bundledW) return [];
+var saver=inspDataSaver();
+if(saver) return [{kind:"rendition",width:1920,label:"up to 1,920px-wide rendition"}];
+if(nativeW && nativeW<=1920)
+return raster? [{kind:"original",width:"original",label:"original full-resolution file"}]
+: [{kind:"rendition",width:1920,label:"up to 1,920px-wide rendition"}];
+if(raster) return [{kind:"rendition",width:1920,label:"up to 1,920px-wide rendition",then:1},
 {kind:"original",width:"original",label:"original full-resolution file"},
-{kind:"rendition",width:3840,label:"3,840px-wide rendition"},
-{kind:"rendition",width:1920,label:"1,920px-wide rendition"}];
-return [{kind:"rendition",width:1920,label:"1,920px sharp rendition",then:1},
-{kind:"rendition",width:8000,label:"8,000px-wide rendition of the original"},
-{kind:"rendition",width:3840,label:"3,840px-wide rendition"},
-{kind:"rendition",width:1920,label:"1,920px-wide rendition"}];
+{kind:"rendition",width:3840,label:"up to 3,840px-wide rendition"}];
+return [{kind:"rendition",width:1920,label:"up to 1,920px-wide rendition",then:1},
+{kind:"rendition",width:8000,label:"up to 8,000px-wide rendition of the original"},
+{kind:"rendition",width:3840,label:"up to 3,840px-wide rendition"}];
 }
 function inspAbortHiRes(){
 if(imgInsp.hiresAbort){ try{ imgInsp.hiresAbort.abort(); }catch(e){} imgInsp.hiresAbort=null; }
@@ -9623,11 +9670,19 @@ plate (every shown plate in the pack records one; if metadata
 has not landed yet the load proceeds and the plaque catches up). */
 var meta=mediaMeta(it.m);
 var stages=inspHiResStages(it.m);
+if(!stages.length){
+imgInsp.hiresStatus="none"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresKind=null;
+imgInsp.hiresPending=null;
+e.hi.removeAttribute("src"); e.hi.classList.remove("on");
+inspUpdateMax(); inspPill(inspBundledPill()); inspResBadge();
+return;
+}
 var stage=stages[Math.min(stageIdx,stages.length-1)];
 var url=(meta.ready && !meta.licence_code && !it.m.licence)? null : hiResUrlFor(it.m,stage.width);
 imgInsp.hiresUrl=url;
 if(!url){
 imgInsp.hiresStatus="none"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresKind=null;
+imgInsp.hiresPending=null;
 e.hi.removeAttribute("src"); e.hi.classList.remove("on");
 inspUpdateMax(); inspPill(inspBundledPill()); inspResBadge();
 return;
@@ -9635,13 +9690,17 @@ return;
 if(stageIdx===0 && imgInsp.mediaId===mediaId && (imgInsp.hiresStatus==="loaded"
 || imgInsp.hiresStatus==="loading")) return;
 var hadBitmap=!!keepCurrent && imgInsp.hiresStatus==="loaded" && imgInsp.hiresW>0;
-inspAbortHiRes();
+var prevKind=imgInsp.hiresKind, prevW=imgInsp.hiresW, prevH=imgInsp.hiresH;
+inspAbortHiRes(); inspClearHiResIdle();
 if(!hadBitmap) imgInsp.hiresStatus="loading";
-imgInsp.hiresWidth=stage.width; imgInsp.hiresKind=stage.kind;
+/* hiresKind/hiresWidth describe the bitmap ON SCREEN. They are set
+only when a stage actually paints (below), never when it starts —
+otherwise a failed original leaves the plaque claiming "ORIGINAL"
+over the rendition that is really showing. */
 imgInsp.hiresTryAt=Date.now(); imgInsp.hiresProgress=0;
-var nativeTxt=(meta.native_width? " "+meta.native_width.toLocaleString("en-GB")+"\u00d7"
+var nativeTxt=(stage.kind==="original" && meta.native_width? " "+meta.native_width.toLocaleString("en-GB")+"\u00d7"
 +meta.native_height.toLocaleString("en-GB")+" px" : "");
-inspPill(inspBundledPill() || ("Loading "+stage.label+nativeTxt+" for sharper zoom\u2026"),0);
+inspPill(inspBundledPill() || ("Loading "+stage.label+nativeTxt+" for zoom\u2026"),0);
 inspUpdateMax();
 /* Generation token + media id: late loads never paint under a new caption (FC-HD-STALE-BITMAP). */
 var token=imgInsp.token;
@@ -9650,40 +9709,83 @@ var settled=false;
 function fail(){
 if(settled || stale()) return;
 settled=true; clearTimeout(timer); inspAbortHiRes();
-if(hadBitmap){ /* original failed: the sharp rendition stays, honestly */
-imgInsp.hiresStatus="loaded"; inspPill(null); inspUpdateMax(); inspResBadge(); return; }
-if(stageIdx<stages.length-1 && stages[stageIdx].then==null){ inspLoadHiRes(stageIdx+1); return; }
+if(hadBitmap && stageIdx<stages.length-1){ inspLoadHiRes(stageIdx+1,true); return; }
+if(hadBitmap){
+/* The bigger file did not land: the rendition stays, said plainly. */
+imgInsp.hiresStatus="loaded"; imgInsp.hiresKind=prevKind;
+imgInsp.hiresW=prevW; imgInsp.hiresH=prevH; imgInsp.hiresPending=null;
+inspUpdateMax(); inspResBadge();
+var kept="The "+(stage.kind==="original"? "original file" : "larger rendition")
++" didn't load \u2014 showing the "+prevW.toLocaleString("en-GB")+"\u00d7"
++prevH.toLocaleString("en-GB")+" px "+(prevKind==="original"? "original" : "rendition");
+inspPill(kept); inspAnnounce(kept+".");
+setTimeout(function(){ if(!stale()) inspPill(inspBundledPill()); },4200);
+return;
+}
 if(stageIdx<stages.length-1){ inspLoadHiRes(stageIdx+1); return; }
 imgInsp.hiresStatus="fallback"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresKind=null;
-imgInsp.hiresProgress=null;
+imgInsp.hiresProgress=null; imgInsp.hiresPending=null;
 e.hi.removeAttribute("src"); e.hi.classList.remove("on");
 inspUpdateMax(); inspPill(inspBundledPill()); inspResBadge();
+inspAnnounce("Higher-resolution file unavailable. Zoom uses the bundled file.");
 }
 var timer=setTimeout(fail,stage.kind==="original"? 120000 : 45000);
 function paint(src){
 if(settled || stale()){ if(src && src.indexOf("blob:")===0){ try{ URL.revokeObjectURL(src); }catch(err){} } return; }
-e.hi.onload=function(){
+var prevObjectUrl=imgInsp.hiresObjectUrl;
+function finish(){
 if(settled || stale()) return;
 settled=true; clearTimeout(timer); imgInsp.hiresAbort=null; imgInsp.hiresProgress=null;
 imgInsp.hiresStatus="loaded";
+imgInsp.hiresKind=stage.kind; imgInsp.hiresWidth=stage.width;
 imgInsp.hiresW=e.hi.naturalWidth||0; imgInsp.hiresH=e.hi.naturalHeight||0;
 if(imgInsp.hiresW && imgInsp.hiresH) imgInsp.aspect=imgInsp.hiresW/imgInsp.hiresH;
 e.hi.classList.remove("instant");
-inspPickBitmap(); /* cross-fade over the bundled frame when sharper */
+inspPickBitmap(); /* cross-fade over the bundled frame when bigger */
 inspFit(); inspUpdateMax(); inspResBadge();
-if(imgInsp.loupe && imgInsp.loupePoint) inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch);
+if(imgInsp.loupe && imgInsp.loupePoint) inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch,true);
+/* The previous bitmap's blob URL is revoked only now that the new
+bitmap has painted — revoking earlier can blank the rendition. */
+if(prevObjectUrl && prevObjectUrl!==src){ try{ URL.revokeObjectURL(prevObjectUrl); }catch(err){} }
+var dims=imgInsp.hiresW.toLocaleString("en-GB")+"\u00d7"+imgInsp.hiresH.toLocaleString("en-GB")+" px";
 var bp=inspBundledPill();
 if(stage.then!=null && imgInsp.hiresW>imgInsp.bundledW){
-inspPill("Sharp "+imgInsp.hiresW.toLocaleString("en-GB")+"\u00d7"+imgInsp.hiresH.toLocaleString("en-GB")
-+" px loaded \u2014 loading the original full-resolution file for maximum detail\u2026");
+/* Rendition on screen. The original waits for zoom/loupe intent,
+or 6s idle on an explicitly fast, unmetered connection — it is
+not downloaded on spec for every plate swiped past. */
+var intent=imgInsp.scale>1.01 || imgInsp.loupe;
+if(intent){ inspPill(dims+" rendition loaded \u2014 loading the original full-resolution file\u2026");
+inspAnnounce(dims+" rendition loaded. Loading the original file.");
 inspLoadHiRes(stage.then,true); return; }
+imgInsp.hiresPending=stage.then;
+inspPill(dims+" rendition loaded \u2014 original loads when you zoom or use the loupe");
+inspAnnounce(dims+" rendition loaded. The original file loads when you zoom or use the loupe.");
+inspResBadge();
+try{
+var conn=navigator.connection;
+if(conn && !conn.saveData && conn.effectiveType==="4g"){
+imgInsp.hiresIdleTimer=setTimeout(function(){
+imgInsp.hiresIdleTimer=null;
+if(!stale() && imgInsp.hiresPending!=null) inspMaybeLoadHiRes();
+},6000);
+}
+}catch(err){}
+setTimeout(function(){ if(!stale() && imgInsp.hiresPending!=null) inspPill(inspBundledPill()); },4200);
+return;
+}
+imgInsp.hiresPending=null;
 if(bp) inspPill(bp);
 else if(imgInsp.hiresW>imgInsp.bundledW){
-inspPill((stage.kind==="original"? "Original loaded " : "High-res loaded ")
-+imgInsp.hiresW.toLocaleString("en-GB")+"\u00d7"+imgInsp.hiresH.toLocaleString("en-GB")
-+" px \u2014 crisp zoom to "+imgInsp.maxScale.toFixed(1)+"\u00d7 total (loupe included)");
+var msg=(stage.kind==="original"? "Original loaded " : "High-res rendition loaded ")+dims
++" \u2014 image zoom to "+imgInsp.maxScale.toFixed(1)+"\u00d7, loupe total to "
++inspTotalCap().toFixed(1)+"\u00d7";
+inspPill(msg); inspAnnounce(msg+".");
 setTimeout(function(){ if(!stale()) inspPill(inspBundledPill()); },3200);
 } else inspPill(null);
+}
+e.hi.onload=function(){
+if(settled || stale()) return;
+if(e.hi.decode){ e.hi.decode().then(finish,finish); } else finish();
 };
 e.hi.onerror=fail;
 e.hi.dataset.mediaId=mediaId;
@@ -9692,13 +9794,17 @@ e.hi.src=src;
 }
 /* Fetch with real progress (Wikimedia serves CORS *); any fetch
 failure falls back to a plain <img> load of the same URL, then to
-the next ladder stage. Progress is bytes received, never faked. */
+the next ladder stage. Progress is bytes received, never faked.
+A 40 MB ceiling per stage protects phone memory/data: past it the
+ladder steps down instead of downloading the same file via <img>. */
+var MAX_STAGE_BYTES=40*1024*1024;
 if(typeof fetch==="function" && typeof AbortController==="function"){
 var ctrl=new AbortController(); imgInsp.hiresAbort=ctrl;
 fetch(url,{signal:ctrl.signal,referrerPolicy:"no-referrer",credentials:"omit"}).then(function(res){
 if(stale() || settled) return null;
 if(!res.ok) throw new Error("http "+res.status);
 var total=Number(res.headers.get("content-length"))||0;
+if(total>MAX_STAGE_BYTES){ var big=new Error("stage too large"); big.atlasStageFail=true; throw big; }
 if(!res.body || !res.body.getReader) return res.blob();
 var reader=res.body.getReader(), chunks=[], got=0, lastShown=0;
 function step(){
@@ -9706,6 +9812,10 @@ return reader.read().then(function(r){
 if(stale() || settled){ try{ reader.cancel(); }catch(err){} return null; }
 if(r.done) return new Blob(chunks,{type:res.headers.get("content-type")||"image/jpeg"});
 chunks.push(r.value); got+=r.value.length;
+if(got>MAX_STAGE_BYTES){
+try{ reader.cancel(); }catch(err){}
+var big2=new Error("stage too large"); big2.atlasStageFail=true; throw big2;
+}
 var now=Date.now();
 if(now-lastShown>180){
 lastShown=now;
@@ -9725,7 +9835,6 @@ return step();
 return step();
 }).then(function(blob){
 if(!blob || stale() || settled) return;
-inspRevokeHiResUrl();
 var obj=URL.createObjectURL(blob);
 imgInsp.hiresObjectUrl=obj;
 paint(obj);
@@ -9733,6 +9842,7 @@ paint(obj);
 if(stale() || settled) return;
 if(err && err.name==="AbortError") return;
 imgInsp.hiresAbort=null;
+if(err && err.atlasStageFail){ fail(); return; }
 if(hadBitmap){ fail(); return; }
 paint(url); /* CORS/fetch refused: plain image load, same exact source */
 });
@@ -9749,9 +9859,7 @@ function inspSetLoupePower(p){
 var cap=(typeof inspTotalCap==="function")? inspTotalCap() : 24;
 imgInsp.loupePower=Math.max(1,Math.min(12,cap/Math.max(1,imgInsp.scale||1),p));
 if(imgInsp.loupe) inspMaybeLoadHiRes();
-inspPaint();
-if(imgInsp.loupe && imgInsp.loupePoint)
-inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch);
+inspPaint(); /* paint refreshes the loupe once; no second draw here */
 }
 function inspLoupeSource(e,it){
 /* The sharpest loaded bitmap: original/hi-res when it beats the
@@ -9766,8 +9874,20 @@ if(e.hi.dataset.mediaId===it.m.id && e.hi.naturalWidth)
 return {img:e.hi,w:e.hi.naturalWidth,h:e.hi.naturalHeight};
 return null;
 }
-function inspLoupeAt(px,py,isTouch){
+var _loupeRaf=null, _loupePending=null;
+function inspLoupeAt(px,py,isTouch,immediate){
 var e=inspEls(); if(!e || !imgInsp.loupe) return;
+/* Coalesce pointermove/pinch redraws to one canvas draw per frame;
+first show, keyboard steps and hi-res landings draw immediately. */
+if(!immediate && e.loupe && !e.loupe.hidden && typeof requestAnimationFrame==="function"){
+_loupePending={x:px,y:py,touch:!!isTouch};
+if(!_loupeRaf) _loupeRaf=requestAnimationFrame(function(){
+_loupeRaf=null;
+var p=_loupePending; _loupePending=null;
+if(p && imgInsp.loupe) inspLoupeAt(p.x,p.y,p.touch,true);
+});
+return;
+}
 var it=imgInsp.items[imgInsp.idx]; if(!it) return;
 var W=e.vp.clientWidth||1, H=e.vp.clientHeight||1;
 imgInsp.loupePoint={x:px,y:py,touch:!!isTouch};
@@ -9782,23 +9902,24 @@ u=Math.max(0,Math.min(1,u)); v=Math.max(0,Math.min(1,v));
 px=Math.max(0,Math.min(W,px)); py=Math.max(0,Math.min(H,py));
 imgInsp.loupePoint={x:px,y:py,touch:!!isTouch};
 var src=inspLoupeSource(e,it);
-e.loupe.style.width=L+"px"; e.loupe.style.height=L+"px";
+var sizePx=L+"px";
+if(e.loupe.style.width!==sizePx){ e.loupe.style.width=sizePx; e.loupe.style.height=sizePx; }
 var cv=e.loupeCanvas;
+var canvasDpr=Math.min(3,inspDpr());
 if(cv && src){
-var dpr=Math.min(3,inspDpr());
-var bw=Math.round(L*dpr);
-if(cv.width!==bw || cv.height!==bw){ cv.width=bw; cv.height=bw; }
-var ctx=cv.getContext("2d");
+var bw=Math.round(L*canvasDpr);
+if(cv.width!==bw || cv.height!==bw){ cv.width=bw; cv.height=bw; cv._ctx=null; }
+var ctx=cv._ctx || (cv._ctx=cv.getContext("2d"));
 if(ctx){
-ctx.imageSmoothingEnabled=true;
-try{ ctx.imageSmoothingQuality="high"; }catch(err){}
-ctx.fillStyle="#14100A"; ctx.fillRect(0,0,bw,bw);
 /* Source crop: the loupe shows L/f screen px of the displayed
 image, i.e. that fraction of the native bitmap, centred on the
 finger point and drawn 1:1 into device pixels when the source
-has them. */
+has them. Resampling only — no enhancement. */
 var sw=src.w*L/(f*imgInsp.fitW*imgInsp.scale);
 var sh=src.h*L/(f*imgInsp.fitH*imgInsp.scale);
+ctx.imageSmoothingEnabled=true;
+try{ ctx.imageSmoothingQuality=(sw>bw*1.5)? "high" : "medium"; }catch(err){}
+ctx.fillStyle="#14100A"; ctx.fillRect(0,0,bw,bw);
 var sx=u*src.w-sw/2, sy=v*src.h-sh/2;
 var ix0=Math.max(0,sx), iy0=Math.max(0,sy);
 var ix1=Math.min(src.w,sx+sw), iy1=Math.min(src.h,sy+sh);
@@ -9810,23 +9931,30 @@ ctx.drawImage(src.img,ix0,iy0,ix1-ix0,iy1-iy0,
 }
 if(e.loupeBadge){
 var natW=src? src.w : 0;
-var spp=(natW && imgInsp.fitW)? natW/(imgInsp.fitW*imgInsp.scale*f*inspDpr()) : 0;
-e.loupeBadge.textContent=f.toFixed(1)+"\u00d7 loupe \u00b7 "+(imgInsp.scale*f).toFixed(1)+"\u00d7 total"
+/* Same DPR as the canvas backing store, so "crisp" agrees with
+the pixels actually drawn. */
+var spp=(natW && imgInsp.fitW)? natW/(imgInsp.fitW*imgInsp.scale*f*canvasDpr) : 0;
+var badge=f.toFixed(1)+"\u00d7 loupe \u00b7 "+(imgInsp.scale*f).toFixed(1)+"\u00d7 total"
 +(spp>=0.98? " \u00b7 crisp" : spp>0? " \u00b7 past source pixels" : "");
+if(e.loupeBadge.textContent!==badge) e.loupeBadge.textContent=badge;
 }
 var top=isTouch? py-84-L/2 : py-L/2;
 /* Follow the finger, clamped so the loupe disc itself never clips
 off the stage edge; the reticle marks the exact finger point. The
 disc now STAYS where it was left when the finger lifts (v306) —
 drag or tap to move it, pinch or +/\u2212 to change its power. */
-var lx=Math.max(4,Math.min(W-L-4,px-L/2));
-var ly=Math.max(4,Math.min(H-L-4,top));
-e.loupe.style.left=lx+"px"; e.loupe.style.top=ly+"px";
+var lx=Math.round(Math.max(4,Math.min(W-L-4,px-L/2)));
+var ly=Math.round(Math.max(4,Math.min(H-L-4,top)));
+var lxPx=lx+"px", lyPx=ly+"px";
+if(e.loupe.style.left!==lxPx) e.loupe.style.left=lxPx;
+if(e.loupe.style.top!==lyPx) e.loupe.style.top=lyPx;
 e.loupe.hidden=false;
 if(isTouch){ e.reticle.style.left=px+"px"; e.reticle.style.top=py+"px"; e.reticle.hidden=false; }
 else e.reticle.hidden=true;
 }
 function inspLoupeHide(){
+if(_loupeRaf){ cancelAnimationFrame(_loupeRaf); _loupeRaf=null; }
+_loupePending=null;
 var e=inspEls(); if(!e) return;
 e.loupe.hidden=true; e.reticle.hidden=true;
 }
@@ -9843,7 +9971,7 @@ lb.innerHTML=
 '<div class="lb-top" data-lb-controls-compact="1"><span class="lb-count" id="lb-count"></span>'
 +'<div class="lb-tools" role="group" aria-label="Inspector controls">'
 +'<button class="lb-tool" id="lb-zoom-out" aria-label="Zoom out">−</button>'
-+'<span class="lb-zoomread" id="lb-zoomread" aria-live="polite">1.0\u00d7 / 1.0\u00d7</span>'
++'<span class="lb-zoomread" id="lb-zoomread">1.0\u00d7 / 1.0\u00d7</span>'
 +'<button class="lb-tool" id="lb-zoom-in" aria-label="Zoom in">+</button>'
 +'<button class="lb-tool" id="lb-zoom-reset" aria-label="Reset zoom">Reset</button>'
 +'<button class="lb-tool" id="lb-loupe-btn" aria-pressed="false" aria-label="Toggle magnifier loupe">'+loupeSvg+'<span>Loupe</span></button>'
@@ -9851,7 +9979,7 @@ lb.innerHTML=
 +'</div>'
 +'<div class="lb-loupe-tools" id="lb-loupe-tools" role="group" aria-label="Loupe power" hidden>'
 +'<button class="lb-tool" id="lb-loupe-out" aria-label="Loupe power down">\u2212</button>'
-+'<span class="lb-loupe-read" id="lb-loupe-read" aria-live="polite">Loupe 4.0\u00d7</span>'
++'<span class="lb-loupe-read" id="lb-loupe-read">Loupe 4.0\u00d7</span>'
 +'<button class="lb-tool" id="lb-loupe-in" aria-label="Loupe power up">+</button>'
 +'<span class="lb-loupe-hint">Pinch = loupe power \u00b7 drag moves it</span>'
 +'</div>'
@@ -9860,14 +9988,15 @@ lb.innerHTML=
 +'<button class="fs-exit" id="lb-exit" aria-label="Exit fullscreen expanded view" hidden>✕ Exit</button>'
 +'<button class="lb-close" id="lb-close" aria-label="Close inspector">✕</button></div></div>'
 +'<div class="lb-stage" id="lb-stage"><button class="lb-arrow" id="lb-prev" aria-label="Previous image">'+chevL+'</button><button class="lb-arrow" id="lb-next" aria-label="Next image">'+chevR+'</button><div class="lb-viewport" id="lb-viewport" tabindex="0" role="application" '
-+'aria-label="Image viewport. Pinch or double-tap to zoom, drag to pan, swipe for the next image. With the loupe on, pinch adjusts loupe power and drag moves the loupe. Keys: plus and minus zoom, square brackets adjust loupe power, 0 resets, arrows pan, M toggles the magnifier, Escape closes.">'
++'aria-label="Image viewport. Pinch or double-tap to zoom, drag to pan, swipe for the next image. With the loupe on, pinch adjusts loupe power and drag moves the loupe. Keys: plus and minus zoom, square brackets adjust loupe power, 0 resets, arrows pan (with the loupe on, arrows move the loupe and Alt plus arrows pan), M toggles the magnifier, Escape closes.">'
 +'<div class="lb-frame" id="lb-frame" data-r65-lb-bundled="1"><img id="lb-img" alt="" decoding="async" fetchpriority="high" />'
 +'<img id="lb-hires" class="lb-hires" alt="" decoding="async" referrerpolicy="no-referrer" /></div>'
-+'<div class="lb-hires-pill" id="lb-hires-pill" hidden><span id="lb-pill-text"></span><span class="lb-pill-bar" hidden><i id="lb-pill-fill"></i></span></div>'
++'<div class="lb-hires-pill" id="lb-hires-pill" aria-hidden="true" hidden><span id="lb-pill-text"></span><span class="lb-pill-bar" hidden><i id="lb-pill-fill"></i></span></div>'
 +'<div class="lb-loupe" id="lb-loupe" hidden aria-hidden="true"><canvas id="lb-loupe-canvas"></canvas><span class="lb-loupe-badge" id="lb-loupe-badge"></span></div>'
 +'<div class="lb-reticle" id="lb-reticle" hidden aria-hidden="true"></div>'
 +'</div></div>'
-+'<div class="lb-plaque" id="lb-plaque"></div>';
++'<div class="lb-plaque" id="lb-plaque"></div>'
++'<span class="sr-only" id="lb-status" role="status" aria-live="polite"></span>';
 document.body.appendChild(lb);
 var e=inspEls(), vp=e.vp;
 function go(dir){
@@ -10050,6 +10179,21 @@ vp.addEventListener("dragstart",function(ev){ ev.preventDefault(); });
 document.addEventListener("keydown",function(ev){
 if(!lbState.open) return;
 var k=ev.key;
+if(k==="Tab"){
+/* aria-modal means modal: keep Tab inside the inspector. */
+var focusables=Array.prototype.filter.call(
+lb.querySelectorAll("button:not([disabled]),a[href],summary,[tabindex='0']"),
+function(el){ return el.getClientRects().length>0; });
+if(focusables.length){
+var first=focusables[0], last=focusables[focusables.length-1];
+if(ev.shiftKey && (document.activeElement===first || !lb.contains(document.activeElement))){
+ev.preventDefault(); last.focus();
+} else if(!ev.shiftKey && (document.activeElement===last || !lb.contains(document.activeElement))){
+ev.preventDefault(); first.focus();
+}
+}
+return;
+}
 if(k==="Escape"){ if(ev.defaultPrevented) return; ev.preventDefault(); closeLightbox(); }
 else if(k==="+"||k==="="){ ev.preventDefault(); inspSetScale(imgInsp.scale*1.4); }
 else if(k==="-"||k==="_"){ ev.preventDefault(); inspSetScale(imgInsp.scale/1.4); }
@@ -10061,6 +10205,16 @@ else if(k==="f"||k==="F"){ ev.preventDefault(); lb.querySelector("#lb-full").cli
 else if(k==="i"||k==="I"){ ev.preventDefault(); infoBtn.click(); }
 else if(k.indexOf("Arrow")===0){
 ev.preventDefault();
+if(imgInsp.loupe && !ev.altKey){
+/* Keyboard loupe: arrows move the loupe disc itself. */
+var vr2=vp.getBoundingClientRect();
+var cur=imgInsp.loupePoint || {x:vr2.width/2,y:vr2.height/2,touch:false};
+var lstep=ev.shiftKey? 8 : 28;
+var nx=cur.x+(k==="ArrowLeft"? -lstep : k==="ArrowRight"? lstep : 0);
+var ny=cur.y+(k==="ArrowUp"? -lstep : k==="ArrowDown"? lstep : 0);
+inspLoupeAt(nx,ny,false,true);
+return;
+}
 if(imgInsp.scale<=1.01 && (k==="ArrowLeft"||k==="ArrowRight")){ go(k==="ArrowLeft"? -1 : 1); return; }
 var step=56;
 if(k==="ArrowLeft") imgInsp.tx+=step;
@@ -10088,6 +10242,7 @@ e.frame.setAttribute("data-r65-lb-bundled","1");
 var token=imgInsp.token, mediaId=m.id;
 imgInsp.hiresStatus="idle"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresWidth=0; imgInsp.loupePoint=null; imgInsp.bundledW=0; imgInsp.bundledH=0; imgInsp.bundledFailed=false;
 imgInsp.hiresKind=null; imgInsp.hiresProgress=null; imgInsp.crispScale=1;
+imgInsp.hiresPending=null; if(typeof inspClearHiResIdle==="function") inspClearHiResIdle();
 imgInsp.aspect=4/3; imgInsp.maxScale=6;
 inspReset(); inspLoupeHide();
 if(e.loupeCanvas){ var _ctx=e.loupeCanvas.getContext("2d"); if(_ctx) _ctx.clearRect(0,0,e.loupeCanvas.width,e.loupeCanvas.height); }
@@ -10130,7 +10285,7 @@ var _generic=!!m.__generic;
 e.plaque.innerHTML=
 (castBadge? '<span class="castpill">'+esc(castBadge)+'</span>' : "")
 +'<h3>'+esc(it.r.title)+'</h3>'
-+'<div class="lb-row" data-r63-plate-caption>'+(_generic? '<span class="lb-credit">'+esc(m.__surface||"Atlas image")+' \u00b7 tap Loupe for 2\u201312\u00d7 magnification on top of zoom</span>' : gradeHeaderHtml(it.r)+'<span class="lb-credit">'+esc(COLL_LABEL[it.r.collection]||it.r.collection)+'</span>')+'</div>'
++'<div class="lb-row" data-r63-plate-caption>'+(_generic? '<span class="lb-credit">'+esc(m.__surface||"Atlas image")+' \u00b7 tap Loupe for magnification on top of zoom, capped at the loaded pixels</span>' : gradeHeaderHtml(it.r)+'<span class="lb-credit">'+esc(COLL_LABEL[it.r.collection]||it.r.collection)+'</span>')+'</div>'
 +'<dl class="lb-fields" data-lb-plaque-first="1">'
 +'<div><dt>Credit</dt><dd>'+esc(creditLabel(m)||(_mx.ready? "Not recorded" : "Loading\u2026"))+'</dd></div>'
 +'<div><dt>Licence</dt><dd>'+(licBadge(m)||(_mx.ready? "Not recorded" : "Loading\u2026"))+'</dd></div>'
@@ -10229,6 +10384,7 @@ if(e && e.img){ e.img.onload=null; e.img.onerror=null; delete e.img.dataset.medi
 if(e && e.frame) delete e.frame.dataset.mediaId;
 if(e && e.loupeCanvas){ var _c2=e.loupeCanvas.getContext("2d"); if(_c2) _c2.clearRect(0,0,e.loupeCanvas.width,e.loupeCanvas.height); }
 imgInsp.hiresStatus="idle"; imgInsp.hiresW=0; imgInsp.hiresH=0;
+imgInsp.hiresPending=null; inspClearHiResIdle();
 lb.hidden=true; lbState.open=false;
 lockScroll(false);
 if(!skipFocus && lbState.returnFocus && lbState.returnFocus.focus){ try{ lbState.returnFocus.focus({preventScroll:true}); }catch(err){ try{ lbState.returnFocus.focus(); }catch(e2){} } }

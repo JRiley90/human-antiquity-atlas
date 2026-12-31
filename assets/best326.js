@@ -96,11 +96,17 @@ function review(){openDlg("Fading discoveries","<p>Loading…</p>");loadCore().t
    rev[id]={due:Date.now()+(+b.getAttribute("data-b326-rate"))*864e5,step:(rev[id].step||0)+1};store("atlas-best326-review",rev);review();});});});
  });}
 function offline(){var https=location.protocol==="https:";
- openDlg("Offline & install","<p>The Atlas shell, today's discovery tools and pages you have opened can be cached on this device for museum/classroom signal. The full 409 MB archive is never force-downloaded.</p>"+
-  (https&&"serviceWorker" in navigator?"<div class='b326-row'><button class='b326-btn' id='b326-offline'>Enable offline shell</button></div><div id='b326-off-out'></div>"
-   :"<p class='b326-muted'>Offline shell needs the secure public site (https) — it activates there, not in this preview.</p>"));
+ /* lane6-v333: state exactly what is kept on-device. The shell, core
+    index and lazy doors are precached; images/data you open are kept
+    up to a cap; the full archive and hi-res originals need a network. */
+ openDlg("Offline & install","<p>On this device the Atlas keeps its shell, core index and the Map, Lab and reader doors, plus images and data you have opened (up to a cap), for museum/classroom signal. The full archive is never force-downloaded, and hi-res original photographs still need a connection \u2014 offline, zoom uses the bundled file.</p>"+
+  (https&&"serviceWorker" in navigator?"<div class='b326-row'><button class='b326-btn' id='b326-offline'>Check offline shell</button></div><div id='b326-off-out'></div>"
+   :"<p class='b326-muted'>Offline shell needs the secure public site (https) \u2014 it activates there, not in this preview.</p>"));
  var b=document.getElementById("b326-offline");if(b)b.addEventListener("click",function(){
-  navigator.serviceWorker.register("sw.js").then(function(){document.getElementById("b326-off-out").innerHTML="<p>✓ Offline shell enabled. Opened pages and the core index will be kept on this device.</p>";},
+  navigator.serviceWorker.register("sw.js").then(function(reg){
+   return navigator.serviceWorker.ready.then(function(){
+    document.getElementById("b326-off-out").innerHTML="<p>\u2713 Offline shell active on this device"+(reg.active?"":" (finishing install)")+".</p>";});
+  },
   function(e){document.getElementById("b326-off-out").innerHTML="<p>Could not enable offline here ("+esc(e.message)+"). The Atlas itself is unchanged.</p>";});});}
 function mount(){ensureDlg();var host=document.getElementById("view-explore");if(!host||document.getElementById("b326-card-home"))return;
  var card=document.createElement("section");card.id="b326-card-home";card.setAttribute("aria-label","Daily discovery and journeys");
@@ -115,7 +121,18 @@ function mount(){ensureDlg();var host=document.getElementById("view-explore");if
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-b326]");if(!b)return;
  var a=b.getAttribute("data-b326");if(a==="daily")daily();else if(a==="journeys")journeys();else if(a==="meanwhile")meanwhile();
  else if(a==="near")nearMe();else if(a==="review")review();else if(a==="offline")offline();});
-function init(){mount();new MutationObserver(function(){mount();}).observe(document.body,{childList:true,subtree:false});}
+function init(){mount();new MutationObserver(function(){mount();}).observe(document.body,{childList:true,subtree:false});
+ /* lane6-v333: register the offline shell at idle after load (https
+    only) so it exists before it is needed, without competing with
+    boot. Separable hunk: remove to return to opt-in-only. */
+ try{
+  if(location.protocol==="https:"&&"serviceWorker" in navigator){
+   var reg=function(){navigator.serviceWorker.register("sw.js").catch(function(){});};
+   if(window.requestIdleCallback)window.requestIdleCallback(reg,{timeout:8000});
+   else setTimeout(reg,4000);
+  }
+ }catch(e){}
+}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,900);});else setTimeout(init,900);
 window.__atlasBest326={daily:daily,journeys:journeys,meanwhile:meanwhile,nearMe:nearMe,review:review,offline:offline};
 })();
