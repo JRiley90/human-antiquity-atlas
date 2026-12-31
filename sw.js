@@ -1,45 +1,56 @@
-/* Atlas offline shell v4.79.0-v334 (lane6 v333).
-   Precache = the real boot shell, stamped by patch.py from index.html so
-   build id and fix-layer filename can never drift from the shipped page.
-   Navigations: network-first, shell fallback. Static assets:
-   stale-while-revalidate (exact URL incl. ?v= build query, so a new build
-   is never served the previous build's JS). Viewed images and data JSON:
-   runtime-cached with entry caps. .pack archive shards: network-only,
-   never cached piecemeal — the full archive is never force-downloaded.
-   Hi-res originals are cross-origin and are not cached here. */
-var BUILD = "v4.79.0-v334";
+/* Atlas offline shell — lane6-v335 template.
+   patch.py stamps BUILD and SHELL_CORE from index.html so build id and
+   fix-layer filename can never drift from the shipped page.
+   CORE (boot shell + core index) is precached. Lazy doors (map/lab/
+   academic) are NOT precached: they runtime-cache on first online open,
+   so precaching never defeats their lazy loading and a first visit on
+   metered data does not download them unasked. Build-stamped URLs are
+   cache-first (they cannot change); unstamped are stale-while-revalidate.
+   Navigations: network raced against 3.5s, then cached shell.
+   .pack archive shards: network-only, honest 504 offline.
+   Big data shards are never runtime-cached (byte quota); core index is.
+   Hi-res files the user actually zoomed to (Wikimedia) are kept, capped,
+   so a plate sharpened online still sharpens offline. */
+var BUILD = "v4.80.0-v335";
 var SHELL_CACHE = "atlas-shell-" + BUILD;
 var RUNTIME_CACHE = "atlas-runtime-" + BUILD;
 var IMAGE_CACHE = "atlas-images-" + BUILD;
-var CAP_RUNTIME = 30, CAP_IMAGES = 40;
-var SHELL = [
+var HIRES_CACHE = "atlas-hires-" + BUILD;
+var SHELL_CORE = [
   "./",
   "index.html",
-  "assets/data/atlas-core-index.json?v=" + BUILD,
-  "assets/app.js?v=" + BUILD,
-  "assets/critic25.js?v=" + BUILD,
-  "assets/verified313.js?v=" + BUILD,
-  "assets/inspect-all.js?v=" + BUILD,
-  "assets/best326.js?v=" + BUILD,
-  "assets/lane5.js?v=" + BUILD,
-  "assets/image-first-home.js?v=" + BUILD,
-  "assets/v334-fix.js?v=" + BUILD,
-  "assets/map.js?v=" + BUILD,
-  "assets/lab.js?v=" + BUILD,
-  "assets/lab.css?v=" + BUILD,
-  "assets/academic.js?v=" + BUILD,
+  "assets/data/atlas-core-index.json?v=v4.80.0-v335",
+  "assets/app.js?v=v4.80.0-v335",
+  "assets/critic25.js?v=v4.80.0-v335",
+  "assets/verified313.js?v=v4.80.0-v335",
+  "assets/inspect-all.js?v=v4.80.0-v335",
+  "assets/best326.js?v=v4.80.0-v335",
+  "assets/lane5.js?v=v4.80.0-v335",
+  "assets/image-first-home.js?v=v4.80.0-v335",
+  "assets/v335-fix.js?v=v4.80.0-v335",
   "assets/logo-mark.webp",
   "icon.webp"
 ];
 var KEEP = {};
-KEEP[SHELL_CACHE] = 1; KEEP[RUNTIME_CACHE] = 1; KEEP[IMAGE_CACHE] = 1;
+KEEP[SHELL_CACHE] = 1; KEEP[RUNTIME_CACHE] = 1; KEEP[IMAGE_CACHE] = 1; KEEP[HIRES_CACHE] = 1;
+/* Entry caps AND byte caps: 30 entries can hide 6 MB shards and blow
+   quota silently, after which offline quietly stops working. */
+var CAPS = {};
+CAPS[RUNTIME_CACHE] = { entries: 30, bytes: 12 * 1024 * 1024 };
+CAPS[IMAGE_CACHE] = { entries: 40, bytes: 20 * 1024 * 1024 };
+CAPS[HIRES_CACHE] = { entries: 8, bytes: 64 * 1024 * 1024 };
+var BIG_DATA = /assets\/data\/atlas-(records|sources|reader|cuneiform|vlwl|media-lazy)/;
 
 self.addEventListener("install", function (e) {
+  /* No skipWaiting: a new build must not activate mid-session and delete
+     the old caches under a page still lazy-loading old-?v= doors. The
+     update applies on next visit; the offline dialog reports it. */
   e.waitUntil(
     caches.open(SHELL_CACHE).then(function (c) {
-      /* Per-file: one missing optional layer must not sink the shell. */
-      return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
-    }).then(function () { return self.skipWaiting(); })
+      return Promise.all(SHELL_CORE.map(function (u) {
+        return c.add(u).catch(function () { /* counted by status check */ });
+      }));
+    })
   );
 });
 
@@ -52,12 +63,51 @@ self.addEventListener("activate", function (e) {
   );
 });
 
-function trim(cacheName, cap) {
+/* Verified-install status: the dialog must never claim success from
+   reg.active alone — a partial shell still activates. */
+self.addEventListener("message", function (e) {
+  if (!e.data || e.data.type !== "ATLAS_SHELL_STATUS") return;
+  var port = e.ports && e.ports[0];
+  caches.open(SHELL_CACHE).then(function (c) { return c.keys(); }).then(function (ks) {
+    var have = {};
+    ks.forEach(function (r) {
+      var u = new URL(r.url);
+      have[u.pathname.replace(/^\//, "") + u.search] = 1;
+      have[u.pathname.split("/").pop() + u.search] = 1;
+    });
+    var missing = SHELL_CORE.filter(function (u) {
+      var clean = u.replace(/^\.\//, "");
+      return !have[clean] && !have[clean.split("/").pop()];
+    });
+    var msg = { type: "ATLAS_SHELL_STATUS", build: BUILD,
+      saved: SHELL_CORE.length - missing.length,
+      total: SHELL_CORE.length, missing: missing };
+    if (port) port.postMessage(msg);
+    else if (e.source) e.source.postMessage(msg);
+  }).catch(function () {
+    if (port) port.postMessage({ type: "ATLAS_SHELL_STATUS", build: BUILD, saved: 0, total: SHELL_CORE.length, missing: SHELL_CORE.slice() });
+  });
+});
+
+function trim(cacheName) {
+  var cap = CAPS[cacheName] || { entries: 30, bytes: 12 * 1024 * 1024 };
   return caches.open(cacheName).then(function (c) {
     return c.keys().then(function (ks) {
-      var excess = ks.length - cap, jobs = [];
-      for (var i = 0; i < excess; i++) jobs.push(c.delete(ks[i]));
-      return Promise.all(jobs);
+      var sizes = ks.map(function (k) {
+        return c.match(k).then(function (r) {
+          if (!r) return 0;
+          var len = Number(r.headers.get("content-length")) || 0;
+          return len || r.clone().blob().then(function (b) { return b.size; }).catch(function () { return 0; });
+        }).catch(function () { return 0; });
+      });
+      return Promise.all(sizes).then(function (sz) {
+        var total = sz.reduce(function (a, b) { return a + b; }, 0);
+        var jobs = [], i = 0;
+        while (i < ks.length && (ks.length - i > cap.entries || total > cap.bytes)) {
+          total -= sz[i]; jobs.push(c.delete(ks[i])); i++;
+        }
+        return Promise.all(jobs);
+      });
     });
   }).catch(function () {});
 }
@@ -67,22 +117,48 @@ function offline504() {
     { status: 504, headers: { "Content-Type": "text/plain" } });
 }
 
+function putAndTrim(cacheName, request, response) {
+  var copy = response.clone();
+  return caches.open(cacheName).then(function (c) {
+    return c.put(request, copy);
+  }).then(function () { return trim(cacheName); }).catch(function () {});
+}
+
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var u;
   try { u = new URL(e.request.url); } catch (err) { return; }
-  if (u.origin !== location.origin) return; /* hi-res originals etc.: network as-is */
 
-  /* Archive shards: network-only, honest 504 offline. */
+  /* Cross-origin hi-res (Wikimedia serves CORS *): keep only files the
+     user actually fetched for zoom/loupe, capped — offline zoom then
+     still uses the original, not the bundled thumbnail. Everything
+     else cross-origin passes through untouched. */
+  if (u.origin !== location.origin) {
+    if (!/(^|\.)wikimedia\.org$/.test(u.hostname)) return;
+    e.respondWith(
+      caches.match(e.request, { cacheName: HIRES_CACHE }).then(function (cached) {
+        if (cached) return cached;
+        return fetch(e.request).then(function (r) {
+          if (r.ok && (r.type === "cors" || r.type === "basic")) {
+            e.waitUntil(putAndTrim(HIRES_CACHE, e.request, r));
+          }
+          return r;
+        });
+      })
+    );
+    return;
+  }
+
   if (/\.pack($|\?)/.test(u.pathname)) {
     e.respondWith(fetch(e.request).catch(function () { return offline504(); }));
     return;
   }
 
-  /* Navigations: fresh HTML online, cached shell offline. */
   if (e.request.mode === "navigate") {
     e.respondWith(
-      Promise.race([fetch(e.request),new Promise(function(_,rej){setTimeout(rej,3500);})]).then(function (r) {
+      Promise.race([fetch(e.request),
+        new Promise(function (_, rej) { setTimeout(rej, 3500); })])
+      .then(function (r) {
         if (r.ok) {
           var copy = r.clone();
           caches.open(SHELL_CACHE).then(function (c) { c.put("index.html", copy); });
@@ -98,20 +174,16 @@ self.addEventListener("fetch", function (e) {
   var isImage = /\.(webp|png|jpe?g|gif|svg)$/i.test(u.pathname);
   var isStatic = /\.(js|css|json)$/i.test(u.pathname) || isImage;
   if (isStatic) {
-    /* Stale-while-revalidate: instant from cache on bad signal, refreshed
-       in the background. Exact-URL match (build query included). */
+    var stamped = u.searchParams.get("v") === BUILD;
+    var cacheName = isImage ? IMAGE_CACHE : RUNTIME_CACHE;
+    var cacheable = !BIG_DATA.test(u.pathname);
     e.respondWith(
       caches.match(e.request).then(function (cached) {
+        /* Build-stamped files cannot change: cache-first, no network
+           fetch per script per visit, no shell duplicated to runtime. */
+        if (cached && stamped) return cached;
         var network = fetch(e.request).then(function (r) {
-          if (r.ok) {
-            var copy = r.clone();
-            var name = isImage ? IMAGE_CACHE : RUNTIME_CACHE;
-            caches.open(name).then(function (c) {
-              return c.put(e.request, copy);
-            }).then(function () {
-              return trim(name, isImage ? CAP_IMAGES : CAP_RUNTIME);
-            }).catch(function () {});
-          }
+          if (r.ok && cacheable) e.waitUntil(putAndTrim(cacheName, e.request, r));
           return r;
         }).catch(function () { return cached || offline504(); });
         return cached || network;
@@ -120,15 +192,9 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  /* Anything else same-origin: network-first, cache fallback. */
   e.respondWith(
     fetch(e.request).then(function (r) {
-      if (r.ok) {
-        var copy = r.clone();
-        caches.open(RUNTIME_CACHE).then(function (c) { return c.put(e.request, copy); })
-          .then(function () { return trim(RUNTIME_CACHE, CAP_RUNTIME); })
-          .catch(function () {});
-      }
+      if (r.ok) e.waitUntil(putAndTrim(RUNTIME_CACHE, e.request, r));
       return r;
     }).catch(function () {
       return caches.match(e.request).then(function (m) { return m || offline504(); });

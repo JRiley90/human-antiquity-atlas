@@ -6,11 +6,12 @@ var core=null,coreP=null,dlg,bodyEl,titleEl,lastFocus=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function yr(y){return y==null?"date not securely known":y<0?Math.abs(y).toLocaleString("en-GB")+" BCE":y+" CE";}
 function span(r){return yr(r.dating_start)+(r.dating_end!=null&&r.dating_end!==r.dating_start?" – "+yr(r.dating_end):"");}
+var ATLAS_DATING_FIX={"clovis-pre-clovis-debate": [-21050, -10800], "seleucia-on-the-tigris": [-307, 215], "etruscans": [-900, -264], "tikopia-polynesian-outlier-sequence": [-900, 1800], "mahabharata": [-400, 400], "sacsayhuaman-inca-stonework": [900, 1536], "senet-egyptian-board-game": [-3100, -332], "damascus-steel": [null, null], "astrolabe-greek-islamic": [null, null], "funan-oc-eo": [1, 627], "lejja-iron-smelting": [null, null], "pukara-culture-titicaca": [-500, 400], "tiwanaku-pumapunku": [110, 1000], "sao-civilisation": [-1800, 1800], "meroe-north-cemetery-pyramids": [-270, 350], "nok-culture": [-1500, -1], "corleck-head": [1, 200], "fremont-culture-change-and-abandonment": [1, 1300], "ertebolle-culture": [-5400, -3950], "chan-chan": [850, 1470], "maiden-castle-hillfort": [-600, 43], "champa-my-son": [192, 1832], "xiongnu-confederation": [-209, 100], "mali-empire-niani-timbuktu": [1235, 1550], "west-mexico-shaft-tomb-tradition": [-300, 400], "sarai-nahar-rai": [null, null], "uan-muhuggiag": [-3400, -2700], "co-loa-ancient-citadel": [-300, 950], "templo-mayor-of-tenochtitlan": [1325, 1521], "nippur": [-5000, 800], "akwanshi-ikom-monoliths-cross-river": [null, null], "ngarrabullgan-cave-north-queensland": [null, null], "jubbah-and-shuwaymis": [null, null], "fort-rock-cave-oregon": [-8450, -7150], "xinglongwa-culture-xinglonggou-chahai": [-6350, -5450]};function applyDatingFix(recs){recs.forEach(function(r){var d=ATLAS_DATING_FIX[r.id];if(d){r.dating_start=d[0];r.dating_end=d[1];}});}
 function loadCore(){if(core)return Promise.resolve(core);if(coreP)return coreP;
  if(window.__atlasCritic25&&window.__atlasCritic25.loadCore){coreP=window.__atlasCritic25.loadCore().then(function(c){core=c;return c;});return coreP;}
  coreP=fetch("assets/data/atlas-core-index.json?v="+(window.__ATLAS_BUILD_ID||"")).then(function(r){return r.json();}).then(function(d){
   var cols=d.columns;core={counts:d.counts,classes:d.classes,collections:d.collections,records:d.records.map(function(row){var o={};cols.forEach(function(c,i){o[c]=row[i];});o.gradeName=d.classes[o.grade];return o;})};
-  core.byId={};core.records.forEach(function(r){core.byId[r.id]=r;});return core;});return coreP;}
+  applyDatingFix(core.records);core.byId={};core.records.forEach(function(r){core.byId[r.id]=r;});return core;});return coreP;}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function ensureDlg(){if(dlg)return;var st=document.createElement("style");st.textContent=
@@ -95,17 +96,28 @@ function review(){openDlg("Fading discoveries","<p>Loading…</p>");loadCore().t
   bodyEl.querySelectorAll("[data-b326-rate]").forEach(function(b){b.addEventListener("click",function(){
    rev[id]={due:Date.now()+(+b.getAttribute("data-b326-rate"))*864e5,step:(rev[id].step||0)+1};store("atlas-best326-review",rev);review();});});});
  });}
-function offline(){var https=location.protocol==="https:";
+function offline(){var https=window.isSecureContext;
  /* lane6-v333: state exactly what is kept on-device. The shell, core
     index and lazy doors are precached; images/data you open are kept
     up to a cap; the full archive and hi-res originals need a network. */
- openDlg("Offline & install","<p>On this device the Atlas keeps its shell, core index and the Map, Lab and reader doors, plus images and data you have opened (up to a cap), for museum/classroom signal. The full archive is never force-downloaded, and hi-res original photographs still need a connection \u2014 offline, zoom uses the bundled file.</p>"+
+ openDlg("Offline","<p>On this device the Atlas keeps its shell and core index, plus images and data you have opened (up to a cap), for museum/classroom signal. Map, Lab and reader doors are kept after you have opened each once online. The full archive is never force-downloaded. Original photographs you have zoomed to are kept (up to 8), so those plates still sharpen offline; any other plate zooms from its bundled file offline.</p>"+
   (https&&"serviceWorker" in navigator?"<div class='b326-row'><button class='b326-btn' id='b326-offline'>Check offline shell</button></div><div id='b326-off-out'></div>"
-   :"<p class='b326-muted'>Offline shell needs the secure public site (https) \u2014 it activates there, not in this preview.</p>"));
+   :"<p class='b326-muted'>Offline shell needs a secure context (the public https site) \u2014 it activates there, not in this preview.</p>"));
  var b=document.getElementById("b326-offline");if(b)b.addEventListener("click",function(){
   navigator.serviceWorker.register("sw.js").then(function(reg){
    return navigator.serviceWorker.ready.then(function(){
-    document.getElementById("b326-off-out").innerHTML="<p>\u2713 Offline shell active on this device"+(reg.active?"":" (finishing install)")+".</p>";});
+    var out=document.getElementById("b326-off-out");
+    if(reg.waiting){ out.innerHTML="<p>An Atlas update is saved and ready \u2014 reopen the Atlas to use it.</p>"; return; }
+    /* lane6-v335: verified count, never "active" from reg.active alone. */
+    var ctrl=navigator.serviceWorker.controller;
+    if(!ctrl || typeof MessageChannel==="undefined"){
+      out.innerHTML="<p>Offline shell registered \u2014 reopen the Atlas, then check again for the saved-file count.</p>"; return; }
+    var ch=new MessageChannel();
+    ch.port1.onmessage=function(ev){ var d=ev.data||{};
+      out.innerHTML="<p>"+(d.saved>=d.total? "\u2713 " : "")+"Offline shell: "+d.saved+" of "+d.total+" shell files saved on this device"
+      +(d.missing&&d.missing.length? " \u2014 missing: "+esc(d.missing.join(", ")) : "")+".</p>"; };
+    ctrl.postMessage({type:"ATLAS_SHELL_STATUS"},[ch.port2]);
+   });
   },
   function(e){document.getElementById("b326-off-out").innerHTML="<p>Could not enable offline here ("+esc(e.message)+"). The Atlas itself is unchanged.</p>";});});}
 function mount(){ensureDlg();var host=document.getElementById("view-explore");if(!host||document.getElementById("b326-card-home"))return;
@@ -126,7 +138,9 @@ function init(){mount();new MutationObserver(function(){mount();}).observe(docum
     only) so it exists before it is needed, without competing with
     boot. Separable hunk: remove to return to opt-in-only. */
  try{
-  if(location.protocol==="https:"&&"serviceWorker" in navigator){
+  var _conn=navigator.connection;
+  if(window.isSecureContext&&"serviceWorker" in navigator
+     &&!(_conn&&(_conn.saveData||_conn.effectiveType==="slow-2g"||_conn.effectiveType==="2g"))){
    var reg=function(){navigator.serviceWorker.register("sw.js").catch(function(){});};
    if(window.requestIdleCallback)window.requestIdleCallback(reg,{timeout:8000});
    else setTimeout(reg,4000);

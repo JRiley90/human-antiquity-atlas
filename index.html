@@ -17,7 +17,7 @@ window.__atlasSentinel=false;
 window.__atlasPrevNameBooting=false;
 try{ window.__atlasPrevNameBooting = (window.__atlasBootMark==="ATLAS_BOOTING") || String(window.name||"").indexOf("ATLAS_SENTINEL:")===0; }catch(e){}
 
-window.__ATLAS_BUILD_ID="v4.79.0-v334";
+window.__ATLAS_BUILD_ID="v4.80.0-v335";
 
 window.__atlasPerf={bootStart:Date.now(),readyMs:null,lcpMs:null,cls:0,longTasks:0,longTaskMs:0,routes:{},searchMs:null,mapMountMs:null};
 try{
@@ -181,15 +181,16 @@ window.__atlasWatchdog=(function(){
   return iv;
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="theme-color" content="#14100a" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" type="image/png" href="data:image/webp;base64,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" />
 <title>The Ancient History Cyclopedia Atlas</title>
 <!-- Clunky/slow fix: core index and app script download in parallel
      with first paint instead of sequentially after it. URLs must match
      the boot loader's ?v= build id exactly or the preload is wasted. -->
-<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.79.0-v334" crossorigin="anonymous" />
-<link rel="preload" as="script" href="assets/app.js?v=v4.79.0-v334" />
+<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.80.0-v335" crossorigin="anonymous" />
+<link rel="preload" as="script" href="assets/app.js?v=v4.80.0-v335" />
 <!-- review: no webfonts — system font stacks only. -->
 <!-- Leaflet stylesheets are NOT loaded here (review): render-blocking CSS in
      the head delays the boot splash's first paint, and the map is now lazy —
@@ -201,7 +202,7 @@ window.__atlasWatchdog=(function(){
   --bg:var(--bg-canvas); --bg2:#14100C; --panel:#171310; --panel2:#201A14; --panel3:#2A241C;
   --line:rgba(207,162,91,.16); --line2:rgba(207,162,91,.38); --bronze:var(--accent-primary); --bronze-dim:var(--border-hairline); --gold:var(--accent-primary); --gold-soft:var(--accent-primary);--on-gold:var(--accent-on);
   --ink:var(--ink-primary); --ink2:var(--ink-secondary); --ink3:#9A8F7D;
-  --cyan:#D4AA63; --teal:#9DBE7A; --amber:#F5B544; --orange:#E59A3E; --violet:#D08C4A; --slate:#A89A86; --crimson:#F07171; --rose:#F08BB4;
+  --grade-established:#D4AA63; --grade-supported:#9DBE7A; --amber:#F5B544; --orange:#E59A3E; --violet:#D08C4A; --slate:#A89A86; --crimson:#F07171; --rose:#F08BB4;
   --serif:Georgia,"Palatino Linotype","Book Antiqua",ui-serif,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color-scheme:dark;
@@ -334,8 +335,8 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line2);bo
 /* ---------- badges (evidence classes — colours unchanged) ---------- */
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:999px;border:1px solid;white-space:nowrap;background:rgba(0,0,0,.25)}
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-.b-ESTABLISHED{color:var(--cyan);border-color:var(--cyan)}
-.b-STRONGLY_SUPPORTED{color:var(--teal);border-color:var(--teal)}
+.b-ESTABLISHED{color:var(--grade-established);border-color:var(--grade-established)}
+.b-STRONGLY_SUPPORTED{color:var(--grade-supported);border-color:var(--grade-supported)}
 .b-PROVISIONAL{color:var(--amber);border-color:var(--amber)}
 .b-DISPUTED{color:var(--orange);border-color:var(--orange)}
 .b-HYPOTHESIS{color:var(--violet);border-color:var(--violet)}
@@ -437,7 +438,7 @@ figure.mediaframe .srclink{font-size:var(--fs-caption)}
 .tl-body{flex:1;min-width:0}
 .tl-track{position:relative;height:16px}
 .tl-bar{position:absolute;top:2px;height:11px;border-radius:5px;background:var(--bronze);opacity:.9;min-width:6px}
-.tl-bar.c-ESTABLISHED{background:var(--cyan)} .tl-bar.c-STRONGLY_SUPPORTED{background:var(--teal)} .tl-bar.c-PROVISIONAL{background:var(--amber)} .tl-bar.c-RETRACTED{background:var(--crimson)} .tl-bar.c-DISPUTED{background:var(--orange)} .tl-bar.c-UNKNOWN{background:var(--slate)}
+.tl-bar.c-ESTABLISHED{background:var(--grade-established)} .tl-bar.c-STRONGLY_SUPPORTED{background:var(--grade-supported)} .tl-bar.c-PROVISIONAL{background:var(--amber)} .tl-bar.c-RETRACTED{background:var(--crimson)} .tl-bar.c-DISPUTED{background:var(--orange)} .tl-bar.c-UNKNOWN{background:var(--slate)}
 .tl-date{color:var(--ink3);font-size:var(--fs-caption);padding:1px 0 7px}
 .why-claim{margin-top:8px}
 .why-claim summary{cursor:pointer;color:var(--gold-soft);font-size:var(--fs-small);font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
@@ -611,7 +612,7 @@ body.textmode .hero-photo{display:none}
 @media (min-width:821px){.stats{min-height:188px}figure.hero-photo{min-height:520px}}
 mark{background:rgba(201,162,39,.38);color:var(--ink);border-radius:2px;padding:0 1px}
 .show-more-row{display:flex;justify-content:center;margin:4px 0 26px}
-.map-silhouette{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#07090B;z-index:2}
+.map-silhouette{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0D0A07;z-index:2}
 .map-silhouette svg{width:88%;max-width:640px;height:auto;opacity:.55}
 .map-silhouette p{color:var(--ink3);font-size:var(--fs-small);margin:0;letter-spacing:.06em}
 #map{position:relative}
@@ -661,7 +662,7 @@ figure.img-fallback{min-height:132px;background:repeating-linear-gradient(135deg
 figure.img-fallback figcaption{position:static}
 /* ---------- v9 (review): bespoke canvas map — stage chrome, journeys, Explore rail ---------- */
 .map-stage{position:relative}
-canvas.cmap{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:#07090B;border-radius:inherit}
+canvas.cmap{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:#0D0A07;border-radius:inherit}
 canvas.cmap:active{cursor:grabbing}
 canvas.cmap:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .map-mode-note{position:absolute;left:10px;top:96px;z-index:6;background:rgba(16,15,12,.92);border:1px solid var(--bronze-dim);color:var(--gold-soft);border-radius:999px;padding:6px 12px;font-size:var(--fs-caption);font-weight:700;margin:0;pointer-events:none}
@@ -901,9 +902,9 @@ figure.detail-hero img{max-height:260px}
 .plate-honest .plate-title{font-family:var(--serif);font-size:var(--fs-lead);font-weight:600;color:var(--ink)}
 .plate-honest .plate-reason{max-width:64ch;text-align:left;padding:0}
 .card .plate-honest .plate-reason{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+:focus-visible{outline:2px solid var(--grade-established);outline-offset:2px}
 /* Archival Paper mode (review) */
-html[data-theme="paper"]{color-scheme:light;--bg:var(--bg-canvas);--bg2:var(--bg-subtle);--panel:var(--bg-surface);--panel2:var(--bg-subtle);--panel3:var(--bg-subtle);--line:rgba(140,98,35,.28);--line2:rgba(140,98,35,.5);--bronze:var(--accent-primary);--bronze-dim:var(--border-hairline);--gold:var(--accent-primary);--gold-soft:var(--accent-primary);--on-gold:var(--bg-surface);--ink:var(--ink-primary);--ink2:var(--ink-secondary);--ink3:var(--ink-secondary);--cyan:#7A5510;--teal:var(--accent-primary);--amber:var(--ink-secondary);--orange:#9A5B13;--violet:#8A4B2A;--slate:var(--ink-secondary);--crimson:#B42318;--rose:var(--ink-secondary)}
+html[data-theme="paper"]{color-scheme:light;--bg:var(--bg-canvas);--bg2:var(--bg-subtle);--panel:var(--bg-surface);--panel2:var(--bg-subtle);--panel3:var(--bg-subtle);--line:rgba(140,98,35,.28);--line2:rgba(140,98,35,.5);--bronze:var(--accent-primary);--bronze-dim:var(--border-hairline);--gold:var(--accent-primary);--gold-soft:var(--accent-primary);--on-gold:var(--bg-surface);--ink:var(--ink-primary);--ink2:var(--ink-secondary);--ink3:var(--ink-secondary);--grade-established:#7A5510;--grade-supported:var(--accent-primary);--amber:var(--ink-secondary);--orange:#9A5B13;--violet:#8A4B2A;--slate:var(--ink-secondary);--crimson:#B42318;--rose:var(--ink-secondary)}
 html[data-theme="paper"] .topbar,html[data-theme="paper"] .bottomnav{background:var(--bg-canvas)}
 html[data-theme="paper"] .brand-line1{color:var(--ink);text-shadow:none}
 html[data-theme="paper"] .brand-line2{background:none;color:var(--bronze);-webkit-text-fill-color:var(--bronze);filter:none}
@@ -956,7 +957,7 @@ figure.detail-hero .d-hero-stage img{-webkit-user-drag:none;user-select:none;wil
 .lb-frame img.lb-hires.on{opacity:1}
 .lb-hires-pill{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:rgba(28,22,12,.94);border:1px solid var(--bronze);color:var(--gold-soft);border-radius:999px;padding:7px 14px;font-size:var(--fs-caption);font-weight:700;pointer-events:none;white-space:nowrap}
 .lb-hires-pill[hidden]{display:none}
-.lb-loupe{position:absolute;z-index:6;border-radius:50%;border:3px solid #8A6D3F;outline:2px solid rgba(11,14,20,.9);box-shadow:0 10px 34px rgba(0,0,0,.65),inset 0 0 0 2px rgba(222,194,122,.35);background-color:var(--on-gold);background-repeat:no-repeat;pointer-events:none}
+.lb-loupe{position:absolute;z-index:6;border-radius:50%;border:3px solid #8A6D3F;outline:2px solid rgba(24,20,15,.9);box-shadow:0 10px 34px rgba(0,0,0,.65),inset 0 0 0 2px rgba(222,194,122,.35);background-color:var(--on-gold);background-repeat:no-repeat;pointer-events:none}
 .lb-loupe[hidden]{display:none}
 .lb-reticle{position:absolute;z-index:6;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none}
 .lb-reticle::before,.lb-reticle::after{content:"";position:absolute;background:var(--bronze);box-shadow:0 0 4px rgba(0,0,0,.8)}
@@ -1590,9 +1591,9 @@ body::before{display:none}
 .map-proj-badge,.map-hint,.map-mode-note{display:none!important}
 .map-stage{border:1px solid var(--line);border-radius:12px}
 .map-stage[data-mode="flat"]:not(.expanded):not(.fs-fixed){height:max(520px,68dvh);min-height:520px}
-.unlocated-pill{bottom:calc(12px + var(--bottom-pad,0px));border:1px solid var(--border-hairline);background:rgba(15,17,21,.94);color:var(--ink-primary)}
-.map-chip{background:rgba(15,17,21,.92);border:1px solid var(--border-hairline);color:var(--ink-primary)}
-.map-tools button{background:rgba(15,17,21,.94);border:1px solid var(--border-hairline);color:var(--ink-primary);width:auto;min-width:48px;padding:0 8px;gap:4px;font-size:13px;white-space:nowrap}
+.unlocated-pill{bottom:calc(12px + var(--bottom-pad,0px));border:1px solid var(--border-hairline);background:rgba(23,20,16,.94);color:var(--ink-primary)}
+.map-chip{background:rgba(23,20,16,.92);border:1px solid var(--border-hairline);color:var(--ink-primary)}
+.map-tools button{background:rgba(23,20,16,.94);border:1px solid var(--border-hairline);color:var(--ink-primary);width:auto;min-width:48px;padding:0 8px;gap:4px;font-size:13px;white-space:nowrap}
 @media (max-width:820px){
  .map-stage[data-mode="flat"]:not(.expanded):not(.fs-fixed){height:clamp(480px,calc(100dvh - 240px),680px);min-height:480px}
  .bottomnav{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -1778,12 +1779,12 @@ figure.detail-hero.img-fallback figcaption::before,figure.mediaframe.img-fallbac
 --bronze:var(--accent-primary);--bronze-dim:var(--border-hairline);
 --gold:var(--accent-primary);--gold-soft:var(--accent-primary);--on-gold:var(--accent-on);
 --ink:var(--ink-primary);--ink2:var(--ink-secondary);--ink3:var(--ink-secondary);
---cyan:#7A5510;--teal:#1B5E3C;--amber:#8A4B08;--orange:#9A5B13;--violet:#8A4B2A;
+--grade-established:#7A5510;--grade-supported:#1B5E3C;--amber:#8A4B08;--orange:#9A5B13;--violet:#8A4B2A;
 --slate:#554E44;--crimson:#B42318;--rose:#9D2C4A}
 html[data-theme="night"]{color-scheme:dark;
---bg-canvas:#0F1115;--bg-surface:#1E1A15;--bg-subtle:#26211B;
+--bg-canvas:#14100C;--bg-surface:#1E1A15;--bg-subtle:#26211B;
 --ink-primary:#F0EDE6;--ink-secondary:#B8AC98;--border-hairline:#2E2820;
---accent-primary:#D4AA63;--accent-on:#0F1115;
+--accent-primary:#D4AA63;--accent-on:#14100C;
 --status-verified:#4ADE80;--status-disputed:#F5B544;
 --bg:var(--bg-canvas);--bg2:var(--bg-canvas);--panel:var(--bg-surface);
 --panel2:var(--bg-surface);--panel3:var(--bg-subtle);
@@ -1791,7 +1792,7 @@ html[data-theme="night"]{color-scheme:dark;
 --bronze:var(--accent-primary);--bronze-dim:var(--border-hairline);
 --gold:var(--accent-primary);--gold-soft:var(--accent-primary);--on-gold:var(--accent-on);
 --ink:var(--ink-primary);--ink2:var(--ink-secondary);--ink3:var(--ink-secondary);
---cyan:#D4AA63;--teal:#9DBE7A;--amber:#F5B544;--orange:#E59A3E;--violet:#D08C4A;
+--grade-established:#D4AA63;--grade-supported:#9DBE7A;--amber:#F5B544;--orange:#E59A3E;--violet:#D08C4A;
 --slate:#A89A86;--crimson:#F07171;--rose:#F08BB4}
 html,body{background:var(--bg-canvas);color:var(--ink-primary)}
 body::before{display:none}
@@ -1828,9 +1829,9 @@ body::before{display:none}
 
 /* Round 43 audit fixes: whole brand, equal secondary CTAs, no dark bands */
 footer{background:var(--bg-subtle);color:var(--ink-secondary);border-top:1px solid var(--border-hairline)}
-.hstrip-tile span{background:linear-gradient(180deg,transparent,rgba(10,12,16,.82));color:#FFFFFF}
+.hstrip-tile span{background:linear-gradient(180deg,transparent,rgba(23,20,16,.82));color:#FFFFFF}
 #cta-surprise,#cta-lab{background:var(--bg-surface);border:1px solid var(--border-hairline);text-decoration:none;border-radius:8px}
-.hcar-wing{background:rgba(10,12,16,.82);color:#FFFFFF;border-color:transparent}
+.hcar-wing{background:rgba(23,20,16,.82);color:#FFFFFF;border-color:transparent}
 @media (max-width:820px){
  .topbar-in{gap:6px;padding:4px 8px}
  .brand{flex:0 1 auto;min-width:0}
@@ -1842,11 +1843,11 @@ footer{background:var(--bg-subtle);color:var(--ink-secondary);border-top:1px sol
  #textmode-toggle{flex:none;white-space:nowrap;font-size:13px;padding:6px 10px}
 }
 header.topbar{position:sticky;top:0;z-index:112}
-.map-tools button,.map-chip,.unlocated-pill{background:rgba(15,17,21,.92);color:#F0EDE6;border:1px solid #4A4238}
+.map-tools button,.map-chip,.unlocated-pill{background:rgba(23,20,16,.92);color:#F0EDE6;border:1px solid #4A4238}
 .lg-cluster{color:#F0EDE6;border-color:var(--accent-primary)}
 .hstrip-tile{display:flex;flex-direction:column;background:var(--bg-surface)}
 .hstrip-tile span{position:static;background:var(--bg-surface);color:var(--ink-primary);padding:9px 10px;min-height:44px}
-.hcar-inspect{background:rgba(10,12,16,.82);color:#FFFFFF;border-color:transparent}
+.hcar-inspect{background:rgba(23,20,16,.82);color:#FFFFFF;border-color:transparent}
 
 
 .map-sheet{display:contents}
@@ -1896,7 +1897,7 @@ header.topbar{position:sticky;top:0;z-index:112}
   .map-sheet .unlocated-pill{display:inline-flex;align-items:center}
   .map-hint{display:none!important}
   .map-hint.show-hint{display:block!important;top:auto;bottom:14px;left:10px;right:10px;max-width:none;text-align:center;
-    background:rgba(15,17,21,.92);color:#F0EDE6;border:1px solid #4A4238;border-radius:999px;padding:10px 14px;font-size:13px;z-index:7}
+    background:rgba(23,20,16,.92);color:#F0EDE6;border:1px solid #4A4238;border-radius:999px;padding:10px 14px;font-size:13px;z-index:7}
   
   html[data-theme="paper"] .map-sheet{background:#FFFFFF;color:var(--ink-primary);border-color:var(--border-hairline)}
   html[data-theme="paper"] .map-sheet .gs-topbar{background:#FFFFFF}
@@ -1928,7 +1929,7 @@ header.topbar{position:sticky;top:0;z-index:112}
 .map-tools button,.map-chip,.unlocated-pill{background:var(--bg-surface);color:var(--ink-primary);border:1px solid var(--border-hairline)}
 #map{background:#E9E2D0}
 html[data-theme="night"] #map{background:#14100A}
-html[data-theme="night"] .map-tools button,html[data-theme="night"] .unlocated-pill{background:rgba(15,17,21,.92);color:#F0EDE6;border-color:#4A4238}
+html[data-theme="night"] .map-tools button,html[data-theme="night"] .unlocated-pill{background:rgba(23,20,16,.92);color:#F0EDE6;border-color:#4A4238}
 
 .tl-eras{grid-template-columns:repeat(2,1fr)!important}
 input[type=range]{min-height:44px}
@@ -2160,7 +2161,7 @@ html[data-theme="night"] .prov-chip{background:var(--bg-subtle)}
 /* Round 58 */
 .more-list button{min-height:44px;padding:6px 12px}.more-list{gap:4px}.more-list h3{margin:6px 0 0}
 .hcar-wing{min-height:0;padding:3px 9px;font-size:11px}
-.hcar-inspect{min-height:44px;padding:0 12px;background:rgba(10,12,16,.62)}
+.hcar-inspect{min-height:44px;padding:0 12px;background:rgba(23,20,16,.62)}
 .hslide-meta{display:flex;flex-wrap:wrap;gap:4px 8px}.hslide-credit{overflow-wrap:anywhere;display:block}@media(max-width:640px){.hero-carousel .hslide-open img{aspect-ratio:16/10}}
 .wing-credit{font-size:10.5px}
 .spec-thumb{min-width:64px;min-height:64px;padding:4px}.spec-thumb img{width:56px;height:42px}
@@ -2223,7 +2224,7 @@ html{scroll-padding-bottom:110px}
 #unlocated-drawer.open{padding-bottom:96px}
 /*data-r60-fold-pad*/.pg-card,.minicard,.listed-row{scroll-margin-bottom:96px}
 /*data-r61-legC data-r61-charter-counts data-r61-pill-cue data-r61-graph-key data-r61-lb-caption data-r61-tall-cap*/@media(max-width:820px){#map-chrome .map-stage:not(.expanded):not(.fs-fixed){height:min(62dvh,calc(100vw*1.08))!important;min-height:0!important;max-height:none!important}/*data-r63-map-stage*/#map-chrome .map-legend-strip{font-size:12px;line-height:1.35}#map-chrome .map-bleed{order:4}#map-chrome .map-legend-strip{order:5}/*data-r63-map-pin-sheet*/#map-sheet.open{display:flex;flex-direction:column;overflow:hidden;bottom:calc(54px + var(--bottom-pad));padding-bottom:10px}#map-sheet.open>*{flex:none}#map-sheet .gs-body{flex:1 1 auto;overflow-y:auto;min-height:0;padding-bottom:8px}.pc-actions{flex:none;background:var(--bg-surface,var(--panel));margin:8px -16px 0;padding:8px 16px;border-top:1px solid var(--border-hairline,var(--line2))}#map-sheet,.map-sheet{scroll-padding-bottom:118px}#view-explore{padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.view>*:last-child,#view-explore>*:last-child,.hcar-chips,.wing,.minicard,.tl-row,.graph-ego{scroll-margin-bottom:110px}.compare-presets{padding-right:28px;mask-image:linear-gradient(90deg,#000 92%,transparent)}.jump-pills{flex-wrap:wrap;overflow:visible;mask-image:none}}.wing-credit{margin-top:auto}/*data-r62-sheet-cue deleted: cue pill covered Centre here/Andes*//*data-r62-sticky-slice*/.charter-panel .charter-tabs{top:60px;margin-left:-22px;margin-right:-22px;padding:8px 22px 12px;background:var(--bg-canvas,var(--panel));box-shadow:0 14px 14px -14px rgba(0,0,0,.35);border-bottom:1px solid var(--border-hairline)}.charter-panel{scroll-padding-top:132px;padding-top:0}.insp-panel{scroll-padding-top:76px}.detail-head{scroll-margin-top:64px}.detail-head h2,.charter-tabpanel h4{scroll-margin-top:120px}.charter-counts{width:100%;text-wrap:pretty}.charter-crest{align-items:center}.gsheet-head,.gsheet-meta,.gsheet-sum{text-align:left}#hero-photo{display:flex;flex-direction:column}#hero-photo figcaption{order:2}#hero-photo .hcar-filters{order:3;position:relative;z-index:3}.hcar-filters,.hcar-filters button{scroll-margin-bottom:124px}#hero-photo .hcar-ui{order:4}#hero-photo .hcar-count-note{order:5}.grade-pair{text-align:left}.pg-card .pg-title{-webkit-line-clamp:unset;overflow:visible}.lb-row{flex-wrap:wrap}.lb-cap{margin:2px 0}.lb-plaque{background:var(--bg-surface)}.ev-SUPERSEDED{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.6) 3px 5px)}
-/*data-r62-lb-plaque*/.lb-plaque{scroll-padding-top:14px;overscroll-behavior:contain}.lb-fields div{display:flex;gap:8px;margin:0}.lb-fields dt{flex:0 0 72px}.lb-more summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}#tl-preview-year,.hz-year,.wing-comp-cap{font-family:var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0}.gsheet-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px}#cls-established{color:var(--cyan)}#cls-strongly-supported{color:var(--teal)}#cls-provisional{color:#6B6257}#cls-disputed{color:var(--orange)}#cls-hypothesis{color:var(--violet)}#cls-unknown{color:var(--slate)}#cls-retracted{color:var(--crimson)}#cls-superseded{color:var(--rose);text-decoration:line-through}html[data-theme=night] #cls-provisional{color:var(--amber)}.detail-head h2{line-height:1.08;padding-top:2px}.detail-head{scroll-margin-top:calc(var(--chrome-h,52px) + 12px)}#cmp-strip .mini-tl h3{margin-bottom:10px}#cmp-strip .mtl-axis{margin-top:6px}.cmp-selects input{text-overflow:ellipsis}.tl-legend,.tl-scrub{scroll-margin-top:calc(var(--chrome-h,52px) + 8px)}#view-timeline{padding-bottom:calc(96px + var(--bottom-pad,0px))}.charter-jump{top:64px}.lb-plaque .badge{padding:2px 7px}.lb-fields .lic{min-height:30px}
+/*data-r62-lb-plaque*/.lb-plaque{scroll-padding-top:14px;overscroll-behavior:contain}.lb-fields div{display:flex;gap:8px;margin:0}.lb-fields dt{flex:0 0 72px}.lb-more summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}#tl-preview-year,.hz-year,.wing-comp-cap{font-family:var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0}.gsheet-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px}#cls-established{color:var(--grade-established)}#cls-strongly-supported{color:var(--grade-supported)}#cls-provisional{color:#6B6257}#cls-disputed{color:var(--orange)}#cls-hypothesis{color:var(--violet)}#cls-unknown{color:var(--slate)}#cls-retracted{color:var(--crimson)}#cls-superseded{color:var(--rose);text-decoration:line-through}html[data-theme=night] #cls-provisional{color:var(--amber)}.detail-head h2{line-height:1.08;padding-top:2px}.detail-head{scroll-margin-top:calc(var(--chrome-h,52px) + 12px)}#cmp-strip .mini-tl h3{margin-bottom:10px}#cmp-strip .mtl-axis{margin-top:6px}.cmp-selects input{text-overflow:ellipsis}.tl-legend,.tl-scrub{scroll-margin-top:calc(var(--chrome-h,52px) + 8px)}#view-timeline{padding-bottom:calc(96px + var(--bottom-pad,0px))}.charter-jump{top:64px}.lb-plaque .badge{padding:2px 7px}.lb-fields .lic{min-height:30px}
 
 /*data-r64-lightbox-one-frame data-r64-graph-first-frame data-r64-map-legend-clusters*/
 .lightbox{overflow-y:auto}
@@ -2256,6 +2257,7 @@ html{scroll-padding-bottom:110px}
 .badge[data-grade-regrade]::before{margin-top:5px}
 .cmp-selects input,.cmp-selects select{max-width:100%;box-sizing:border-box;min-width:0}
 html[data-theme="night"] .lic,html[data-theme="night"] .licence,html[data-theme="night"] .lab-pill,html[data-theme="night"] .castpill{color:#F0EDE6;background:rgba(240,237,230,.14);border:1px solid rgba(240,237,230,.55)}
+@media (max-width:900px),(max-height:500px){header.topbar{height:auto!important;overflow:hidden}.topbar-in{flex-wrap:nowrap!important;height:52px;overflow:hidden}.mainnav,#fx-toggle,#charter-open{display:none!important}}
 </style>
 
 <style id="verbatim-patch-css">
@@ -2363,7 +2365,7 @@ html[data-theme="night"] .lic,html[data-theme="night"] .licence,html[data-theme=
    ORIGINAL file, loupe stays put, loading progress, phone toolbar */
 .lb-loupe{overflow:visible;background:transparent}
 .lb-loupe canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;background:#14100A}
-.lb-loupe-badge{position:absolute;left:50%;bottom:-15px;z-index:2;transform:translateX(-50%);background:rgba(10,12,16,.88);border:1px solid var(--bronze-dim);color:#F0D9A8;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;pointer-events:none}
+.lb-loupe-badge{position:absolute;left:50%;bottom:-15px;z-index:2;transform:translateX(-50%);background:rgba(23,20,16,.88);border:1px solid var(--bronze-dim);color:#F0D9A8;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;pointer-events:none}
 .lb-hires-pill{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center}
 .lb-hires-pill[hidden]{display:none}
 .lb-pill-bar{display:block;height:5px;border-radius:999px;background:rgba(240,217,168,.22);overflow:hidden}
@@ -2447,8 +2449,8 @@ window.__atlasPlain=plain;
 </style>
 <style id="v318-design-p0">
 
-:root,html[data-theme="paper"]{--cyan:#7A5510;--teal:#2E5E3A;--violet:#8A4B2A;--slate:#6B6257}
-html[data-theme="night"],html[data-theme="dark"]{--cyan:#D4AA63;--teal:#9DBE7A;--violet:#D08C4A;--slate:#A89A86}
+:root,html[data-theme="paper"]{--grade-established:#7A5510;--grade-supported:#2E5E3A;--violet:#8A4B2A;--slate:#6B6257}
+html[data-theme="night"],html[data-theme="dark"]{--grade-established:#D4AA63;--grade-supported:#9DBE7A;--violet:#D08C4A;--slate:#A89A86}
 :focus-visible{outline:2px solid var(--accent-primary,#6E4E1B);outline-offset:2px}
 html.large-text{font-size:118%}
 html.large-text body{font-size:1.06rem;line-height:1.65}
@@ -2518,9 +2520,31 @@ info-off in normal mode lets the stage take the whole height. */
 #image-first-home .hcar-stage{background:#100d09}
 @media (prefers-reduced-motion:reduce){.hslide-slot .hslide-open img{transition:none}}
 </style>
+<style>/* v335 lane8 landscape */@media (max-width:900px),(max-height:500px){header.topbar{height:auto!important;overflow:hidden}.topbar-in{flex-wrap:nowrap!important;height:52px;overflow:hidden}.mainnav,#fx-toggle,#charter-open{display:none!important}}</style><style id="lane6-v335">
+/* lane6-v335 phone/a11y: keyboard-aware sheet height (--vvh set from
+   visualViewport below; 100dvh alone does not shrink for the iOS
+   keyboard, so a sheet Done row can sit under it), large-text reaching
+   px micro-labels, forced-colors beyond inspector controls. */
+.sheet-panel{max-height:calc(var(--vvh,100dvh) - 84px - var(--bottom-pad,0px))}
+@media(max-width:640px){.sheet-panel{max-height:calc(var(--vvh,100dvh) - 12px)}}
+html.large-text .brand-line1{font-size:.72rem}
+html.large-text .brand-line2{font-size:.95rem}
+html.large-text .brand small{font-size:.72rem}
+@media(forced-colors:active){
+ .sheet-panel,.inspector,.bottomnav,.topbar,.b326-card,.c25-card{border:1px solid ButtonText}
+ .sheet button,.bottomnav button,.topbar button{border:1px solid ButtonText}
+}
+</style>
+<script>
+/* lane6-v335: --vvh tracks the visual viewport (keyboard) height. */
+(function(){function set(){try{var h=window.visualViewport?window.visualViewport.height:window.innerHeight;
+document.documentElement.style.setProperty("--vvh",h+"px");}catch(e){}}
+set();if(window.visualViewport){window.visualViewport.addEventListener("resize",set);
+window.visualViewport.addEventListener("scroll",set);}window.addEventListener("orientationchange",set);})();
+</script>
 </head>
 <body>
-<noscript><div style="padding:24px;font-family:Georgia,serif;max-width:640px;margin:0 auto"><h1>The Ancient History Cyclopedia Atlas</h1><p>This atlas needs JavaScript to show its 2,070 records, photographs and maps. Please enable JavaScript, or use a browser with JavaScript turned on — nothing else is required and no account is needed.</p></div></noscript>
+<noscript><div style="padding:24px;font-family:Georgia,serif;max-width:640px;margin:0 auto"><h1>The Ancient History Cyclopedia Atlas</h1><p>This atlas needs JavaScript to show its 2,084 records, photographs and maps. Please enable JavaScript, or use a browser with JavaScript turned on — nothing else is required and no account is needed.</p></div></noscript>
 <a class="skip-link" href="#main">Skip to Atlas content</a>
 <div class="boot-veil" id="boot-veil" role="status" aria-live="polite">
   <div class="boot-card">
@@ -2573,7 +2597,7 @@ info-off in normal mode lets the stage take the whole height. */
         <p class="lede">Human antiquity, claim by claim — each with its evidence grade and a traceable source. Nothing is fact because an AI says so.</p>
         <div class="hero-rule"></div>
         <div class="rule"><strong>The rule of this Atlas:</strong> each record separates what was physically discovered, how it was dated, what researchers infer, what remains uncertain, and what is disputed — claim by claim, each with its classification and sources open for inspection.</div>
-        <div class="hero-search-row"><button class="hero-search-door" id="hero-search-door" type="button">Search 2,070 records — try Göbekli Tepe, Gilgamesh, Ledi-Geraru…</button><button class="hero-large-text" id="large-text-toggle" type="button" aria-pressed="false">Large text</button></div>
+        <div class="hero-search-row"><button class="hero-search-door" id="hero-search-door" type="button">Search 2,084 records — try Göbekli Tepe, Gilgamesh, Ledi-Geraru…</button><button class="hero-large-text" id="large-text-toggle" type="button" aria-pressed="false">Large text</button></div>
         <div class="hero-cta" role="group" aria-label="Start exploring">
           <button class="cta-primary cta-reader" id="cta-reader">Read ancient texts in English →</button>
           <button class="cta-btn" id="cta-tour">Start an expedition →</button>
@@ -3034,8 +3058,8 @@ info-off in normal mode lets the stage take the whole height. */
     <div class="foot-lockup"><img class="brand-mark" src="assets/logo-mark.webp" alt="" width="160" height="160"><span class="brand-words"><span class="brand-line1">THE ANCIENT HISTORY</span><span class="brand-line2">CYCLOPEDIA ATLAS</span><span class="tick-rule" aria-hidden="true"></span></span></div>
     <p class="foot-tag">The evidence is the authority — an evidence-based archaeological archive in which every claim carries its own evidence classification and a traceable source.</p>
     <p>An evidence-based atlas of the ancient world. This collection was checked against cited sources (whether each source was opened is not recorded); background references are labelled and never counted for any grade — background-only claims are quarantined with their confidence grade withdrawn, and Established requires at least two counted sources. Records carry claim-level evidence classifications; retracted material remains visible, clearly quarantined, so the correction is part of the record.</p>
-    <p class="foot-meta"><span id="foot-pack">Data pack v4.36.0 · 2,070 records (2,038 main collection + 32 newly added) · 23,454 claims in the main collection (+187 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</span><br>
-    <span id="foot-build">Build v4.79.0-v334</span><br>
+    <p class="foot-meta"><span id="foot-pack">Data pack v4.36.0 · 2,084 records (2,038 main collection + 46 newly added) · 23,454 claims in the main collection (+258 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</span><br>
+    <span id="foot-build">Build v4.80.0-v335</span><br>
     Photographs are reproduced under the licences shown beside each image. Map coastlines and rivers drawn from Natural Earth (public domain); timeline periods from PeriodO (CC0). Ancient texts via Perseus, CDLI/ORACC/ePSD2 and the Bible translations named in the reader (including the World English Bible, WEB); the flat map is drawn with Leaflet. One generic picture credit remains — the Shanidar photograph, whose source names no author; every other incomplete credit is labelled incomplete beside its image.<br>
     Produced by The Ancient History Cyclopedia Atlas research programme — architecture, research operations and AI-assisted checking inside this project, not independently reviewed.</p>
   </div>
@@ -3044,7 +3068,7 @@ info-off in normal mode lets the stage take the whole height. */
   <div class="insp-scrim" id="charter-scrim"></div>
   <div class="insp-panel charter-panel">
     <div class="insp-head charter-head"><button class="insp-close" id="charter-close">Close ✕</button></div>
-    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">2,070 records (2,038 main collection + 32 newly added) · 23,454 claims in the main collection (+187 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</div></div></div>
+    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">2,084 records (2,038 main collection + 46 newly added) · 23,454 claims in the main collection (+258 newly added) · 7,207 sources in the main collection<br>2,277 relationships in the main collection · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</div></div></div>
     <p class="coll-tag">The rules of this Atlas</p>
     <h3>Evidence Charter &amp; Gates</h3>
     <p style="color:var(--ink2)">Nothing in The Ancient History Cyclopedia Atlas is promoted to historical fact because an AI says so. Every claim carries one of eight evidence classifications, assigned by the AI-assisted pipeline, AI-assisted and checked inside the same project. Review status: AI-audited, not peer-reviewed. No independent scholar has refereed this collection. Screenshot/interface audits check that screens follow the Atlas's own labelling rules and that totals reconcile; they do not validate the claim grades. Expert or independent review, if it ever happens, will be listed here with who reviewed what, and when.</p>
@@ -3096,7 +3120,7 @@ info-off in normal mode lets the stage take the whole height. */
     <section class="charter-tabpanel" id="cpanel-health" data-cpanel="health" role="tabpanel" aria-labelledby="ctab-health" hidden>
     <h4>System health</h4>
     <p style="color:var(--ink2)">On every visit the Atlas runs a self-test after it opens: it re-counts the data pack, checks that every claim links to a source ID in the pack (whether each source was opened is not recorded), that every relationship points at a real record, that undeciphered scripts stay locked, and that the map rendered cleanly. The results appear here — nothing is hidden.</p>
-    <p id="sys-health-build" style="color:var(--ink2)">Build v4.79.0-v334</p>
+    <p id="sys-health-build" style="color:var(--ink2)">Build v4.80.0-v335</p>
     <p id="sys-health-summary" style="color:var(--ink2)">Self-test runs a moment after the Atlas opens…</p>
     <dl class="charter-dl" id="sys-health"></dl><p style="color:var(--ink2)">Coverage &amp; quality metrics (derived live, denominators shown, poor numbers included) and the corrections ledger live in the academic layer — loaded on first tap, never at boot.</p><p><button class="backbtn" data-academic="health">Coverage &amp; quality</button> <button class="backbtn" data-academic="corrections">Corrections &amp; report an error</button></p>
     <p style="color:var(--ink2)">Seven plain-language checks are recomputed live on every visit; the evidence checks must read zero, and thin-record debt is shown as a live count, never hidden: no Established claim, dating or relationship resting on a background reference alone; no background-only claim carrying a confidence grade (1,589 quarantined, status retained where disputed/retracted/superseded); no single-source Established claim; records with fewer than twenty-five claims are counted live (swarm v308 thin records are labelled in their dossiers and queued for deepening, never padded); no record resting on a single cited source; no text without its catalogue details; and no picture with an incomplete licence or credit. The live counts are in the list above. Part of the library is counted in the totals but not yet cited by a claim — that is disclosed, not hidden, and the Sources library shows what each source is cited by.</p>
@@ -3108,7 +3132,7 @@ info-off in normal mode lets the stage take the whole height. */
     <p><span class="prefrow"><button class="backbtn" id="dg-safe">Safe Mode preview</button><button class="backbtn" id="dg-data">Corrupt-data test</button><button class="backbtn" id="dg-squeeze">Squeezed-map test</button></span></p>
     <p id="dg-status" style="color:var(--ink2)"></p>
     </section>
-    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,070. Expert-reviewed: 0 of 2,070.</p>
+    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,084. Expert-reviewed: 0 of 2,084.</p>
   </div>
 </div>
 <nav class="bottomnav" aria-label="Atlas sections">
@@ -3819,8 +3843,8 @@ function mergeRecordDetail(stub, detail) {
   window.__atlasExpandedWatchdog=watchdog;
 })();
 </script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.79.0-v334"></script><script defer src="assets/verified313.js?v=v4.79.0-v334"></script><script defer src="assets/inspect-all.js?v=v4.79.0-v334"></script><script defer src="assets/best326.js?v=v4.79.0-v334"></script><script defer src="assets/lane5.js?v=v4.79.0-v334"></script><script defer src="assets/image-first-home.js?v=v4.79.0-v334"></script>
-<script defer src="assets/v334-fix.js?v=v4.79.0-v334"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.80.0-v335"></script><script defer src="assets/verified313.js?v=v4.80.0-v335"></script><script defer src="assets/inspect-all.js?v=v4.80.0-v335"></script><script defer src="assets/best326.js?v=v4.80.0-v335"></script><script defer src="assets/lane5.js?v=v4.80.0-v335"></script><script defer src="assets/image-first-home.js?v=v4.80.0-v335"></script>
+<script defer src="assets/v335-fix.js?v=v4.80.0-v335"></script>
 <script>
 /* v318: home search door delegates to existing search; large-text toggle persists. */
 (function(){var d=document.getElementById("hero-search-door");if(d)d.addEventListener("click",function(){var t=document.getElementById("top-search")||document.getElementById("fb-search");if(t)t.click();});
