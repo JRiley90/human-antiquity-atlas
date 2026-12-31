@@ -695,6 +695,19 @@ var s=shortProse(cap);
 s=s.replace(/\s*\(www\.[^)]*\)/g,"");
 return s;
 }
+/* v331: hero caption display trim — never cut mid-parenthetical or mid-word.
+   Full caption stays on the record (caption button opens it). */
+function heroCaption(cap){
+var s=shortCaption(cap);
+if(s.length<=210) return s;
+var cut=s.slice(0,210);
+var sent=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("; "));
+if(sent>110) return cut.slice(0,sent+1);
+var open=cut.lastIndexOf("("), close=cut.lastIndexOf(")");
+if(open>close) cut=cut.slice(0,open);
+cut=cut.replace(/\s+\S*$/,"").replace(/[\s,;:—-]+$/,"");
+return cut+"\u2026";
+}
 function shortCredit(credit){
 if(!credit) return credit;
 var s=shortProse(String(credit));
@@ -767,6 +780,8 @@ return !!(m && m.hero_eligible && x.credit && x.licence_code && x.source_url
 /* Round 50+51: generic contributor credits labelled incomplete at render. */
 function creditLabel(m){
 var c=(mediaMeta(m).credit||"").replace(/\s+,/g,",").replace(/\s*\((?:CC0|CC [^)]*|Public domain|Open Access[^)]*)\)\s*$/,"");/*data-r61-licence-once*/
+/* v332: one attribution separator everywhere — ", via Wikimedia Commons" */
+c=c.replace(/\s*\/\s*Wikimedia Commons/g,", via Wikimedia Commons").replace(/,\s*(?!via\s)Wikimedia Commons/g,", via Wikimedia Commons");
 c=c.replace(/^Wikimedia Commons contributor (?=[A-Za-z0-9])/,"");
 if(/^(Wikimedia Commons contributor|Wikimedia Commons\b|via\b)/.test(c)) c+=" (author name not captured — credit incomplete, see source page)";
 return c;
@@ -1551,7 +1566,7 @@ if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]) return;
 if(PICTURE_SUPPRESS[m.id] || NC_NOT_DISPLAYED[m.id]) return;
 if(m.licence_status!=="recorded" || m.is_ai_generated) return;
 if(!state.sa && isShareAlike(m)) return;
-var skey=m.source_url||null;
+var skey=m.source_url||(typeof MEDIA_META!=="undefined"&&MEDIA_META[m.id]&&MEDIA_META[m.id][4])||null; /* v330: dedupe key must not depend on detail-merge timing (source_url absent in stubs) */
 if(skey){ if(seenSource[skey]) return; seenSource[skey]=1; }
 byWing[r.collection].push({r:r,m:m});
 });
@@ -1663,6 +1678,7 @@ window.__fillHeroPhoto=function(){
 var el=document.getElementById("hero-photo");
 if(!el || el.dataset.filled) return;
 el.dataset.deckFromFull=(window.__atlasMediaReady && (!window.__atlasGate || window.__atlasGate.allReady()))?"1":"";
+try{var __sig0=featuredCounts();el.dataset.featuredSig=__sig0.total+"|"+HERO_WINGS.map(function(w){return __sig0.byWing[w];}).join(",");}catch(e){}
 var daySeed=Math.floor(Date.now()/86400000);
 var heroWing="", heroSeed=daySeed;
 var slides=heroDeck(heroSeed,"",false);
@@ -1690,7 +1706,7 @@ el.innerHTML=
 +'<div class="hcar-progress" id="hero-indicators" role="img" aria-label="Photograph 1 of '+N.toLocaleString("en-GB")+'"><span class="hcar-track"><span class="hcar-fill" id="hcar-fill"></span></span><span class="hcar-count" id="hcar-count">001 / '+N.toLocaleString("en-GB")+'</span></div>'
 +'<button class="hcar-btn" id="hcar-shuffle" aria-label="Shuffle the full gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>'
 +'<button class="hcar-btn" id="hcar-next" data-testid="hero-next-btn" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>'
-+'<p class="hcar-count-note"><b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds '+RECORDS.length.toLocaleString("en-GB")+' records and '+totalMedia.toLocaleString("en-GB")+' counted media, of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.</p>';
++'<p class="hcar-count-note"><b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds 2,047 records — '+RECORDS.length.toLocaleString("en-GB")+' in the main collection plus 9 newly added — and '+totalMedia.toLocaleString("en-GB")+' counted media in the main collection (6 further exact photographs sit on the newly added records), of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.</p>';
 var stage=document.getElementById("hcar-stage"), track=document.getElementById("hcar-track");
 var cur=0, radius=0, animating=false; /* radius 0: slide 0 only until idle */
 function pad(n){ return (n<10?"00":n<100?"0":"")+n; }
@@ -1743,10 +1759,10 @@ function renderCaption(){
 var s=slides[cur];
 document.getElementById("hslide-title").textContent=s.r.title||"";
 var capEl=document.getElementById("hslide-cap");
-capEl.textContent=shortCaption(mediaMeta(s.m).caption);
+capEl.textContent=heroCaption(mediaMeta(s.m).caption);
 var capBtn=document.getElementById("hslide-capbtn");
 if(capBtn) capBtn.setAttribute("aria-label","Open the record: "+(s.r.title||"")+" — read the full caption");
-document.getElementById("hslide-credit").textContent=[s.r.dating&&s.r.dating.display_label, s.r.place&&s.r.place.modern_country, gradeText(s.r), creditLabel(s.m)].filter(Boolean).join(" · ");
+document.getElementById("hslide-credit").textContent=[s.r.dating&&s.r.dating.display_label?String(s.r.dating.display_label).split(";")[0]:null, s.r.place&&s.r.place.modern_country, gradeText(s.r), creditLabel(s.m)].filter(Boolean).join(" · "); /* v331: short dating clause so meta + chips fit above bottom nav */
 document.getElementById("hslide-lic").innerHTML=licBadge(s.m,true);
 document.getElementById("hcar-wing").textContent=COLL_LABEL[s.r.collection]||s.r.collection;
 var fill=document.getElementById("hcar-fill");
@@ -1859,7 +1875,7 @@ imagery — every wing fronts a photograph with a recorded licence of its own
 subject, never a chart, diagram or first-record accident. Fall back to
 the first-record rule only if a mapped asset is missing. */
 var WING_IMG={civilisation:"med_machu-picchu_01",humans:"med_chauvet-cave-paintings_01",discovery:"med_great-pyramid-of-khufu_01",technology:"med_oldowan-acheulean-lithic-industries_02",texts:"med_rosetta-stone_01",unresolved:"med_phaistos-disc_01"};
-var wingLegend='<p class="wing-legend" data-wing-legend>Evidence mix in each bar: '+CLASSES.map(function(k){ return '<span class="lg-item"><span class="lg-dot" style="background:'+(classColor(k)||"#8a7a52")+'"></span>'+esc(CLASS_LABEL[k]||k)+'</span>'; }).join(" ")+'<span>'+RECORDS.length.toLocaleString("en-GB")+' records in total; each record lives in one wing.</span></p>';
+var wingLegend='<p class="wing-legend" data-wing-legend>Evidence mix in each bar: '+CLASSES.map(function(k){ return '<span class="lg-item"><span class="lg-dot" style="background:'+(classColor(k)||"#8a7a52")+'"></span>'+esc(CLASS_LABEL[k]||k)+'</span>'; }).join(" ")+'<span>'+RECORDS.length.toLocaleString("en-GB")+' records in the six wings below; 9 newly added records are listed separately — 2,047 records in the Atlas in total.</span></p>';
 box.innerHTML=wingLegend+COLLS.filter(function(c){ return c[0]!=="all"; }).map(function(c){
 var recs=RECORDS.filter(function(r){ return r.collection===c[0]; });
 var mappedId=WING_IMG[c[0]];
@@ -4071,7 +4087,7 @@ No offscreen world bitmap exists any more; worldBmp / lgmBmp stay null
 and the teardown guards below simply skip them. */
 function buildWorldBitmap(){ return null; }
 /* Clusters: screen-space buckets, radius 24px <1.4, 26px <2.2, 18px <4, dissolved >=4. */
-function clusterRadiusPx(){ return cam.s<2.2?Math.max(10,Math.min(14,9*ppd())):(cam.s<4?18:0); }
+function clusterRadiusPx(){ return cam.s<1.4?28:(cam.s<2.2?26:(cam.s<4?20:0)); } /* v331: world-zoom declutter — merge crowded sites into fewer, readable clusters */
 function clusterDissolveZoom(){ return 4.0; }
 
 var _projA=new Float64Array(3), _projB=new Float64Array(3);
@@ -4129,11 +4145,11 @@ displaced the minimum distance, with a leader line back to the true
 centroid when displaced >12px. Singles keep their true position. */
 var multi=_clusterOut.slice()
 .sort(function(a,b){ return b.members.length-a.members.length; });
-for(var iter=0;iter<40;iter++){
+for(var iter=0;iter<90;iter++){ /* v332: more declutter passes, clamp inside the loop so edge pairs resolve */
 var moved=false;
 for(var ai=0;ai<multi.length;ai++) for(var bi=ai+1;bi<multi.length;bi++){
 var A=multi[ai], B=multi[bi], dx=B.x-A.x, dy=B.y-A.y;
-var d=Math.sqrt(dx*dx+dy*dy), min=36;
+var d=Math.sqrt(dx*dx+dy*dy), min=41; /* v332: wider centre separation, fewer marker overlaps */
 if(d<min){
 if(d<0.01){ dx=Math.cos(bi*2.399); dy=Math.sin(bi*2.399); d=1; }
 if(A.single&&B.single){ /* Round 53: both singles keep true coords */ }
@@ -4143,6 +4159,7 @@ else { var push=(min-d)/d; B.x+=dx*push; B.y+=dy*push; }
 moved=true;
 }
 }
+_clusterOut.forEach(function(c){ if(!c.single){ c.x=Math.max(24,Math.min(mW-24,c.x)); c.y=Math.max(24,Math.min(mH-24,c.y)); } });
 if(!moved) break;
 }
 _clusterOut.forEach(function(c){ c.x=Math.max(24,Math.min(mW-24,c.x)); c.y=Math.max(24,Math.min(mH-24,c.y)); });
@@ -9021,7 +9038,7 @@ var prevLibReady=window.__atlasOnLibraryReady;
 window.__atlasOnLibraryReady=function(){ if(prevLibReady){ try{ prevLibReady(); }catch(e){} } try{ recountMediaTotals(); }catch(e){} refillClaimsTotals();
 /* Round 57: detail-shard arrival must never leave stub rendering. */
 try{ if(currentView==="photos") renderPhotos(); }catch(e){}try{ renderCards(); }catch(e){}try{ renderTimeline(); }catch(e){}try{ renderTlPreview(); }catch(e){}
-try{ var hp=document.getElementById("hero-photo"); if(hp && hp.dataset.filled && !hp.dataset.deckFromFull){ delete hp.dataset.filled; window.__fillHeroPhoto(); } }catch(e){}
+try{ var hp=document.getElementById("hero-photo"); if(hp && hp.dataset.filled && (!hp.dataset.deckFromFull || (function(){try{var s=featuredCounts();return hp.dataset.featuredSig!==s.total+"|"+HERO_WINGS.map(function(w){return s.byWing[w];}).join(",");}catch(e){return false;}})())){ /* v330: refill if featured set changed after fill (count flip 1235->1234) */ delete hp.dataset.filled; window.__fillHeroPhoto(); } }catch(e){}
 try{ if(typeof lbState!=="undefined" && lbState.open) renderInspector(); }catch(e){}
 };
 }
@@ -11087,7 +11104,7 @@ window.__atlasOnMediaReady=function(){
 try{ if(typeof scanArchiveImages==="function") scanArchiveImages(); }catch(e){}
 try{ renderWingFronts(); }catch(e){}
 try{ var hp=document.getElementById("hero-photo");
-if(hp && hp.dataset.filled && !hp.dataset.deckFromFull){
+if(hp && hp.dataset.filled && (!hp.dataset.deckFromFull || (function(){try{var s=featuredCounts();return hp.dataset.featuredSig!==s.total+"|"+HERO_WINGS.map(function(w){return s.byWing[w];}).join(",");}catch(e){return false;}})())){ /* v330: refill if featured set changed after fill (count flip 1235->1234) */
 var keepId=null;
 try{ var sl=window.__ATLAS_HERO__.slides(); keepId=sl[window.__ATLAS_HERO__.index()].media; }catch(e2){}
 delete hp.dataset.filled; window.__fillHeroPhoto();
