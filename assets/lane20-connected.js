@@ -746,3 +746,186 @@
   document.addEventListener("wheel", queue, { capture: true, passive: true });
   document.addEventListener("keyup", queue, true);
 })();
+
+
+/* Atlas v346 WOW motion (appended to lane20-connected.js — no extra
+   script tag). Transform/opacity only, IO-gated, reduced-motion off.
+   Content is visible by default; this script only enhances. */
+(function () {
+  "use strict";
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduced = mq.matches;
+  var root = document.documentElement;
+
+  /* gold scroll-progress thread (functional indicator) */
+  var bar = document.createElement("div");
+  bar.id = "v346-progress"; bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + p + ")";
+      heroParallax();
+    });
+  }
+
+  /* hero parallax: independent `translate` property so it composes
+     with the Ken Burns transform animation; clamped, hero-only. */
+  var hero = null, heroVisible = true;
+  function heroParallax() {
+    if (reduced || !hero || !heroVisible) return;
+    var r = hero.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var centre = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+    var py = Math.max(-16, Math.min(16, centre * -28));
+    hero.style.setProperty("--v346-py", py.toFixed(1) + "px");
+  }
+
+  if (reduced) { window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); return; }
+  root.classList.add("v346-motion");
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- scroll reveals with capped stagger ---------- */
+  var SEL = "#view-explore .rail-h,#view-explore .rail-sub,#v330-new,.hero," +
+    ".hstrip-tile,.wing,.ewing,.jcard,.minicard,.v330-card,#cards .card," +
+    "#hero-stats,.textcard,#view-detail .factgrid,#view-detail .claim-group";
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("v346-in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }) : null;
+
+  function scan() {
+    if (!io) return;
+    var nodes = document.querySelectorAll(SEL);
+    var perParent = new WeakMap();
+    nodes.forEach(function (el) {
+      if (el.dataset.v346) return;
+      el.dataset.v346 = "1";
+      var parent = el.parentElement || document.body;
+      var i = perParent.get(parent) || 0;
+      perParent.set(parent, i + 1);
+      el.style.setProperty("--v346-i", String(i % 6));
+      el.classList.add("v346-reveal");
+      io.observe(el);
+    });
+  }
+  scan();
+  /* watchdog: anything already in the viewport must never stay hidden */
+  setTimeout(function () {
+    document.querySelectorAll(".v346-reveal:not(.v346-in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("v346-in");
+    });
+  }, 2600);
+  var scanQueued = false;
+  new MutationObserver(function () {
+    if (scanQueued) return; scanQueued = true;
+    setTimeout(function () { scanQueued = false; scan(); if (!document.querySelector('.v346-motion-toggle')) heroWired = false; wireHero(); }, 350);
+  }).observe(document.body, { childList: true, subtree: true });
+
+  /* ---------- animated counters: final values exact & honest ---------- */
+  function animateCounter(b) {
+    if (b.dataset.v346Counted) return;
+    var finalText = b.textContent.trim();
+    var m = finalText.match(/^([\d,]+)(.*)$/);
+    if (!m) return;
+    var target = parseInt(m[1].replace(/,/g, ""), 10);
+    if (!isFinite(target) || target <= 0) return;
+    b.dataset.v346Counted = "1";
+    b.setAttribute("aria-label", finalText);
+    var suffix = m[2] || "", dur = 1150, t0 = null;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(2, -10 * p); /* easeOutExpo */
+      if (p >= 1) { b.textContent = finalText; return; }
+      b.textContent = Math.round(target * eased).toLocaleString("en-GB") + suffix;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var stats = document.getElementById("hero-stats");
+  if (stats && "IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          stats.querySelectorAll(".stat b").forEach(animateCounter);
+          cio.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    cio.observe(stats);
+  }
+
+  /* ---------- view enter transitions (enter-only; router hides) ---------- */
+  var lastView = null;
+  function viewEnter() {
+    var v = document.querySelector(".view:not([hidden])");
+    if (!v || v === lastView) return;
+    lastView = v;
+    v.classList.remove("v346-enter");
+    void v.offsetWidth; /* restart animation */
+    v.classList.add("v346-enter");
+    setTimeout(function () { v.classList.remove("v346-enter"); }, 500);
+  }
+  window.addEventListener("hashchange", function () { setTimeout(viewEnter, 60); });
+  new MutationObserver(function () { viewEnter(); })
+    .observe(document.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+
+  /* ---------- hero: pause off-screen/hidden + pause control + caption fade ---------- */
+  var heroWired = false;
+  function wireHero() {
+    hero = document.getElementById("image-first-home");
+    var stage = hero && hero.querySelector(".hcar-stage");
+    if (!hero || !stage || heroWired) { heroParallax(); return; }
+    heroWired = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        heroVisible = es[0].isIntersecting;
+        root.classList.toggle("v346-hero-paused", !heroVisible || document.hidden);
+      }, { rootMargin: "120px" }).observe(stage);
+    }
+    document.addEventListener("visibilitychange", function () {
+      root.classList.toggle("v346-hero-paused", document.hidden || !heroVisible);
+    });
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "v346-motion-toggle";
+    btn.textContent = "Pause motion"; btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var paused = root.classList.toggle("v346-hero-paused");
+      btn.textContent = paused ? "Play motion" : "Pause motion";
+      btn.setAttribute("aria-pressed", String(paused));
+    });
+    stage.appendChild(btn);
+    var title = document.getElementById("hslide-title");
+    var cap = hero.querySelector("#hero-photo figcaption");
+    if (title && cap) {
+      new MutationObserver(function () {
+        cap.classList.remove("v346-cap-swap"); void cap.offsetWidth;
+        cap.classList.add("v346-cap-swap");
+      }).observe(title, { childList: true, characterData: true, subtree: true });
+    }
+    heroParallax();
+  }
+  wireHero();
+  onScroll();
+
+  /* live reduced-motion toggle: stop everything, reveal all */
+  if (mq.addEventListener) mq.addEventListener("change", function (e) {
+    if (!e.matches) return;
+    reduced = true;
+    root.classList.remove("v346-motion");
+    root.classList.add("v346-hero-paused");
+    document.querySelectorAll(".v346-reveal").forEach(function (el) { el.classList.add("v346-in"); });
+    document.querySelectorAll("#hero-stats .stat b").forEach(function (b) {
+      if (b.getAttribute("aria-label")) b.textContent = b.getAttribute("aria-label");
+    });
+  });
+})();
+

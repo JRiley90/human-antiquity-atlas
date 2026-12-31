@@ -3,7 +3,7 @@ var SOURCES = ATLAS.sources, RECORDS = ATLAS.records, RELS = ATLAS.relationships
 var byId = {}; RECORDS.forEach(function(r){ byId[r.id]=r; });
 var CLASSES = ["ESTABLISHED","STRONGLY_SUPPORTED","PROVISIONAL","DISPUTED","HYPOTHESIS","UNKNOWN","RETRACTED","SUPERSEDED"];
 var CLASS_LABEL = {ESTABLISHED:"Established",STRONGLY_SUPPORTED:"Strongly supported",PROVISIONAL:"Provisional",DISPUTED:"Disputed",HYPOTHESIS:"Hypothesis",UNKNOWN:"Unknown",RETRACTED:"Retracted",SUPERSEDED:"Superseded"};
-/*data-r60-grade-parity*/var _CCP=["#7A5510","#1B5E3C","#6B6257","#9A5B13","#8A4B2A","#211D18","#B42318","#9D2C4A"],_CCN=["#D4AA63","#9DBE7A","#F5B544","#E59A3E","#D08C4A","#A89A86","#F07171","#F08BB4"];
+/*data-r60-grade-parity*/var _CCP=["#7A1F22","#1A1A1A","#6E7278","#C2410C","#78716C","#454545","#B42318","#4B4F57"],_CCN=["#D4AA63","#9DBE7A","#F5B544","#E59A3E","#D08C4A","#A89A86","#F07171","#F08BB4"];
 function classColor(k){return (document.documentElement.getAttribute("data-theme")==="night"?_CCN:_CCP)[CLASSES.indexOf(k)];}
 var COLLS = [["all","All collections"],["civilisation","Civilisations"],["humans","Ancient humans"],["discovery","Discoveries"],["technology","Tools & technology"],["texts","Texts & scripts"],["unresolved","Unresolved"]];
 var COLL_LABEL = {civilisation:"Civilisation",humans:"Ancient humans",discovery:"Discovery",technology:"Tools & technology",texts:"Text & script",unresolved:"Unresolved"};
@@ -670,6 +670,7 @@ return s;
    Full caption stays on the record (caption button opens it). */
 function heroCaption(cap){
 var s=shortCaption(cap);
+return s; /* v345: caption shown in full, never truncated */
 if(s.length<=210) return s;
 var cut=s.slice(0,210);
 var sent=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("; "));
@@ -4122,25 +4123,25 @@ ctx.save();
 /* obsidian halo: every evidence-coded pin sits on a dark disc so it
 reads against land, ocean and arcs alike */
 ctx.beginPath(); ctx.arc(x,y,rad+3.2,0,6.2832);
-ctx.fillStyle="rgba(11,9,7,0.82)"; ctx.fill();
-ctx.lineWidth=1; ctx.strokeStyle="rgba(222,194,122,0.35)"; ctx.stroke();
+ctx.fillStyle="rgba(23,25,30,0.85)"; ctx.fill();
+ctx.lineWidth=1; ctx.strokeStyle="rgba(255,255,255,0.55)"; ctx.stroke();
 if(cls==="ESTABLISHED"){
 ctx.beginPath(); ctx.moveTo(x,y-rad); ctx.lineTo(x+rad*0.78,y); ctx.lineTo(x,y+rad); ctx.lineTo(x-rad*0.78,y); ctx.closePath();
-ctx.fillStyle=classColor("ESTABLISHED"); ctx.fill(); ctx.lineWidth=1.6; ctx.strokeStyle="#3A2A10"; ctx.stroke();
+ctx.fillStyle=classColor("ESTABLISHED"); ctx.fill(); ctx.lineWidth=1.6; ctx.strokeStyle="#1A1A1A"; ctx.stroke();
 } else if(cls==="STRONGLY_SUPPORTED"){
 /* bronze circle */
 ctx.beginPath(); ctx.arc(x,y,rad*0.82,0,6.2832);
-ctx.fillStyle="#CFA25B"; ctx.fill(); ctx.lineWidth=2.2; ctx.strokeStyle="#6E5320"; ctx.stroke();
-ctx.beginPath(); ctx.arc(x,y,2.4,0,6.2832); ctx.fillStyle="#241A08"; ctx.fill();
+ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=2.2; ctx.strokeStyle="#1A1A1A"; ctx.stroke();
+ctx.beginPath(); ctx.arc(x,y,2.4,0,6.2832); ctx.fillStyle="#7A1F22"; ctx.fill();
 } else if(cls==="PROVISIONAL" || cls==="HYPOTHESIS"){
 /* slate triangle */
 ctx.beginPath(); ctx.moveTo(x,y-rad); ctx.lineTo(x+rad*0.9,y+rad*0.72); ctx.lineTo(x-rad*0.9,y+rad*0.72); ctx.closePath();
-ctx.fillStyle=cls==="PROVISIONAL"? "#8A7D6B" : col; ctx.fill(); ctx.lineWidth=1.4; ctx.strokeStyle="#14100A"; ctx.stroke();
+ctx.fillStyle=cls==="PROVISIONAL"? "#6E7278" : col; ctx.fill(); ctx.lineWidth=1.4; ctx.strokeStyle="#1A1A1A"; ctx.stroke();
 } else if(cls==="DISPUTED"){
 /* amber broken ring */
-ctx.beginPath(); ctx.arc(x,y,rad*0.85,Math.PI*0.18,Math.PI*0.82); ctx.strokeStyle="#C98A2D"; ctx.lineWidth=3; ctx.stroke();
+ctx.beginPath(); ctx.arc(x,y,rad*0.85,Math.PI*0.18,Math.PI*0.82); ctx.strokeStyle="#C2410C"; ctx.lineWidth=3; ctx.stroke();
 ctx.beginPath(); ctx.arc(x,y,rad*0.85,Math.PI*1.18,Math.PI*1.82); ctx.stroke();
-ctx.beginPath(); ctx.arc(x,y,2.2,0,6.2832); ctx.fillStyle="#C98A2D"; ctx.fill();
+ctx.beginPath(); ctx.arc(x,y,2.2,0,6.2832); ctx.fillStyle="#C2410C"; ctx.fill();
 } else if(cls==="RETRACTED"){
 /* crimson ring + cross */
 ctx.beginPath(); ctx.arc(x,y,rad*0.85,0,6.2832); ctx.strokeStyle="#E11D48"; ctx.lineWidth=2.6; ctx.stroke();
@@ -4158,8 +4159,8 @@ if(prec==="parish_or_region"||prec==="calculated_representative"){
 /* representative point: hollow centre at every zoom, whatever
 the evidence class — never drawn as an exact-site dot */
 ctx.beginPath(); ctx.arc(x,y,3.1,0,6.2832);
-ctx.fillStyle="#0D0A07"; ctx.fill();
-ctx.lineWidth=1.4; ctx.strokeStyle="#C98A2D"; ctx.stroke();
+ctx.fillStyle="#1A1A1A"; ctx.fill();
+ctx.lineWidth=1.4; ctx.strokeStyle="#FFFFFF"; ctx.stroke();
 }
 ctx.restore();
 }
@@ -4391,19 +4392,19 @@ drawnNodeCount++;
 } else {
 var wc=worstClass(cl.members);
 if(cl.ox!=null && Math.hypot(cl.x-cl.ox,cl.y-cl.oy)>12){
-ctx.save(); ctx.strokeStyle="rgba(222,194,122,0.65)"; ctx.lineWidth=1.2;
+ctx.save(); ctx.strokeStyle="rgba(23,25,30,0.45)"; ctx.lineWidth=1.2;
 ctx.beginPath(); ctx.moveTo(cl.ox,cl.oy); ctx.lineTo(cl.x,cl.y); ctx.stroke();
-ctx.beginPath(); ctx.arc(cl.ox,cl.oy,2.5,0,6.2832); ctx.fillStyle="#DEC27A"; ctx.fill(); ctx.restore();
+ctx.beginPath(); ctx.arc(cl.ox,cl.oy,2.5,0,6.2832); ctx.fillStyle="#7A1F22"; ctx.fill(); ctx.restore();
 }
 ctx.save();
 ctx.beginPath(); ctx.arc(cl.x,cl.y,10,0,6.2832);
-ctx.fillStyle="#1C1A13"; ctx.fill();
-ctx.lineWidth=2.6; ctx.strokeStyle=classColor(bestClass(cl.members))||"#CFA25B"; ctx.stroke();
+ctx.fillStyle="#7A1F22"; ctx.fill();
+ctx.lineWidth=2.6; ctx.strokeStyle="#1A1A1A"; ctx.stroke();
 if(wc==="DISPUTED" || wc==="RETRACTED"){
 ctx.beginPath(); ctx.arc(cl.x,cl.y,13,0,6.2832);
 ctx.lineWidth=2; ctx.strokeStyle=classColor(wc)||"#FB923C"; ctx.stroke();
 }
-ctx.fillStyle="#DEC27A"; ctx.font="700 11px ui-monospace,monospace"; ctx.textAlign="center"; ctx.textBaseline="middle";
+ctx.fillStyle="#FFFFFF"; ctx.font="700 11px ui-monospace,monospace"; ctx.textAlign="center"; ctx.textBaseline="middle";
 ctx.fillText(String(cl.members.length),cl.x,cl.y+1);
 ctx.restore();
 var ce=_hitAt(_hitPool,hitItems.length);
