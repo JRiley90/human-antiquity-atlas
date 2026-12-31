@@ -234,8 +234,6 @@ function injectRecordTools(){var m=location.hash.match(/^#\/record\/([^?]+)/);va
  bar.innerHTML='<div class="c25-row">'+
   '<button class="c25-btn" data-c25="how" data-id="'+esc(id)+'">How we know</button>'+
   '<button class="c25-btn" data-c25="contemp" data-id="'+esc(id)+'">Alive at the same time as…</button>'+
-  '<button class="c25-btn" data-c25="cite" data-id="'+esc(id)+'">Copy citation</button>'+
-  '<button class="c25-btn" data-c25="save" data-id="'+esc(id)+'">Save</button>'+
   '<button class="c25-btn" data-c25="teacher" data-id="'+esc(id)+'">Teacher sheet</button></div>';
  main.insertBefore(bar,main.firstChild);}
 /* search preserve: restore q after Back/render */
