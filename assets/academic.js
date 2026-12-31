@@ -53,8 +53,8 @@ function parseSignedYears(s){s=String(s||"");
 function ensureAcademic(){if(D)return Promise.resolve(D);if(loading)return loading;
  var colls=["civilisation","discovery","humans","technology","texts","unresolved"];
  loading=Promise.all([fetchJ("assets/data/atlas-core-index.json"),fetchJ("assets/data/atlas-sources.json"),
-  fetchJ("assets/data/atlas-reader-index.json"),fetchJ("assets/data/atlas-media-nc-index.json"),
-  fetchJ("assets/data/atlas-structural.json"),fetchJ("assets/data/atlas-cuneiform-full.json")]
+  fetchJ("assets/data/atlas-reader-index.json"),fetchJ("assets/data/atlas-small.json").then(function(d){return d.media_nc_index;}),
+  fetchJ("assets/data/atlas-small.json").then(function(d){return d.structural;}),fetchJ("assets/data/atlas-cuneiform-full.json")]
   .concat(colls.map(function(c){return fetchJ("assets/data/atlas-records-"+c+".json");}))).then(function(parts){
   var core=parts[0],srcBlk=unpack(parts[1]),reader=parts[2],nc=parts[3],structural=parts[4],cuneiform=parts[5];
   var cols=core.columns,records={},order=[];

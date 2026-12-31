@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jriley90.github.io/human-antiquity-atlas/sitemap.xml

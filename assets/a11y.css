@@ -1,0 +1,86 @@
+/* Atlas v339 Lane 18 — accessibility additive layer. Load LAST (after lab.css
+   and all inline styles). No blue anywhere; theme vars only, so paper/night
+   both keep computed ratios (see REPORT.md). !important used only where the
+   base layer already uses it against focus (searchbox, heading focus). */
+
+/* ---- Focus visible: double ring readable on canvas, surface, photos and
+   on accent-filled controls. Accent vs canvas: paper #6E4E1B 6.96:1,
+   night #D4AA63 8.77:1 (non-text needs 3:1). ---- */
+:focus-visible{
+  outline:3px solid var(--accent-primary,var(--gold,#6E4E1B)) !important;
+  outline-offset:2px;
+  box-shadow:0 0 0 2px var(--bg-canvas,#F7F5F0),0 0 0 5px var(--accent-primary,var(--gold,#6E4E1B));
+}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus{outline:none !important;box-shadow:none}
+.searchbox:focus-within{
+  outline:3px solid var(--accent-primary,var(--gold,#6E4E1B));
+  outline-offset:2px;border-radius:6px}
+.searchbox input:focus-visible{outline:none !important;box-shadow:none}
+/* Graph SVG nodes: base removes outline and dashes a faint stroke. */
+.gnode:focus,.gedge-hit:focus{outline:none}
+.gnode:focus circle.gnode-main{stroke:var(--accent-primary,var(--gold,#6E4E1B));stroke-width:3px;stroke-dasharray:none}
+.gedge-hit:focus{stroke:var(--accent-primary,var(--gold,#6E4E1B));stroke-width:3px}
+
+/* ---- Skip link: always reachable, above boot veil/sheets ---- */
+.skip-link:focus,.skip-link:focus-visible{
+  top:12px;z-index:1000;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---- Touch targets >=44px (WCAG 2.5.8 AA is 24, AAA/platform is 44) ---- */
+button,[role="button"],summary{min-height:44px;min-width:44px}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{min-height:44px}
+input[type="range"]{min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:24px;height:24px;flex:none}
+label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){
+  min-height:44px;display:flex;align-items:center;gap:10px}
+/* Inline prose links: inline exception applies; make them identifiable
+   without colour alone instead of inflating line height. */
+main p a,main li a,main td a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Contrast fixes (computed in audit-a11y.py) ---- */
+/* Academic selected/pressed was white on gold: night 2.16:1 FAIL.
+   --accent-on is white on paper accent (7.59:1), near-black on night
+   gold (8.77:1). */
+.ac-tabs button[aria-selected="true"],.ac-tabs button[aria-current="true"],
+.ac-btn[data-lens][aria-pressed="true"]{
+  background:var(--accent-primary,var(--gold,#6E4E1B));
+  color:var(--accent-on,#FFFFFF)}
+.ac-dim{color:var(--ink-secondary,var(--ink2,#554E44))}
+input::placeholder,textarea::placeholder{
+  color:var(--ink-secondary,var(--ink2,#554E44));opacity:1}
+/* Form-control boundaries were hairline #DBD5C8 on canvas (1.34:1);
+   accent boundary is 6.96:1 paper / 8.77:1 night (non-text 3:1). */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,textarea{border-color:var(--accent-primary,var(--gold,#6E4E1B))}
+input:disabled,select:disabled,textarea:disabled,button:disabled{opacity:.65}
+
+/* ---- 200% text scaling / reflow ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video{max-width:100%;height:auto}
+h1,h2,h3,h4,p,li,td,th,figcaption{overflow-wrap:break-word}
+button{height:auto}
+html.large-text button,html.large-text a,html.large-text summary{
+  white-space:normal;overflow-wrap:anywhere}
+html.large-text .mainnav,html.large-text .ac-tabs,html.large-text .hero-cta{
+  flex-wrap:wrap}
+html.large-text table{display:block;overflow-x:auto;max-width:100%}
+
+/* ---- Screen-reader-only utility (announcer, inserted h1) ---- */
+.a11y-sr-only{position:absolute !important;width:1px;height:1px;padding:0;
+  margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- Reduced motion: belt-and-braces over the base 14 blocks ---- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto !important}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* ---- Forced colours (Windows High Contrast) ---- */
+@media (forced-colors:active){
+  :focus-visible{outline:3px solid Highlight !important;box-shadow:none}
+  .skip-link{forced-color-adjust:none;background:Canvas;color:LinkText;
+    border:2px solid LinkText}
+  button,a,input,select,textarea,summary{forced-color-adjust:auto}
+}
