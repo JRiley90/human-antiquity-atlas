@@ -853,6 +853,7 @@ t.hidden=false; if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(f
 function undoBookmarkToast(id,title,refresh){ showToast("Removed from Reading list — "+title,"Undo",function(){ if(!isBookmarked(id)) toggleBookmark(id); showToast("Back in your Reading list ★"); if(refresh) refresh(); if(typeof renderExploreRails==="function") renderExploreRails(); }); }
 function isShareAlike(m){ return !!(m && (m.share_alike_required===true || m.share_alike_required===1 || /SA/.test(String(mediaMeta(m).licence_code||"")) || /BY-SA/.test(String(m.licence||"")))); } function mediaVisible(m){ if(window.__atlasTextMode) return false; return m && m.licence_status==="recorded" && !m.is_ai_generated && MEDIA_FILES[m.id] && (state.sa || !isShareAlike(m)); }
 
+var NC_NOT_DISPLAYED={"med_jebel-irhoud-contemporary-singa-calvarium-sudan_01":1};
 var PICTURE_SUPPRESS={
 "med_epic-of-gilgamesh-standard-babylonian_01":1,
 "med_queens-pyramids-abusir-dahshur_02":1,
@@ -871,7 +872,7 @@ function visibleMedia(r){
 if(r && typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]) return [];
 var seen={}, out=[];
 (r.media||[]).forEach(function(m){
-if(!mediaVisible(m) || PICTURE_SUPPRESS[m.id]) return;
+if(!mediaVisible(m) || PICTURE_SUPPRESS[m.id] || NC_NOT_DISPLAYED[m.id]) return;
 /* within one record, one picture once — keyed by source page when
 the detail shard has landed, so a re-encoded copy cannot repeat */
 var key=m.source_url||m.file_path_or_url||null;
@@ -1420,10 +1421,11 @@ if(!(r.media||[]).length && RECORD_PHOTOS[r.id]){ shown++; recs++; }
 else if(!(r.media||[]).length) noMedia++; /* photoless honest plate: Menkauhor, Sesheshet, Merikare */
 (r.media||[]).forEach(function(m){
 if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]){ withheld++; return; }
+if(NC_NOT_DISPLAYED[m.id]){ return; }
 if(PICTURE_SUPPRESS[m.id]){ suppressed++; return; }
 n++;
 });
-shown+=n; if(n) recs++;
+shown+=n; if(n) recs++; else if((r.media||[]).length && !(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id])) noMedia++; /* counted-but-not-displayed (NC Singa) keeps an honest plate */
 });
 /* Record buckets sum to RECORDS.length by construction:
 shown-plate records + no-counted-media records + counted-but-not-shown. */
@@ -1436,7 +1438,7 @@ photoless honest plates + withheld record = all records. */
 function reconciledMediaText(){
 var s=shownMediaStats(), f=function(x){ return x.toLocaleString("en-GB"); };
 return f(totalMedia)+" counted media ("+f(s.shown)+" shown on "+f(s.records)+
-" records; "+f(s.noMedia)+" photoless honest plates; Madjedbebe withheld)";
+" records; "+f(s.noMedia)+" photoless honest plates; 1 withheld Madjedbebe; 1 NonCommercial-licence photograph not displayed here)";
 }
 var __shownStats = shownMediaStats();
 /* Sources/relationships files can still be in flight at first paint;
@@ -1539,7 +1541,7 @@ RECORDS.forEach(function(r){
 if(!(r.collection in byWing)) return;
 if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]) return;
 (r.media||[]).forEach(function(m){
-if(PICTURE_SUPPRESS[m.id]) return;
+if(PICTURE_SUPPRESS[m.id] || NC_NOT_DISPLAYED[m.id]) return;
 if(m.licence_status!=="recorded" || m.is_ai_generated) return;
 if(!state.sa && isShareAlike(m)) return;
 byWing[r.collection]++; total++;
@@ -1619,7 +1621,7 @@ RECORDS.forEach(function(r){
 if(!byWing[r.collection]) return;
 if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]) return;
 (r.media||[]).forEach(function(m){
-if(PICTURE_SUPPRESS[m.id]) return;
+if(PICTURE_SUPPRESS[m.id] || NC_NOT_DISPLAYED[m.id]) return;
 var skey=m.source_url||null;
 if(skey){ if(seenSource[skey]) return; seenSource[skey]=1; }
 if(MEDIA_FILES[m.id] && m.licence_status==="recorded" && !m.is_ai_generated && (state.sa || !isShareAlike(m))){
@@ -9239,7 +9241,7 @@ var pageItems=filtered.slice(startI,startI+perPage);
 var totalVisible=all.reduce(function(n,it){ return n+1+(it.shared? it.shared.length : 0); },0);
 var _ps=shownMediaStats(), _f=function(x){ return x.toLocaleString("en-GB"); };
 document.getElementById("pg-count").innerHTML=filtered.length
-? '<span data-r60-pg-count>Showing '+_f(startI+1)+"\u2013"+_f(startI+pageItems.length)+" of "+_f(filtered.length)+" unique plates (shared plates shown once)</span><br><small>Reconciled: "+_f(_ps.shown)+" shown media \u2212 "+_f(_ps.shown-all.length)+" shared duplicate = "+_f(all.length)+" unique plates \u00b7 Atlas total: "+_f(totalMedia)+" counted media = "+_f(_ps.shown)+" shown + "+_f(_ps.suppressed)+" suppressed + "+_f(_ps.withheld)+" withheld (Madjedbebe) \u00b7 records: "+_f(_ps.records)+" with a shown plate + "+_f(_ps.noMedia)+" photoless honest plates + "+_f(_ps.notShown)+" withheld (Madjedbebe) = "+_f(RECORDS.length)+" records</small>"
+? '<span data-r60-pg-count>Showing '+_f(startI+1)+"\u2013"+_f(startI+pageItems.length)+" of "+_f(filtered.length)+" unique plates (shared plates shown once)</span><br><small>Reconciled: "+_f(_ps.shown)+" shown media \u2212 "+_f(_ps.shown-all.length)+" shared duplicate = "+_f(all.length)+" unique plates \u00b7 Atlas total: "+_f(totalMedia)+" counted media = "+_f(_ps.shown)+" shown + "+_f(_ps.suppressed)+" suppressed + "+_f(_ps.withheld)+" withheld (Madjedbebe) + 1 NonCommercial-licence photograph not displayed here \u00b7 records: "+_f(_ps.records)+" with a shown plate + "+_f(_ps.noMedia)+" photoless honest plates + "+_f(_ps.notShown)+" withheld (Madjedbebe) = "+_f(RECORDS.length)+" records</small>"
 : "<span data-r60-pg-count>No matching plates</span> \u00b7 "+_f(_ps.shown)+" shown on "+_f(_ps.records)+" records \u00b7 "+_f(totalMedia)+" counted media";
 var grid=document.getElementById("pg-grid");
 if(!filtered.length){

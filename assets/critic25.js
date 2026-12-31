@@ -44,9 +44,9 @@ function ensureDlg(){if(dlg)return;
  ".c25-row{display:flex;flex-wrap:wrap;gap:8px}.c25-btn{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid rgba(200,170,90,.6);background:#241f16;color:#f3ead8;cursor:pointer;font-size:15px}"+
  ".c25-btn:focus-visible,.c25-strip input:focus-visible{outline:3px solid #e8c877;outline-offset:2px}"+
  ".c25-strip input{min-height:44px;flex:1 1 180px;border-radius:10px;padding:10px;font-size:16px}"+
- "#c25-dlg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}"+
- "#c25-card{background:#171410;color:#f3ead8;width:min(680px,100%);max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px;line-height:1.5}"+
- "#c25-card h2{margin:0 40px 10px 0;font-size:21px}#c25-card a{color:#e8c877}#c25-close{float:right}"+
+ "#c25-dlg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));box-sizing:border-box}"+
+ "#c25-card{background:#171410;color:#f3ead8;width:min(680px,100%);max-height:calc(100dvh - 72px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;padding:18px 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));line-height:1.5;box-sizing:border-box}"+
+ "#c25-card h2{margin:0 96px 10px 0;font-size:21px;line-height:1.25;overflow-wrap:anywhere}#c25-card a{color:#e8c877}#c25-close{float:right;position:relative;z-index:1;margin:0 0 8px 12px}"+
  ".c25-item{border-top:1px solid rgba(200,170,90,.3);padding:10px 0}.c25-muted{opacity:.82;font-size:14px}"+
  "@media(prefers-reduced-motion:reduce){#c25-dlg *{transition:none!important;animation:none!important}}"+
  "@media print{body>*{display:none!important}#c25-dlg{display:block!important;position:static;background:#fff}#c25-card{background:#fff;color:#000;max-height:none}#c25-close{display:none}}";
