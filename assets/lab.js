@@ -1332,7 +1332,9 @@ Reader update
        genre for every text. Stored fields win; stubs derive from the same
        collection/shelf map used to backfill the data files; absent values
        say "not recorded", never invented. */
-    var FC_SHELF_CIV = { "myth-greek": "Greek", "myth-roman": "Roman", "myth-norse": "Norse",
+    var FC_SHELF_CIV = { "myth-greek": "Greek", "myth-greek": ["assets/cover-greek-francois-vase.webp", "François Vase drawing, c.570 BCE — exact Greek mythology vase"],
+          "myth-norse": ["assets/cover-norse-codex-regius.webp", "Poetic Edda Codex Regius opening — exact Norse manuscript"],
+          "myth-roman": "Roman", "myth-norse": "Norse",
       "myth-egyptian": "Egyptian", "myth-mesopotamian": "Mesopotamian", "myth-hindu": "Hindu (South Asian)",
       "myth-celtic": "Celtic / Arthurian", "myth-chinese": "Chinese", "myth-japanese": "Japanese",
       "myth-aztec": "Aztec (Mexica)", "myth-maya": "Maya" };
@@ -2397,6 +2399,8 @@ h += "";
         var SHELF_COVER = {
           "myth-egyptian": ["assets/cover-rosetta.webp", "Rosetta Stone, front face — exact Egyptian texts stone"],
           "myth-mesopotamian": ["assets/cover-standard-ur.webp", "Standard of Ur, front — exact Mesopotamian artefact"],
+          "myth-greek": ["assets/cover-greek-francois-vase.webp", "François Vase drawing, c.570 BCE — exact Greek mythology vase"],
+          "myth-norse": ["assets/cover-norse-codex-regius.webp", "Poetic Edda Codex Regius opening — exact Norse manuscript"],
           "myth-roman": ["assets/cover-roman-augustus.webp", "Augustus of Prima Porta, Vatican Museums Braccio Nuovo — exact Roman statue"],
           "myth-hindu": ["assets/cover-hindu-nataraja.webp", "Shiva as Lord of Dance (Nataraja), Metropolitan Museum 1987.80.1 — exact Hindu bronze"],
           "myth-celtic": ["assets/cover-celtic-kells.webp", "Book of Kells Chi Rho folio 34r, Trinity College Dublin Ms. A. I. 6,58 — exact Celtic manuscript page"],
@@ -2435,11 +2439,11 @@ h += "";
           '<img class="lab-wing-cover" src="assets/cover-baal-stele.webp" alt="Baal stele, Louvre AO 15775 — exact Wing 1 stele" loading="lazy" decoding="async">' +
           '<p class="lab-wing-cover-cap">Baal stele, Louvre AO 15775. Jastrow, public domain photograph via Wikimedia Commons (as recorded).</p>' +
           '<details class="lab-details"><summary>How counted — ' + fcWingCounts()[1].toLocaleString("en-GB") + ' texts</summary><p class="lab-small">' + fcWingCounts()[1].toLocaleString("en-GB") + ' texts by tradition. Every card carries one status \u2014 Full, Partial, Provisional, Retelling or Catalogue gap \u2014 with its English line count, the same on the card and in the opened text; gaps never hidden. The tradition shelves sum to ' + fcWingCounts()[1].toLocaleString("en-GB") + ': every Wing 1 text sits on exactly one tradition shelf.</p></details>' +
-          shelfCards([["myth-greek","Greek"],["myth-roman","Roman"],["myth-norse","Norse, Irish, Finnish & Old English"],
+          '<div class="lab-chart" role="img" aria-label="Texts by wing: Mythology 347, Biblical and Religious 709, Archive 9797 of 10853"><b>Texts by wing</b>'+[["Mythology",347],["Biblical & Religious",709],["Archive",9797]].map(function(r){return '<div class="lab-chart-row"><span>'+r[0]+'</span><span class="lab-chart-bar" style="width:'+Math.max(3,r[1]/9797*100)+'%"></span><b>'+r[1].toLocaleString("en-GB")+'</b></div>'}).join("")+'</div>' + shelfCards([["myth-greek","Greek"],["myth-roman","Roman"],["myth-norse","Norse, Irish, Finnish & Old English"],
             ["myth-egyptian","Egyptian"],["myth-mesopotamian","Mesopotamian"],["myth-hindu","Hindu"],
             ["myth-celtic","Celtic & Arthurian"],["myth-chinese","Chinese"],["myth-japanese","Japanese"],
             ["myth-aztec","Aztec"],["myth-maya","Maya"]]) +
-          '<p class="lab-small lab-shelf-credits">Shelf covers are exact objects, credited here: Greek and Norse shelves carry text-only cards \u2014 their earlier cover photographs could not be identified to a lawful source, so they were removed rather than shown uncredited; Roman Augustus of Prima Porta, Vatican Museums (Till Niermann, public domain via Wikimedia Commons); Egyptian Rosetta Stone (Hillewaert, CC BY-SA 4.0 via Wikimedia Commons); Mesopotamian Standard of Ur (BabelStone, CC BY-SA 3.0 via Wikimedia Commons); Hindu Shiva as Lord of Dance, Metropolitan Museum 1987.80.1 (CC0 Open Access); Celtic Book of Kells Chi Rho folio 34r, Trinity College Dublin (public domain via Wikimedia Commons); Chinese inscribed Shang oracle bone, Metropolitan Museum 67.43.16 (CC0 Open Access); Japanese Haniwa warrior head, Metropolitan Museum 1975.268.414 (CC0 Open Access); Aztec Sun Stone, Museo Nacional de Antropología (Gary Todd, CC0 via Wikimedia Commons); Maya Dresden Codex page, SLUB Dresden Mscr.Dresd.R.310 (public domain via Wikimedia Commons). A cover is the exact object named; it is not claimed to be a text inside its shelf. Photograph licences above are as recorded.</p>' : "") + (fcWingSel === "wing-2" ?
+          '<p class="lab-small lab-shelf-credits">Shelf covers are exact objects, credited here: Greek François Vase drawing (public domain via Wikimedia Commons); Norse Poetic Edda Codex Regius opening (public domain via Wikimedia Commons); Roman Augustus of Prima Porta, Vatican Museums (Till Niermann, public domain via Wikimedia Commons); Egyptian Rosetta Stone (Hillewaert, CC BY-SA 4.0 via Wikimedia Commons); Mesopotamian Standard of Ur (BabelStone, CC BY-SA 3.0 via Wikimedia Commons); Hindu Shiva as Lord of Dance, Metropolitan Museum 1987.80.1 (CC0 Open Access); Celtic Book of Kells Chi Rho folio 34r, Trinity College Dublin (public domain via Wikimedia Commons); Chinese inscribed Shang oracle bone, Metropolitan Museum 67.43.16 (CC0 Open Access); Japanese Haniwa warrior head, Metropolitan Museum 1975.268.414 (CC0 Open Access); Aztec Sun Stone, Museo Nacional de Antropología (Gary Todd, CC0 via Wikimedia Commons); Maya Dresden Codex page, SLUB Dresden Mscr.Dresd.R.310 (public domain via Wikimedia Commons). A cover is the exact object named; it is not claimed to be a text inside its shelf. Photograph licences above are as recorded.</p>' : "") + (fcWingSel === "wing-2" ?
           '<h3 id="wing-2">2 \u00b7 Biblical &amp; Religious Texts</h3>' +
           '<img class="lab-wing-cover lab-wing-cover-pano" src="assets/isaiah-scroll.webp" alt="Great Isaiah Scroll, 1QIsa — exact Wing 2 scroll" loading="lazy" decoding="async">' +
           '<p class="lab-wing-cover-cap">Great Isaiah Scroll (1QIsa). Public domain photograph via Wikimedia Commons (as recorded).</p>' +
@@ -2539,7 +2543,9 @@ h += "";
         });
         var mixText = Object.keys(tokenMix).sort(function (a, b) { return tokenMix[b] - tokenMix[a]; })
           .map(function (t) { return tokenMix[t].toLocaleString("en-GB") + " " + t; }).join(" \u00b7 ");
-        var shelfTitle = { "myth-greek": "Greek mythology", "myth-roman": "Roman mythology",
+        var shelfTitle = { "myth-greek": "Greek mythology", "myth-greek": ["assets/cover-greek-francois-vase.webp", "François Vase drawing, c.570 BCE — exact Greek mythology vase"],
+          "myth-norse": ["assets/cover-norse-codex-regius.webp", "Poetic Edda Codex Regius opening — exact Norse manuscript"],
+          "myth-roman": "Roman mythology",
           "myth-norse": "Norse, Irish, Finnish & Old English", "myth-egyptian": "Egyptian mythology",
           "myth-mesopotamian": "Mesopotamian mythology", "myth-hindu": "Hindu texts",
           "myth-celtic": "Celtic & Arthurian", "myth-chinese": "Chinese texts",

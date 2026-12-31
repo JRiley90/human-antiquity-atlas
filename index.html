@@ -11,7 +11,7 @@ window.__atlasSentinel=false;
 window.__atlasPrevNameBooting=false;
 try{ window.__atlasPrevNameBooting = (window.__atlasBootMark==="ATLAS_BOOTING") || String(window.name||"").indexOf("ATLAS_SENTINEL:")===0; }catch(e){}
 
-window.__ATLAS_BUILD_ID="v4.55.0-v309";
+window.__ATLAS_BUILD_ID="v4.56.0-v310";
 
 window.__atlasPerf={bootStart:Date.now(),readyMs:null,lcpMs:null,cls:0,longTasks:0,longTaskMs:0,routes:{},searchMs:null,mapMountMs:null};
 try{
@@ -182,8 +182,8 @@ window.__atlasWatchdog=(function(){
 <!-- Clunky/slow fix: core index and app script download in parallel
      with first paint instead of sequentially after it. URLs must match
      the boot loader's ?v= build id exactly or the preload is wasted. -->
-<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.55.0-v309" crossorigin="anonymous" />
-<link rel="preload" as="script" href="assets/app.js?v=v4.55.0-v309" />
+<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.56.0-v310" crossorigin="anonymous" />
+<link rel="preload" as="script" href="assets/app.js?v=v4.56.0-v310" />
 <!-- review: no webfonts — system font stacks only. -->
 <!-- Leaflet stylesheets are NOT loaded here (review): render-blocking CSS in
      the head delays the boot splash's first paint, and the map is now lazy —
@@ -2415,7 +2415,18 @@ try{
 window.__atlasPlain=plain;
 })();
 </script>
-</head>
+<style>/* v310 Texts overlap fix lane17 */
+#view-texts .textcard{border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px;background:var(--panel);isolation:isolate;scroll-margin-top:calc(var(--topbar-h,52px) + 12px)}
+#view-texts h2,#view-texts h3,#view-texts h4{scroll-margin-top:calc(var(--topbar-h,52px) + 12px)}
+#view-texts .reader{display:grid;gap:14px}@media(min-width:900px){#view-texts .reader{grid-template-columns:repeat(3,1fr)}}
+#view-texts .pane{border-top:1px solid var(--line);padding-top:10px}#view-texts dd{margin-left:0}
+#view-texts .locknote{border:1px solid var(--line);border-radius:12px;padding:12px}
+#tx-wings{padding-bottom:12px!important}
+.lab-chart{border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--panel)}
+.lab-chart-row{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;margin:8px 0}
+.lab-chart-bar{display:block;height:16px;background:var(--gold,#8a6d2f);border-radius:8px;min-width:8px}
+.lab-shelf-cover{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+</style></head>
 <body>
 <a class="skip-link" href="#main">Skip to Atlas content</a>
 <div class="boot-veil" id="boot-veil" role="status" aria-live="polite">
@@ -2906,7 +2917,7 @@ window.__atlasPlain=plain;
     <button class="backbtn" data-back-explore>← Back to explore</button>
     <h2 style="margin-top:14px" id="pg-heading">Plate Room</h2>
     <div class="rule-line"></div>
-    <p class="sub">Every licence-image with recorded licence in the Atlas on one contact sheet — shared plates shown once, linked to every dossier. Search captions, records and credits, or filter by wing, type and licence. Tap any plate for its full information panel.</p>
+    <p class="sub">Every image with a recorded licence in the Atlas on one contact sheet — shared plates shown once, linked to every dossier. Search captions, records and credits, or filter by wing, type and licence. Tap any plate for its full information panel.</p>
 <div class="pg-controls-bar"><button type="button" class="cta-btn" id="pg-controls-toggle" aria-expanded="false" aria-controls="pg-controls">Filters &amp; search</button><span class="swipe-hint">Tap a plate to inspect it — swipe or use ‹ › inside.</span></div>
   <div id="pg-controls" hidden>
   <label class="searchbox pg-search"><span aria-hidden="true" class="search-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20.5 20.5"/></svg></span><input id="pg-search" type="search" autocomplete="off" placeholder="Search plates…" aria-label="Search counted media" /></label>
@@ -2930,7 +2941,7 @@ window.__atlasPlain=plain;
     <p class="foot-tag">The evidence is the authority — an evidence-based archaeological archive in which every claim carries its own evidence classification and a traceable source.</p>
     <p>An evidence-based atlas of the ancient world. This collection was checked against cited sources (whether each source was opened is not recorded); background references are labelled and never counted for any grade — background-only claims are quarantined with their confidence grade withdrawn, and Established requires at least two counted sources. Records carry claim-level evidence classifications; retracted material remains visible, clearly quarantined, so the correction is part of the record.</p>
     <p class="foot-meta"><span id="foot-pack">Data pack v4.32.0 · 1,677 records · 22,066 claims · 6,431 sources<br>1,785 relationships · 1,207 counted media (1,194 shown on 565 records; 1,111 photoless honest plates; Madjedbebe withheld)</span><br>
-    <span id="foot-build">Build v4.55.0-v309</span><br>
+    <span id="foot-build">Build v4.56.0-v310</span><br>
     Photographs are reproduced under the licences shown beside each image. Map coastlines and rivers drawn from Natural Earth (public domain); timeline periods from PeriodO (CC0). Ancient texts via Perseus, CDLI/ORACC/ePSD2 and the Bible translations named in the reader (including the World English Bible, WEB); the flat map is drawn with Leaflet. One generic picture credit remains — the Shanidar photograph, whose source names no author; every other incomplete credit is labelled incomplete beside its image.<br>
     Produced by The Ancient History Cyclopedia Atlas research programme — architecture, research operations and AI-assisted checking inside this project, not independently reviewed.</p>
   </div>
@@ -2991,7 +3002,7 @@ window.__atlasPlain=plain;
     <section class="charter-tabpanel" id="cpanel-health" data-cpanel="health" role="tabpanel" aria-labelledby="ctab-health" hidden>
     <h4>System health</h4>
     <p style="color:var(--ink2)">On every visit the Atlas runs a self-test after it opens: it re-counts the data pack, checks that every claim links to a source ID in the pack (whether each source was opened is not recorded), that every relationship points at a real record, that undeciphered scripts stay locked, and that the map rendered cleanly. The results appear here — nothing is hidden.</p>
-    <p id="sys-health-build" style="color:var(--ink2)">Build v4.55.0-v309</p>
+    <p id="sys-health-build" style="color:var(--ink2)">Build v4.56.0-v310</p>
     <p id="sys-health-summary" style="color:var(--ink2)">Self-test runs a moment after the Atlas opens…</p>
     <dl class="charter-dl" id="sys-health"></dl><p style="color:var(--ink2)">Coverage &amp; quality metrics (derived live, denominators shown, poor numbers included) and the corrections ledger live in the academic layer — loaded on first tap, never at boot.</p><p><button class="backbtn" data-academic="health">Coverage &amp; quality</button> <button class="backbtn" data-academic="corrections">Corrections &amp; report an error</button></p>
     <p style="color:var(--ink2)">Seven plain-language checks are recomputed live on every visit; the evidence checks must read zero, and thin-record debt is shown as a live count, never hidden: no Established claim, dating or relationship resting on a background reference alone; no background-only claim carrying a confidence grade (1,589 quarantined, status retained where disputed/retracted/superseded); no single-source Established claim; records with fewer than twenty-five claims are counted live (swarm v308 thin records are labelled in their dossiers and queued for deepening, never padded); no record resting on a single cited source; no text without its catalogue details; and no picture with an incomplete licence or credit. The live counts are in the list above. Part of the library is counted in the totals but not yet cited by a claim — that is disclosed, not hidden, and the Sources library shows what each source is cited by.</p>
