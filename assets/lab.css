@@ -46,8 +46,8 @@
 .lab-stage img{max-width:100%;max-height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .lab-seg{position:absolute;border:2px solid var(--accent-primary);background:rgba(207,162,91,.18);color:#fff;
   font-size:var(--fs-caption);padding:1px 4px;cursor:pointer}
-.lab-seg[aria-selected="true"]{border-color:#E8C87A;background:rgba(127,212,255,.22)}
-.lab-seg-draft{position:absolute;border:2px dashed #E8C87A;background:rgba(127,212,255,.15)}
+.lab-seg[aria-selected="true"]{border-color:#E8C87A;background:rgba(212,170,99,.22)}
+.lab-seg-draft{position:absolute;border:2px dashed #E8C87A;background:rgba(212,170,99,.15)}
 .lab-layer{border:1px solid var(--border-hairline);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg-surface);overflow-wrap:anywhere}
 .lab-layer h3{margin-top:0}
 .lab-kv{font-size:var(--fs-small);margin:4px 0;overflow-wrap:anywhere}
@@ -74,14 +74,14 @@
   border-bottom:1px dashed rgba(207,162,91,.45);background:rgba(207,162,91,.10);
   pointer-events:none;overflow:hidden}
 .lab-at-band.in-view{background:rgba(207,162,91,.22);border-top:2px solid var(--accent-primary)}
-.lab-at-band.selected{background:rgba(127,212,255,.20);border-top:2px solid #E8C87A;border-bottom-color:#E8C87A}
+.lab-at-band.selected{background:rgba(212,170,99,.20);border-top:2px solid #E8C87A;border-bottom-color:#E8C87A}
 .lab-at-band-label{position:absolute;left:0;top:0;max-width:100%;background:rgba(16,12,8,.82);
   color:var(--ink-primary);font-size:var(--fs-micro);line-height:1.25;padding:2px 6px;border-radius:0 0 8px 0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lab-at-token-band{position:absolute;top:0;height:100%;border-left:1px dotted rgba(127,212,255,.7);
-  color:rgba(220,242,255,.95);font-size:var(--fs-micro);padding:16px 2px 2px;overflow:hidden;
-  white-space:nowrap;text-overflow:ellipsis;background:rgba(127,212,255,.05)}
-.lab-at-token-band.selected{background:rgba(127,212,255,.28)}
+.lab-at-token-band{position:absolute;top:0;height:100%;border-left:1px dotted rgba(212,170,99,.7);
+  color:rgba(245,231,200,.95);font-size:var(--fs-micro);padding:16px 2px 2px;overflow:hidden;
+  white-space:nowrap;text-overflow:ellipsis;background:rgba(212,170,99,.05)}
+.lab-at-token-band.selected{background:rgba(212,170,99,.28)}
 .lab-at-hud{position:absolute;right:8px;bottom:8px;background:rgba(16,12,8,.88);color:var(--accent-primary);
   border:1px solid var(--border-hairline);border-radius:999px;padding:6px 10px;font-size:var(--fs-caption);pointer-events:none;max-width:92%}
 .lab-at-panel{max-height:40vh;overflow-y:auto;border:1px solid var(--border-hairline);border-radius:12px;background:#14100b}
@@ -89,7 +89,7 @@
   border:0;border-bottom:1px solid #332712;border-left:4px solid transparent;padding:10px 12px;
   font:inherit;font-size:var(--fs-small);cursor:pointer;overflow-wrap:anywhere}
 .lab-at-row.in-view{border-left-color:var(--accent-primary);background:rgba(207,162,91,.14)}
-.lab-at-row.selected{background:rgba(127,212,255,.14);border-left-color:#E8C87A}
+.lab-at-row.selected{background:rgba(212,170,99,.14);border-left-color:#E8C87A}
 .lab-at-conf{color:var(--ink-secondary);font-size:var(--fs-caption);white-space:nowrap}
 .lab-at-gloss{color:var(--ink-secondary)}
 .lab-at-token{font-size:var(--fs-h4);color:var(--ink-primary);overflow-wrap:anywhere;margin:6px 0}

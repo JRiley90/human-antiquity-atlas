@@ -55,7 +55,7 @@ function ensureDlg(){if(dlg)return;
  dlg.innerHTML='<div id="c25-card" role="dialog" aria-modal="true" aria-labelledby="c25-title"><button class="c25-btn" id="c25-close" aria-label="Close panel">Close</button><h2 id="c25-title"></h2><div id="c25-body"></div></div>';
  document.body.appendChild(dlg);bodyEl=dlg.querySelector("#c25-body");titleEl=dlg.querySelector("#c25-title");
  dlg.querySelector("#c25-close").addEventListener("click",closeDlg);
- dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg();});
+ dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg();var a=e.target.closest&&e.target.closest("a[href^='#/record/']");if(a)closeDlg();});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dlg.hidden)closeDlg();});}
 function openDlg(title,html){ensureDlg();lastFocus=document.activeElement;titleEl.textContent=title;bodyEl.innerHTML=html;dlg.hidden=false;dlg.querySelector("#c25-close").focus();}
 function closeDlg(){if(dlg)dlg.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
@@ -213,15 +213,16 @@ function homeStrip(){var main=document.getElementById("view-explore");if(!main||
  var s=readState();var strip=document.createElement("section");strip.className="c25-strip";strip.id="c25-strip";
  strip.setAttribute("aria-label","Start here");
  strip.innerHTML="<h2>An evidence-based atlas of the ancient world</h2>"+
-  "<p>Every claim carries an evidence label and its sources. Start with a famous tablet, a mystery, or a civilisation — three taps to a real record.</p>"+
+  "<p>Every claim graded, every grade sourced. Pick a way in:</p>"+
   '<div class="c25-row"><input id="c25-q" type="search" aria-label="Search records" placeholder="Search records, e.g. Enuma"><button class="c25-btn" id="c25-go">Search</button>'+
   (s&&s.hash&&s.hash!==location.hash?'<a class="c25-btn" href="'+esc(s.hash)+'">Continue where you left off</a>':"")+"</div>"+
   '<div class="c25-row" style="margin-top:8px">'+
   '<a class="c25-btn" href="#/record/epic-of-gilgamesh-standard-babylonian">A famous tablet</a>'+
   '<a class="c25-btn" href="#/record/phaistos-disc">A mystery</a>'+
   '<a class="c25-btn" href="#/record/indus-valley-harappan-civilisation">A civilisation</a>'+
+  '</div><details class="c25-more"><summary>Guided trails &amp; what the labels mean</summary><div class="c25-row" style="margin-top:8px">'+
   '<button class="c25-btn" data-c25="trails">Guided trails</button>'+
-  '<button class="c25-btn" data-c25="tiers">What the labels mean</button></div>';
+  '<button class="c25-btn" data-c25="tiers">What the labels mean</button></div></details>';
  main.insertBefore(strip,main.firstChild);
  function go(){var q=document.getElementById("c25-q").value.trim();if(q)location.hash="#/explore?q="+encodeURIComponent(q);}
  document.getElementById("c25-go").addEventListener("click",go);

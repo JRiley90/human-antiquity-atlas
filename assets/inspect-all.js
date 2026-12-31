@@ -169,14 +169,30 @@
       });
       if (best) hires = best;
     }
-    var id = "inspect_" + hash(src + "|" + c.title + "|" + (img.getAttribute("data-tp") || ""));
+    /* v329 backfill: wing/category/featured plates carry data-media-id;
+       exact caption/credit/licence/source/native size live in
+       WING_COVER_META / MEDIA_META — use them, never "not recorded"
+       when recorded, and hi-res derives from the exact source page. */
+    var mid = img.getAttribute("data-media-id") || "";
+    var meta = mid && ((window.MEDIA_META && window.MEDIA_META[mid]) ||
+      (window.WING_COVER_META && window.WING_COVER_META[mid])) || null;
+    if (meta) {
+      if (!c.caption || c.caption === c.title) c.caption = meta[0] || c.caption;
+      if (!c.credit) c.credit = cleanCredit(meta[1] || "", c.licence.label);
+      if (!c.licence.code && meta[2]) c.licence = licenceInfo(meta[2].replace(/_/g, " "));
+      if (!c.source) c.source = meta[4] || "";
+    }
+    var id = mid || ("inspect_" + hash(src + "|" + c.title + "|" + (img.getAttribute("data-tp") || "")));
     var m = {
       id: id, __generic: true, __surface: surfaceOf(img), __src: src,
       caption: c.caption, alt: img.alt || c.caption, media_source: c.credit,
       licence: c.licence.label, licence_code: c.licence.code, licence_url: c.licence.url,
-      source_url: c.source, file_path_or_url: hires || (/^https?:\/\//.test(src) ? src : c.source),
+      source_url: c.source, file_path_or_url: hires || c.source || (/^https?:\/\//.test(src) ? src : ""),
       accession: c.accession, holding_institution: img.getAttribute("data-inspect-museum") || "",
-      width: img.naturalWidth || 0, height: img.naturalHeight || 0,
+      width: (meta && meta[5]) || img.naturalWidth || 0,
+      height: (meta && meta[6]) || img.naturalHeight || 0,
+      native_width: (meta && (meta[7] || meta[5])) || 0,
+      native_height: (meta && (meta[8] || meta[6])) || 0,
       commercial_safe: c.licence.code && !/NC/.test(c.licence.code) ? 1 : 0,
       licence_status: c.licence.code ? "recorded" : "", is_ai_generated: false
     };
@@ -340,7 +356,11 @@
         if (it && it.m && !warmed[it.m.id]) {
           var u = window.hiResUrlFor(it.m, 1920);
           if (u) { warmed[it.m.id] = 1; var pre = new Image();
-            pre.referrerPolicy = "no-referrer"; pre.src = u; }
+            pre.referrerPolicy = "no-referrer"; pre.src = u;
+            /* v329: preload the ORIGINAL behind the rendition too. */
+            var uo = window.hiResUrlFor(it.m, "original");
+            if (uo && uo !== u) { var pre2 = new Image();
+              pre2.referrerPolicy = "no-referrer"; pre2.src = uo; } }
         }
       }
     } catch (err) {}
