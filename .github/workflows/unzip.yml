@@ -1,5 +1,6 @@
 name: Unzip Atlas
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'atlas*.zip'
@@ -10,6 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download zips from release
+        run: |
+          for z in atlas1.zip atlas2.zip atlas3.zip atlas4.zip atlas5.zip; do
+            curl -fL -o "$z" "https://github.com/JRiley90/human-antiquity-atlas/releases/download/v309-upload/$z"
+          done
       - name: Extract zips to root
         run: |
           for z in atlas1.zip atlas2.zip atlas3.zip atlas4.zip atlas5.zip; do
