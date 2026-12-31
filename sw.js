@@ -1,4 +1,4 @@
-/* Atlas offline shell v4.78.0-v333 (lane6 v333).
+/* Atlas offline shell v4.79.0-v334 (lane6 v333).
    Precache = the real boot shell, stamped by patch.py from index.html so
    build id and fix-layer filename can never drift from the shipped page.
    Navigations: network-first, shell fallback. Static assets:
@@ -7,7 +7,7 @@
    runtime-cached with entry caps. .pack archive shards: network-only,
    never cached piecemeal — the full archive is never force-downloaded.
    Hi-res originals are cross-origin and are not cached here. */
-var BUILD = "v4.78.0-v333";
+var BUILD = "v4.79.0-v334";
 var SHELL_CACHE = "atlas-shell-" + BUILD;
 var RUNTIME_CACHE = "atlas-runtime-" + BUILD;
 var IMAGE_CACHE = "atlas-images-" + BUILD;
@@ -23,7 +23,7 @@ var SHELL = [
   "assets/best326.js?v=" + BUILD,
   "assets/lane5.js?v=" + BUILD,
   "assets/image-first-home.js?v=" + BUILD,
-  "assets/v333-fix.js?v=" + BUILD,
+  "assets/v334-fix.js?v=" + BUILD,
   "assets/map.js?v=" + BUILD,
   "assets/lab.js?v=" + BUILD,
   "assets/lab.css?v=" + BUILD,
@@ -82,7 +82,7 @@ self.addEventListener("fetch", function (e) {
   /* Navigations: fresh HTML online, cached shell offline. */
   if (e.request.mode === "navigate") {
     e.respondWith(
-      fetch(e.request).then(function (r) {
+      Promise.race([fetch(e.request),new Promise(function(_,rej){setTimeout(rej,3500);})]).then(function (r) {
         if (r.ok) {
           var copy = r.clone();
           caches.open(SHELL_CACHE).then(function (c) { c.put("index.html", copy); });

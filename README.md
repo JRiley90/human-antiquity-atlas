@@ -1,4 +1,7 @@
-# Ancient History Cyclopedia Atlas v333 (v4.78.0-v333, data pack v4.36.0)
+# Ancient History Cyclopedia Atlas v334 (v4.79.0-v334, data pack v4.36.0)
+
+v334 (31 Dec 2026, private): 11 new source-opened records added via the newly-added overlay (Namazga-Depe held — modern source owed), 2,070 records total (2,038 main collection + 32 newly added, 187 newly-added claims, 6 exact photographs, 26 honest plates); lane1 dating corrections (9) + Chenla relationship drop + claim-text fixes; lane8 P0 Back-closes-record, one honest total everywhere, landscape topbar, search-apply lands on newly-added match; lane4 verified licence fixes applied (7 core media + 2 text photos), Codex Alexandrinus photo suppressed (licence unclear); lane5 deep-link/search-memory/journey-resume layer folded; lane6 focus trap + SW navigation timeout; lane7 hint slimming. Lane3 discoveries, lane9 authority IDs, lane4 NC/ORACC/VLWL reader-layer items staged, not shipped unverified. Not published.
+
 
 v333 (31 Dec 2026, private): 10-lane round integrated — 12 new source-opened records (2,059 total), fact-check dating/source corrections, 56 empty-licence record photos suppressed to honest plates, lane5 deep links/coverage, lane6 honest hi-res/offline/a11y patch, lane7 first-use hierarchy. Lane3 discoveries and lane9 authority IDs staged, not shipped unverified.
 
