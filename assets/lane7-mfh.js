@@ -123,12 +123,12 @@ function tick(){
        .v330-body dialog: Made from the dialog's own meta line as rendered,
        Found/Held honest gaps. Never parse claims. */
     var body=document.querySelector(".v330-body");
-    if(body&&body.querySelector("h2")){
+    if(body&&body.querySelector("h1")){
       var en=ENRICH[id];
-      if(en){ mount(body,body.querySelector("h2"),id,
+      if(en){ mount(body,body.querySelector("h1"),id,
         {made:en.made,found:en.found,held:en.held}); return; }
-      var meta=body.querySelector("h2 + p");
-      mount(body,meta||body.querySelector("h2"),id,
+      var meta=body.querySelector(".v330-meta");
+      mount(body,meta||body.querySelector("h1"),id,
         {made:meta?meta.textContent.trim():null,found:null,held:null});
     }
   }catch(e){ /* strip must never break the dossier */ }

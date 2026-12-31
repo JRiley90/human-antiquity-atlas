@@ -195,7 +195,7 @@
   /* Read exactly what is on screen: title, summary, then each claim with
      its grade. Core detail and overlay dialog have different markup. */
   function extractRecord(root) {
-    var h2 = root.querySelector(".detail-head h2") || root.querySelector("h2");
+    var h2 = root.querySelector(".detail-head h1") || root.querySelector("h1") || root.querySelector("h2");
     if (!h2) return null;
     var summaryEl = root.querySelector(".detail-summary");
     if (!summaryEl) { /* overlay dialog: first plain paragraph after meta */
@@ -375,7 +375,7 @@
   /* ------------------------------ wiring ------------------------------- */
   function scan() {
     var detail = document.getElementById("view-detail");
-    if (detail && !detail.hidden && detail.querySelector(".detail-head h2")) {
+    if (detail && !detail.hidden && detail.querySelector(".detail-head h1")) {
       /* Only once the dossier (not the loading shell) is in: claims or a
          summary longer than the loading placeholder. */
       if (detail.querySelector(".claim .stmt") ||
@@ -385,8 +385,8 @@
       }
     }
     var dlgBody = document.querySelector("#v330-dialog .v330-body");
-    if (dlgBody && dlgBody.querySelector("h2")) {
-      addReadBar(dlgBody, dlgBody.querySelector("h2"));
+    if (dlgBody && dlgBody.querySelector("h1")) {
+      addReadBar(dlgBody, dlgBody.querySelector("h1"));
     }
     var b326title = document.getElementById("b326-title");
     var b326body = document.getElementById("b326-body");

@@ -1,1 +1,77 @@
-{"build":"v4.63.0-v318","pack_version":"4.36.0","generated":"2026-12-31","records":2038,"claims":23454,"sources":7207,"relationships":2277,"established_claims":1957,"media":{"core_media":1249,"record_photos":406,"counted_record_media":1655,"shown":1641,"suppressed":12,"withheld":1,"shown_records":1012,"photoless_records":1025,"stub_photoless_records":1430,"texts_photos_separate_denominator":160,"rule":"counted_record_media = core_media + record_photos = 1655; shown 1641 + suppressed 12 + withheld 1 (Madjedbebe) + 1 NC record photograph not displayed (Singa) = 1655; records shown 1012 + photoless 1025 + withheld 1 = 2038; 20 further NC tablet photographs not displayed, texts-wing denominator separate; TEXT_PHOTOS excluded","nc_excluded_from_this_package":21},"reader_items":10853,"nc_segregated_from_github_package":["assets/rm-0b478c887476.webp","assets/rm-0b6e8af5cc5c.webp","assets/rm-115986617866.webp","assets/rm-3c9982a7542f.webp","assets/rm-62f118d07c3b.webp","assets/rm-785f6eca37e1.webp","assets/rm-8a03a20d56c8.webp","assets/rm-96b5e27bd306.webp","assets/rm-96f361e2ebe9.webp","assets/rm-986b15e330c5.webp","assets/rm-99e8d1e7ac4f.webp","assets/rm-a398d99fa0ba.webp","assets/rm-aac25a274490.webp","assets/rm-b4a37ce8438a.webp","assets/rm-c3120e57d35f.webp","assets/rm-c97663cb67f8.webp","assets/rm-d1d0cb6d21e2.webp","assets/rm-e4dcfd063316.webp","assets/rm-eba4fe0a9d6c.webp","assets/rm-f514fdf52fa9.webp","assets/singa-cranium-fig2-1985.webp"],"probable_duplicate_queue_disposition":"RESOLVED v315: all 7 pairs merged zero-loss","probable_duplicate_queue":["sidetic-inscriptions-of-side <-> sidetic-script-of-side","cooper-s-ferry-idaho <-> cooper-s-ferry-nipehe-stemmed-points-c-16-ka","mont-bego-rock-engravings <-> mont-bego-vallee-des-merveilles-engravings","turin-goldmine-papyrus <-> turin-papyrus-map","akkad <-> unlocated-agade-capital-of-sargon","codice-maya-de-mexico-inah-inventory-10-163080 <-> maya-codex-of-mexico","cup-and-ring-marked-rocks <-> cup-and-ring-marks"],"probable_duplicate_merged":["sidetic-inscriptions-of-side -> sidetic-script-of-side","cooper-s-ferry-nipehe-stemmed-points-c-16-ka -> cooper-s-ferry-idaho","mont-bego-vallee-des-merveilles-engravings -> mont-bego-rock-engravings","turin-papyrus-map -> turin-goldmine-papyrus","unlocated-agade-capital-of-sargon -> akkad","codice-maya-de-mexico-inah-inventory-10-163080 -> maya-codex-of-mexico","cup-and-ring-marked-rocks -> cup-and-ring-marks"]}
+{
+ "build": "v4.88.0-v344",
+ "pack_version": "4.36.0",
+ "generated": "2026-12-31",
+ "records": 2038,
+ "claims": 23454,
+ "sources": 7207,
+ "relationships": 2277,
+ "established_claims": 1957,
+ "media": {
+  "core_media": 1249,
+  "record_photos": 429,
+  "counted_record_media": 1678,
+  "shown": 1608,
+  "suppressed": 68,
+  "withheld": 1,
+  "nc_not_displayed": 1,
+  "shown_records": 977,
+  "photoless_records": 1060,
+  "stub_photoless_records": 1430,
+  "texts_photos_separate_denominator": 160,
+  "rule": "counted_record_media = core_media 1249 + record_photos 429 (426 RECORD_PHOTOS + 3 main PHOTOS in v338-fix.js) = 1678; shown 1608 (core 1235 + record photographs 373) + suppressed 68 (12 core + 56 empty-licence record photographs) + withheld 1 (Madjedbebe) + 1 NC record photograph not displayed (Singa) = 1678; records shown 977 + photoless 1060 + withheld 1 = 2038; 20 further NC tablet photographs not displayed, texts-wing denominator separate; TEXT_PHOTOS excluded",
+  "nc_excluded_from_this_package": 21
+ },
+ "reader_items": 10853,
+ "nc_segregated_from_github_package": [
+  "assets/rm-0b478c887476.webp",
+  "assets/rm-0b6e8af5cc5c.webp",
+  "assets/rm-115986617866.webp",
+  "assets/rm-3c9982a7542f.webp",
+  "assets/rm-62f118d07c3b.webp",
+  "assets/rm-785f6eca37e1.webp",
+  "assets/rm-8a03a20d56c8.webp",
+  "assets/rm-96b5e27bd306.webp",
+  "assets/rm-96f361e2ebe9.webp",
+  "assets/rm-986b15e330c5.webp",
+  "assets/rm-99e8d1e7ac4f.webp",
+  "assets/rm-a398d99fa0ba.webp",
+  "assets/rm-aac25a274490.webp",
+  "assets/rm-b4a37ce8438a.webp",
+  "assets/rm-c3120e57d35f.webp",
+  "assets/rm-c97663cb67f8.webp",
+  "assets/rm-d1d0cb6d21e2.webp",
+  "assets/rm-e4dcfd063316.webp",
+  "assets/rm-eba4fe0a9d6c.webp",
+  "assets/rm-f514fdf52fa9.webp",
+  "assets/singa-cranium-fig2-1985.webp"
+ ],
+ "probable_duplicate_queue_disposition": "RESOLVED v315: all 7 pairs merged zero-loss",
+ "probable_duplicate_queue": [
+  "sidetic-inscriptions-of-side <-> sidetic-script-of-side",
+  "cooper-s-ferry-idaho <-> cooper-s-ferry-nipehe-stemmed-points-c-16-ka",
+  "mont-bego-rock-engravings <-> mont-bego-vallee-des-merveilles-engravings",
+  "turin-goldmine-papyrus <-> turin-papyrus-map",
+  "akkad <-> unlocated-agade-capital-of-sargon",
+  "codice-maya-de-mexico-inah-inventory-10-163080 <-> maya-codex-of-mexico",
+  "cup-and-ring-marked-rocks <-> cup-and-ring-marks"
+ ],
+ "probable_duplicate_merged": [
+  "sidetic-inscriptions-of-side -> sidetic-script-of-side",
+  "cooper-s-ferry-nipehe-stemmed-points-c-16-ka -> cooper-s-ferry-idaho",
+  "mont-bego-vallee-des-merveilles-engravings -> mont-bego-rock-engravings",
+  "turin-papyrus-map -> turin-goldmine-papyrus",
+  "unlocated-agade-capital-of-sargon -> akkad",
+  "codice-maya-de-mexico-inah-inventory-10-163080 -> maya-codex-of-mexico",
+  "cup-and-ring-marked-rocks -> cup-and-ring-marks"
+ ],
+ "overlay_newly_added": {
+  "records": 94,
+  "claims": 503,
+  "merged_duplicate_claims_on_afanasievo": 6,
+  "exact_images": 55,
+  "honest_plates": 39,
+  "total_records": 2132,
+  "total_claims": 23963
+ }
+}

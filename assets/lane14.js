@@ -143,7 +143,7 @@
     if (!m) return null;
     var id;
     try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
-    var h = document.querySelector("#view-detail .detail-head h2, #view-detail h2");
+    var h = document.querySelector("#view-detail .detail-head h1, #view-detail h1");
     return { id: id, title: h ? clean(h.textContent, 300) : id };
   }
   function recordUrl(id) {
