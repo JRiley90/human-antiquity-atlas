@@ -172,7 +172,7 @@ function flatArcPoints(lng1,lat1,lng2,lat2,n){
 }
 /* --- the flat map base: backdrop, ocean, graticule, land, rivers ---
    Dark Bronze Museum styling: bronze continents
-   (#1A1D26 fill, #8C6D3F coasts), teal rivers, bronze graticule. The
+   (#211D18 fill, #8C6D3F coasts), teal rivers, bronze graticule. The
    world is traced three times (centre + one wrap copy each side) so
    the stage never shows a torn edge while panning. */
 function drawFlatBase(ctx){
@@ -181,7 +181,7 @@ function drawFlatBase(ctx){
      tall phone stage is painted as ocean (same gradient family), never a
      dead black band; pins and projection are unchanged. */
   var paper=document.documentElement.getAttribute("data-theme")!=="night";
-  var PAL=paper?{ocean0:"#EFE7D3",ocean1:"#E4D9BE",land:"#FBF8F0",coast:"#8C6D3F",grat:"rgba(110,78,27,0.16)",trop:"rgba(14,116,144,0.35)",river:"rgba(27,95,60,0.45)",lgm:"rgba(14,116,144,0.8)"}:{ocean0:"#121B2B",ocean1:"#0B0E14",land:"#1A1D26",coast:"#8C6D3F",grat:"rgba(207,162,91,0.11)",trop:"rgba(34,211,238,0.16)",river:"rgba(45,212,191,0.34)",lgm:"rgba(186,220,235,0.8)"};
+  var PAL=paper?{ocean0:"#EFE7D3",ocean1:"#E4D9BE",land:"#FBF8F0",coast:"#8C6D3F",grat:"rgba(110,78,27,0.16)",trop:"rgba(14,116,144,0.35)",river:"rgba(27,95,60,0.45)",lgm:"rgba(14,116,144,0.8)"}:{ocean0:"#1C1710",ocean1:"#14100A",land:"#211D18",coast:"#8C6D3F",grat:"rgba(207,162,91,0.11)",trop:"rgba(34,211,238,0.16)",river:"rgba(45,212,191,0.34)",lgm:"rgba(186,220,235,0.8)"};
   var bg=ctx.createLinearGradient(0,0,0,mH);
   bg.addColorStop(0,PAL.ocean0); bg.addColorStop(0.5,PAL.ocean1); bg.addColorStop(1,PAL.ocean0);
   ctx.fillStyle=bg;
