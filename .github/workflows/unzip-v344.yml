@@ -1,0 +1,39 @@
+name: unzip-v344
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release, extract to root, redact AKIA, commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/z /tmp/x
+          gh release download v344-upload --pattern 'atlas*.zip' --dir /tmp/z
+          test "$(ls /tmp/z/atlas*.zip | wc -l)" -eq 11
+          for f in $(ls /tmp/z/atlas*.zip | sort -V); do echo "== $f"; unzip -o -q "$f" -d /tmp/x; done
+          SRC=/tmp/x
+          ls -la "$SRC"
+          head -5 "$SRC/README.md" || true
+          ls -la "$SRC/assets/data" || echo 'NO assets/data'
+          grep -m2 -E 'v344|2,132|2132|4\.88' "$SRC/README.md" || echo 'README checks missing'
+          grep -m2 -E 'v344|2132|4\.88' "$SRC/assets/data/atlas-manifest.json" || echo 'manifest checks missing'
+          test -f "$SRC/index.html"
+          rsync -a --delete --exclude '.git/' --exclude '.github/' "$SRC"/ ./
+          rm -f atlas*.zip
+          touch .nojekyll
+          grep -rlI 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git | xargs -r sed -i -E 's/AKIA[0-9A-Z]{16}/REDACTED/g' || true
+          if grep -rIE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git; then echo 'AKIA still present'; exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -100
+          git diff --cached --stat | tail -20
+          if git diff --cached --quiet; then echo 'No changes to commit'; exit 1; fi
+          git commit -m 'Atlas v344'
+          git push origin HEAD:swarm-v344
