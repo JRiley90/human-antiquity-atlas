@@ -344,7 +344,7 @@
     "@media(max-width:640px){.inspect-cue{font-size:12px;padding:4px 8px}}";
   document.head.appendChild(style);
 
-  var warmed = {};
+  var warmed = {}, warmKeep = [];
   document.addEventListener("pointerdown", function (e) {
     down = { x: e.clientX, y: e.clientY, t: Date.now() };
     /* lane6-v333: warm ONLY the up-to-1,920px rendition at touch-down,
@@ -360,9 +360,21 @@
       if (img && isContent(img) && typeof window.hiResUrlFor === "function") {
         var it = resolveItem(img);
         if (it && it.m && !warmed[it.m.id]) {
+          /* lane6-v335: hiResUrlFor(m,1920) is null for no-rendition
+             sources, so the original is never warmed on spec. Wait
+             120ms and require the tap still down / unmoved, so a
+             scroll-start does not warm either; retain the Image in a
+             small LRU so the load is not GC-cancelled. */
           var u = window.hiResUrlFor(it.m, 1920);
-          if (u) { warmed[it.m.id] = 1; var pre = new Image();
-            pre.referrerPolicy = "no-referrer"; pre.decoding = "async"; pre.src = u; }
+          if (u) { warmed[it.m.id] = 1;
+            var sx = e.clientX, sy = e.clientY;
+            setTimeout(function () {
+              if (!down || Math.hypot(down.x - sx, down.y - sy) > 14) return;
+              var pre = new Image();
+              pre.referrerPolicy = "no-referrer"; pre.decoding = "async"; pre.src = u;
+              warmKeep.push(pre); if (warmKeep.length > 4) warmKeep.shift();
+            }, 120);
+          }
         }
       }
     } catch (err) {}

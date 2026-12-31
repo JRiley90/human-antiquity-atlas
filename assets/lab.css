@@ -270,7 +270,7 @@ html[data-theme="paper"] .lab-details .lab-details{background:var(--bg-subtle)}
 .lab-tabbar{margin:0 -12px;padding:4px 12px;max-width:none;background:var(--bg-canvas);opacity:1;
   z-index:20;box-shadow:0 6px 12px rgba(0,0,0,.35)}
 html[data-theme="paper"] .lab-tabbar{background:var(--bg-canvas);opacity:1;
-  box-shadow:0 6px 12px rgba(26,29,36,.18)}
+  box-shadow:0 6px 12px rgba(36,30,22,.18)}
 /* Full Cuneiform Reader (20 Dec 2026) */
 .lab-fc-card{align-items:flex-start;border-bottom:1px solid #332712}
 .lab-fc-jumped{background:rgba(207,162,91,.18);border-radius:8px}
@@ -387,7 +387,7 @@ html[data-theme="paper"] .lab-fc-surface{color:var(--ink-secondary)}
 .lab-row>.lab-btn{white-space:normal;overflow-wrap:anywhere}
 .lab-tab,.lab-step{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
 html[data-theme="paper"] .lab-crumb{background:var(--bg-canvas);opacity:1;
-  box-shadow:0 6px 12px rgba(26,29,36,.18)}
+  box-shadow:0 6px 12px rgba(36,30,22,.18)}
 html[data-theme="paper"] .lab-crumb-here{color:var(--accent-primary)}
 html[data-theme="paper"] .lab-crumb-path{color:var(--ink-secondary)}
 html[data-theme="paper"] .lab-crumb-title{color:var(--ink-primary)}
