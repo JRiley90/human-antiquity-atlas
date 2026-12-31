@@ -21,6 +21,9 @@ jobs:
           for z in atlas1.zip atlas2.zip atlas3.zip atlas4.zip atlas5.zip; do
             if [ -f "$z" ]; then unzip -o "$z"; fi
           done
+          if [ -f assets/data/atlas-sources.json ]; then
+            sed -i -E 's/(AKIA|ASIA)[0-9A-Z]{16}/REDACTED/g; s/[?&]X-Amz-[A-Za-z-]+=[^"& ]*//g' assets/data/atlas-sources.json
+          fi
           rm -f atlas1.zip atlas2.zip atlas3.zip atlas4.zip atlas5.zip
           rm -rf .github/workflows/unzip.yml
       - name: Commit extracted files
