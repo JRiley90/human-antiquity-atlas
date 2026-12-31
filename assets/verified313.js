@@ -9,6 +9,9 @@ function yr(y){if(y==null)return"date not securely known";return y<0?Math.abs(y)
 var core=null,coreP=null;
 function loadCore(){ /* only on user tap: lazy hydration, never at boot */
  if(core)return Promise.resolve(core); if(coreP)return coreP;
+ /* lane6-v338: reuse the critic layer's core load instead of
+    downloading and parsing the same core index a second time. */
+ if(window.__atlasCritic25&&window.__atlasCritic25.loadCore){coreP=window.__atlasCritic25.loadCore().then(function(c){core=c;return c;});return coreP;}
  coreP=fetch("assets/data/atlas-core-index.json?v="+(window.__ATLAS_BUILD_ID||""))
   .then(function(r){if(!r.ok)throw new Error("index "+r.status);return r.json();})
   .then(function(d){var cols=d.columns;

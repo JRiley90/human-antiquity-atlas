@@ -172,7 +172,7 @@ function flatArcPoints(lng1,lat1,lng2,lat2,n){
 }
 /* --- the flat map base: backdrop, ocean, graticule, land, rivers ---
    Dark Bronze Museum styling: bronze continents
-   (#211D18 fill, #8C6D3F coasts), teal rivers, bronze graticule. The
+   (#211D18 fill, #8C6D3F coasts), olive rivers, bronze graticule. The
    world is traced three times (centre + one wrap copy each side) so
    the stage never shows a torn edge while panning. */
 function drawFlatBase(ctx){
@@ -203,7 +203,7 @@ function drawFlatBase(ctx){
     for(i=-180;i<=180;i+=15){ for(ci=-1;ci<=1;ci++){ var gx=x0+ci*worldW+(i+180)*ppd; ctx.moveTo(gx,0); ctx.lineTo(gx,mH); } }
   for(j=-75;j<=75;j+=15){ var gy=y0+(90-j)*ppd; ctx.moveTo(x0-worldW,gy); ctx.lineTo(x0+worldW*2,gy); }
   ctx.stroke();
-  /* equator + tropics, dashed cyan reference lines */
+  /* equator + tropics, dashed bronze reference lines */
   ctx.strokeStyle=PAL.trop; ctx.setLineDash(DASH_5_5);
   ctx.beginPath();
   for(ci=0;ci<3;ci++){ var ly=y0+(90-TROPIC_LATS[ci])*ppd; ctx.moveTo(x0-worldW,ly); ctx.lineTo(x0+worldW*2,ly); }

@@ -31,8 +31,8 @@ function strip(id,hostId,text,hash){
   host.insertBefore(d,host.firstChild);
 }
 function coverage(){
-  strip("lane5-map-coverage","view-map","Coverage, honestly: 575 of the 2,116 records in the Atlas are plotted with a grounded pin (27%); 386 of those are both pinned and dated. Records without a single grounded point are never plotted or guessed.","#/map");
-  strip("lane5-timeline-coverage","view-timeline","Coverage, honestly: 1,171 of the 2,116 records in the Atlas are dated (56%), including all 78 newly added records; 928 undated records are listed separately, never given invented dates.","#/timeline");
+  strip("lane5-map-coverage","view-map","Coverage, honestly: 575 of the 2,133 records in the Atlas are plotted with a grounded pin (27%); 386 of those are both pinned and dated. Records without a single grounded point are never plotted or guessed.","#/map");
+  strip("lane5-timeline-coverage","view-timeline","Coverage, honestly: 1,187 of the 2,133 records in the Atlas are dated (56%), including all 95 newly added records; 946 undated records are listed separately, never given invented dates.","#/timeline");
   strip("lane5-graph-coverage","view-graph","Connections show recorded relationships only. Retracted links are never walked; weak and disputed links stay labelled.","#/graph");
 }
 function recent(){
