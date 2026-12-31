@@ -1958,9 +1958,9 @@ Reader update
               return '<a class="lab-tp-img" href="' + esc(px.image_url) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(sideOf(px).toLowerCase() || "further") + ' photograph of ' + esc(label) + ' (' + esc(px.accession) + ')">' +
                 '<img src="' + esc(px.image_url) + '" alt="' + esc(px.caption) + '" loading="lazy" decoding="async"></a>' + sideTag(px);
             }).join("") : "") +
-            '<div class="lab-tp-plate lab-tp-fallback" role="img" aria-label="The exact tablet photograph could not load here \u2014 ' + esc(label) + '">' +
+            '<div class="lab-tp-plate lab-tp-fallback" role="img" aria-label="The exact tablet photograph is not displayed here due to non-commercial licence restrictions \u2014 ' + esc(label) + '">' +
             '<span class="lab-tp-plate-label">' + esc(label) + "</span>" +
-            "<span>The exact tablet photograph could not load here \u2014 see the source page below</span>" +
+            "<span>The exact tablet photograph is not displayed here due to non-commercial licence restrictions \u2014 see the source page below</span>" +
             '<span class="lab-tp-plate-lead">' + esc(ph.accession) + "</span></div>" +
             "<figcaption><b>" + esc(label) + "</b>" +
             '<span class="lab-tp-cap">' +

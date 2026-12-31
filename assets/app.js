@@ -20,17 +20,7 @@ var GROUPS = [
 ];
 var REL_LABEL = {material_source:"Material source",geographic_proximity:"Geographic proximity",same_project:"Same project",textual_reference:"Textual reference",attributed_to:"Attributed to",found_at:"Found at",part_of:"Part of",textual_parallel:"Textual parallel",contemporary_with:"Contemporary with",rebuts_or_disputes:"Rebuts or disputes",trade_link:"Trade link",phylogenetic_or_ancestry_link:"Ancestry / lineage link",technological_development_from:"Technological development",political_succession:"Political succession"};
 
-/* ===== haa-dictpack-3.2 reader (review F4; data pack v4.16.1) =====
-The shipped payload is plain minified JSON, but the canonical pack is
-haa-dictpack-3.2 and the Atlas carries its reader so the pack can be
-checked losslessly in-build: two-tier phrase codes (1,790 tier-1
-code chars U+0101..U+07FE at 2 UTF-8 bytes; 1,790 tier-2 phrases
-behind the U+07FF marker at 4 bytes), ESC U+0100 escaping literal
-code-range chars, $dict string substitution, URL prefix codes and
-$record_order entries as $dict indices. The reader is strict: any
-out-of-range code, dangling ESC/marker, bad dictionary index or
-unknown record id throws — a corrupted pack fails closed into the
-Safe Mode recovery path and never renders garbled text. */
+
 var DICTPACK32=(function(){
 var ESC="\u0100", M1="\u0001", M4="\u0004", TIER2="\u07FF", TIER1_CAP=1790;
 var PREFIXES=["https://commons.wikimedia.org/wiki/File:","https://thumb.wikimedia.org/wikipedia/commons/thumb/","https://upload.wikimedia.org/wikipedia/commons/","https://doi.org/","https://www.","https://"];
@@ -145,13 +135,7 @@ if(typeof window!=="undefined") window.__ATLAS_DICTPACK__=DICTPACK32;
 
 var MEDIA_FILES={"med_apollo-11-cave-painted-plaques_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Apollo-11-cave-therianthrope.jpg?width=960","med_dhar-tichitt-agropastoral-settlements_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Dhar%20Tichitt%20and%20Town.jpg?width=960","med_diepkloof-rock-shelter-engraved-eggshell_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Diepkloof-general-view.JPG?width=960","med_dikika-selam-australopithecus-afarensis_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Selam%20%28Australopithecus%20afarensis%29%20model%20at%20California%20Academy%20of%20Sciences.jpg?width=960","med_gobero-cemeteries_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Gobero.jpg?width=960","med_sibudu-cave-plant-bedding_01":"https://commons.wikimedia.org/wiki/Special:FilePath/10.1371.journal.pone.0098359.g002.jpg?width=960","med_stone-circles-of-senegambia_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Wassu%20monolithes.jpg?width=960","med_tsodilo-hills-rock-art_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Tsodilo%20Hills%20rock%20paintings5.jpg?width=960","med_machu-picchu_01":"assets/machu-picchu.webp","med_minoan-crete-knossos_01":"assets/knossos.webp","med_great-zimbabwe_01":"assets/great-zimbabwe.webp","med_the-wheel-earliest-evidence_02":"assets/rm-0e83f36f8246.webp","med_phaistos-disc_01":"assets/phaistos-disc.webp","med_varna-necropolis-gold_01":"assets/varna-gold.webp","med_kingdom-of-kush-nubia_02":"assets/jebel-barkal.webp","med_homo-floresiensis-liang-bua_01":"assets/homo-floresiensis-cave.webp","med_dujiangyan-irrigation-system_01":"assets/dujiangyan-fish-mouth.webp","med_nazca-lines-geoglyphs_01":"assets/nazca-hummingbird.webp","med_skara-brae_01":"assets/skara-brae.webp","med_baalbek-heliopolis_01":"assets/baalbek-trilithon.webp","med_derinkuyu-underground-city_01":"assets/derinkuyu-passage.webp","med_mycenaean-greece_01":"assets/mycenae-lion-gate.webp","med_achaemenid-persia_01":"assets/pasargadae-tomb.webp","med_great-wall-of-china_02":"assets/great-wall-2.webp","med_sanxingdui-bronze-age-site_01":"assets/sanxingdui-mask.webp","med_hittites-hattusa_01":"assets/hattusa-lion-gate.webp","med_atapuerca-sima-de-los-huesos_01":"assets/atapuerca-trench.webp","med_samaritan-pentateuch-mount-gerizim_01":"assets/samaritan-pentateuch.webp","med_chan-chan_01":"assets/chan-chan.webp","med_homo-antecessor-gran-dolina_01":"assets/gran-dolina-excavation.webp","med_kostenki-borshchyovo_01":"assets/kostenki-mammoth-bones.webp","med_assyrian-empire-nineveh_02":"assets/rm-3b7957ba31fa.webp","med_pantheon-rome-dome_01":"assets/pantheon-rome-dome-01.webp","med_saqqara-bird_01":"assets/saqqara-bird.webp","med_oxyrhynchus-papyri_01":"assets/oxyrhynchus-papyri-01.webp","med_marsala-punic-ship_01":"assets/marsala-punic-ship-01.webp","med_cyrus-cylinder_01":"assets/cyrus-cylinder.webp","med_guodian-shuihudi-bamboo-slips_02":"assets/shuihudi-qin-laws.webp","med_zapotec-monte-alban_01":"assets/zapotec-monte-alban-01.webp","med_klasies-river-caves_01":"assets/klasies-river-cave.webp","med_qafzeh-skhul-burials_01":"assets/skhul-cave.webp","med_proto-elamite-script_01":"assets/proto-elamite-louvre-tablet.webp","med_han-cast-iron-blast-furnaces_01":"assets/han-iron-halberd.webp","med_mesopotamian-sexagesimal-metrology_02":"assets/mesopotamian-sexagesimal-metrology-02.webp","med_nabataean-kingdom_01":"assets/nabataean-kingdom-01.webp","med_parthian-empire_01":"assets/parthian-empire-01.webp","med_oak-island-money-pit_01":"assets/oak-island-money-pit-01.webp","med_i-ching-yijing_01":"assets/i-ching-yijing-01.webp","med_maurya-empire_02":"assets/rm-5dbf329bd68b.webp","med_avebury-stone-circle_01":"assets/avebury-stones.webp","med_poverty-point-earthworks_01":"assets/poverty-point-ridges.webp","med_avesta_01":"assets/avesta-videvdad-sadah.webp","med_mawangdui-silk-manuscripts_01":"assets/rm-8160de0ba93a.webp","med_abydos-dendera-ancient-technology-claims_01":"assets/abydos-hieroglyphs.webp","med_kingdom-of-ebla_01":"assets/ebla-palace-g.webp","med_tomb-of-alexander-the-great_01":"assets/alexander-sarcophagus.webp","med_sima-del-elefante_01":"assets/sima-elefante-section.webp","med_border-cave_01":"assets/border-cave.webp","med_sasanian-empire_02":"assets/rm-b905ade611ab.webp","med_pyrgi-gold-tablets_01":"assets/pyrgi-tablets.webp","med_dolmen-of-menga-antequera_01":"assets/dolmen-menga.webp","med_dolmen-of-menga-antequera_02":"assets/rm-4bbfbf879eea.webp","med_zhoukoudian-locality-1_01":"assets/zhoukoudian-cave-mouth.webp","med_orkhon-inscriptions_01":"assets/orkhon-stele.webp","med_mari-royal-archives_01":"assets/mari-tablets.webp","med_funan-oc-eo_02":"assets/funan-iron-weapons.webp","med_gibraltar-neanderthals_01":"assets/gorhams-cave.webp","med_grotte-mandrin_01":"assets/grotte-mandrin.webp","med_lepcis-magna_01":"assets/lepcis-theatre.webp","med_ceramic-kilns_01":"assets/ceramic-kilns-pottery.webp","med_roman-inverted-siphons_01":"assets/aspendos-siphon.webp","med_karatepe-bilingual_01":"assets/karatepe-north.webp","med_palmyra-tadmor_02":"assets/palmyra-bel-frieze.webp","med_chinese-piece-mold-casting_01":"assets/shang-piece-mould.webp","med_hierapolis-sawmill_01":"assets/hierapolis-sawmill-01.jpg","med_swanscombe-skull_01":"assets/swanscombe-01.webp","med_ani-armenian-capital_02":"assets/rm-8097ccc2e520.webp","med_nemrut-dagi_01":"assets/nemrut-dagi.webp","med_volubilis-walili_02":"assets/rm-7cc07f4ff6c6.webp","med_potters-wheel-mesopotamia_01":"assets/potters-wheel-mesopotamia-01.webp","med_dolaucothi-waterwheels_01":"assets/dolaucothi-waterwheels-01.jpg","med_chachapoya-kuelap_01":"assets/chachapoya-kuelap-01.jpg","med_la-ferrassie-burials_01":"assets/la-ferrassie-slab.webp","med_aztec-ruins-great-house_02":"assets/rm-7d730cbaeb56.webp","med_katumuwa-stele_01":"assets/katumuwa-stele-01.jpg","med_palmyrene-empire-zenobia_01":"assets/zenobia-halabiye.webp","med_palmyrene-empire-zenobia_02":"assets/rm-6750f90ec663.webp","med_tabun-c1-neanderthal_01":"assets/tabun-c1-neanderthal-01.jpg","med_xanthos-letoon_01":"assets/xanthos-ruins.jpg","med_dura-europos-military-rosters_01":"assets/dura-europos-military-rosters-01.webp","med_pyramids-of-egypt-catalogue_01":"assets/pyramids-of-egypt-catalogue-01.jpg","med_meidum-pyramid-sneferu_02":"assets/rm-2cd41f903876.webp","med_fuente-magna-bowl_01":"assets/fuente-magna-bowl-01.webp","med_malta-cart-ruts_01":"assets/malta-cart-ruts-01.jpg","med_calico-early-man-site_01":"assets/calico-early-man-site-01.jpg","med_persian-windmill_01":"assets/persian-windmill-01.jpg","med_diamond-sutra_01":"assets/diamond-sutra-01.jpg","med_los-lunas-decalogue-stone_01":"assets/los-lunas-decalogue-stone-01.jpg","med_serapeum-saqqara-granite-boxes_01":"assets/serapeum-saqqara-granite-boxes-01.jpg","med_xiongnu-confederation_01":"assets/xiongnu-bronze-pot.webp","med_roman-hypocaust_01":"assets/chesters-hypocaust.webp","med_roman-hypocaust_02":"assets/rm-9386d020ab16.webp","med_thera-eruption-minoan_02":"assets/rm-68a887f64976.webp","med_silver-scrolls-ketef-hinnom_01":"assets/silver-scrolls-ketef-hinnom.webp","med_teotihuacan-feathered-serpent-tunnel_01":"assets/teotihuacan-feathered-serpent-tunnel.webp","med_acambaro-figurines_01":"assets/acambaro-figurines.webp","med_jebel-faya-arabian-dispersal_01":"assets/jebel-faya-arabian-dispersal.webp","med_meroe-north-cemetery-pyramids_02":"assets/rm-db9807d87aa4.webp","med_bog-bodies-iron-age-european-preservation-and-ritual-debates_01":"assets/mecklenbruch-raised-bog.webp","med_llanos-de-mojos-amazonian-hydraulic-earthworks_01":"assets/rm-49aa5efcad0e.webp","med_mississippian-moundville-chiefdom-alabama_01":"assets/rm-80ae372115d8.webp","med_andean-puquios-nasca-subterranean-aqueducts_01":"assets/rm-6ed616f7f832.webp","med_andean-puquios-nasca-subterranean-aqueducts_02":"assets/rm-ae6641ac0b1a.webp","med_davenport-tablets-1877-mound-builder-hoax_01":"assets/rm-7455e159af0c.webp","med_novgorod-birch-bark-manuscripts_01":"assets/rm-ba3ac3599a37.webp","med_chola-dynasty-maritime-and-temple-architecture_01":"assets/rm-bc01f0048c9f.webp","med_kyrenia-hellenistic-merchant-shipwreck_01":"assets/kyrenia-ship-hull-detail.jpg","med_mesopotamian-glaze-and-blue-frit-kilns_01":"assets/rm-a188d686c164.webp","med_lycian-league-federal-cities_01":"assets/rm-2bdf17b9f775.webp","med_mali-empire-niani-timbuktu_01":"assets/rm-e0e55f2bd4e5.webp","med_calakmul-kanuul-maya-dynasty_01":"assets/calakmul-structure2.jpg","med_votive-lead-curse-tablets-bath-sulis-minerva_01":"assets/rm-436a24f51888.webp"};
 var MEDIA_ALT={"med_apollo-11-cave-painted-plaques_01":"Most famous Apollo 11 Cave mobile art stone; image slightly modified for clarity with the original inset (per file description). Caption must disclose the clarity modification and inset original. Do not use the Jose-Manuel Benito Alvarez artist's impression or the Thilo Parg replica photograph as the original artefact.","med_dhar-tichitt-agropastoral-settlements_01":"A view of the town of Tichitt, with the Dhar Tichitt escarpment in the background. Living town and escarpment, not the prehistoric compounds; the photograph alone does not date any walls.","med_diepkloof-rock-shelter-engraved-eggshell_01":"General view of Diepkloof Rock Shelter site, South Africa. Site general view, not the engraved eggshell. UNESCO nomination images carry NoDerivatives conditions in some listings - do not substitute them.","med_dikika-selam-australopithecus-afarensis_01":"Selam (DIK-1/1) model reconstruction at the California Academy of Sciences. Caption MUST state this is a model reconstruction, not the fossil itself.","med_gobero-cemeteries_01":"Aerial view of Gobero archaeological site in Niger from Holocene (Figure 2 of Sereno et al. 2008). Aerial view of the palaeodune site complex, not the burials. Do not use National Geographic press photographs without a verified licence.","med_sibudu-cave-plant-bedding_01":"The archaeological site of Sibudu, KwaZulu-Natal, South Africa. View on the excavation area within the rock shelter.. Excavation area within the shelter; not the bedding itself.","med_stone-circles-of-senegambia_01":"Two monoliths in Wassu, The Gambia. Wassu group only; do not caption as Sine Ngayene/Wanar/Kerbatch.","med_tsodilo-hills-rock-art_01":"Rock paintings in Tsodilo Hills, Botswana. Red rock paintings at Tsodilo; do not assign a specific panel date or artist group from the photograph.","med_machu-picchu_01":"Machu Picchu: the stone houses and agricultural terraces of the Inca citadel along its mountain ridge","med_minoan-crete-knossos_01":"Minoan pavements and low stone walls at Knossos, Crete: surviving Bronze Age palace fabric","med_great-zimbabwe_01":"The Great Enclosure at Great Zimbabwe: towering mortarless cut-granite walls of the 14th-century royal enclosure","med_the-wheel-earliest-evidence_02":"The War side of the Standard of Ur: three inlaid registers, with four-wheeled wagons drawn by equid teams in the bottom register","med_phaistos-disc_01":"Side B of the Phaistos Disc: stamped pictographic signs arranged in a spiral divided by incised lines \u2014 an undeciphered inscription","med_varna-necropolis-gold_01":"Gold jewellery from the Varna necropolis (second half of the 5th millennium BCE) at the Varna Archaeological Museum \u2014 part of the world's earliest large-scale gold assemblage","med_kingdom-of-kush-nubia_02":"The Temple of Amun at the foot of Jebel Barkal, Karima, Sudan \u2014 the sacred mountain of Napatan Kush","med_dujiangyan-irrigation-system_01":"The Fish Mouth (Yuzui) at Dujiangyan \u2014 the maintained diversion dike dividing the Minjiang into inner and outer channels, photographed in 2012","med_nazca-lines-geoglyphs_01":"Aerial view of the Hummingbird geoglyph, a pale bird figure drawn across the dark Nazca desert pampa","med_skara-brae_01":"Stone-built Neolithic houses of Skara Brae on the Bay of Skaill, Mainland Orkney","med_baalbek-heliopolis_01":"The western podium wall of the Temple of Jupiter at Baalbek, showing the Trilithon course of three very large limestone blocks, photographed in 2019","med_derinkuyu-underground-city_01":"A passage carved into the tuff inside the Derinkuyu underground city, Cappadocia, photographed in 2014","med_mycenaean-greece_01":"The Lion Gate at Mycenae, entrance to the Mycenaean citadel, photographed in 2004 with a visitor in the gateway for scale.","med_achaemenid-persia_01":"The Mausoleum of Cyrus the Great at Pasargadae, Fars, Iran (photograph 2010): the white limestone gabled chamber on six receding tiers, built about 540-530 BCE in Cyrus's","med_great-wall-of-china_02":"Detail of the Great Wall of China at Mutianyu, photographed 14 August 2013.","med_hittites-hattusa_01":"The Lion Gate at Hattusa, Turkey, a city gate of the Hittite capital flanked by carved stone lions; the outer-left lion's head is a modern restoration (in place by 2012).","med_atapuerca-sima-de-los-huesos_01":"The Atapuerca railway cutting viewed from its entrance.","med_samaritan-pentateuch-mount-gerizim_01":"Detail of the oldest Samaritan Pentateuch scroll held at Nablus, photographed about 1900\u20131920","med_chan-chan_01":"Earthen adobe walls of Chan Chan, the Chim\u00fa capital near Trujillo, Peru, photographed in the archaeological zone in 2019","med_homo-antecessor-gran-dolina_01":"The scaffolded excavation face of Gran Dolina in the Atapuerca railway cutting.","med_kostenki-borshchyovo_01":"Mammoth bones forming the foundation of a dwelling at Kostenki, exhibited in situ at the State Archaeological Museum-Reserve Kostenki","med_saqqara-bird_01":"Front view of the Saqqara Bird in the Egyptian Museum, Cairo, showing the straight outstretched wings, painted eye and upright vertical tail.","med_cyrus-cylinder_01":"The Cyrus Cylinder in the British Museum: the baked-clay barrel face-on on its stand, its lines of Babylonian cuneiform visible","med_guodian-shuihudi-bamboo-slips_02":"The Eighteen Laws of Qin on bamboo slips from Shuihudi, displayed at the Hubei Provincial Museum: rows of inscribed slips","med_klasies-river-caves_01":"Entrance of the Klasies River Mouth Cave in the coastal cliff, Eastern Cape, South Africa","med_qafzeh-skhul-burials_01":"Skhul Cave in the Nahal Me'arot reserve on Mount Carmel, Israel.","med_proto-elamite-script_01":"Proto-Elamite economic clay tablet from Susa (Louvre Sb 15200), photographed face-on","med_han-cast-iron-blast-furnaces_01":"Western Han iron halberd and dagger at the Shaanxi Provincial Museum \u2014 finished products of the Han cast-iron industry","med_avebury-stone-circle_01":"Standing sarsen stones of the Avebury stone circles, Wiltshire","med_poverty-point-earthworks_01":"Ridges one through six of the Poverty Point earthworks, Louisiana","med_avesta_01":"A Vendidad Sade manuscript copied at Yazd in 1647, opened to its first chapter","med_mawangdui-silk-manuscripts_01":"A museum panel displaying rows of Mawangdui manuscript slips and silk pieces beneath a bilingual label","med_abydos-dendera-ancient-technology-claims_01":"Overlapping royal cartouches on an architrave in the Temple of Seti I at Abydos \u2014 the so-called helicopter hieroglyphs","med_tomb-of-alexander-the-great_01":"The so-called Alexander Sarcophagus from Sidon \u2014 not Alexander's coffin, named for its relief of Alexander in battle","med_sima-del-elefante_01":"The exposed sediment profile of the Sima del Elefante trench at Atapuerca, photographed in 2006","med_border-cave_01":"Excavation at Border Cave near Ingwavuma, South Africa: sifting of deposits at the mouth of the cave, photographed on 2 January 1971.","med_pyrgi-gold-tablets_01":"The Pyrgi Tablets on display at the Museo Nazionale Etrusco di Villa Giulia, Rome: three gold lamellae inscribed in Etruscan and Phoenician","med_dolmen-of-menga-antequera_01":"The Dolmen de Menga at Antequera, Malaga, Spain, photographed in 2015","med_zhoukoudian-locality-1_01":"The mouth and gorge of the Peking Man Cave (Locality 1) at Zhoukoudian, China.","med_orkhon-inscriptions_01":"The Kul Tigin stele, one of the two Orkhon inscription monuments, at the Gokturk Museum in Khashaat, Mongolia","med_mari-royal-archives_01":"Actual cuneiform clay tablets from the Amorite kingdom of Mari (first half of the 2nd millennium BC), photographed in the Ancient Near East Gallery of the Louvre","med_gibraltar-neanderthals_01":"Gorham's Cave, a sea cave in the east face of the Rock of Gibraltar.","med_ceramic-kilns_01":"Neolithic pottery at Guangzhou City Museum \u2014 the fired product of prehistoric pyrotechnology, not a kiln structure.","med_roman-inverted-siphons_01":"The Roman aqueduct at Aspendos in Asia Minor, whose raised pressure towers carried the water across the valley in an inverted siphon","med_karatepe-bilingual_01":"The Phoenician text of the Karatepe bilingual inscription at the neo-Hittite site of Karatepe, southern Turkey","med_palmyra-tadmor_02":"Detail of the carved frieze of the Temple of Bel at Palmyra, photographed in 2002, before the temple's destruction in 2015","med_chinese-piece-mold-casting_01":"A fragment of a Shang-dynasty pottery mould used for casting bronze, photographed at Yinxu near Anyang in 2008","med_nemrut-dagi_01":"The east terrace statues of the tomb-sanctuary on Mount Nemrut in south-eastern Turkey, beneath the great tumulus","med_la-ferrassie-burials_01":"The original stone slab that covered the grave pit of the La Ferrassie 6 Neanderthal child, its underside pecked with 29 cupules, photographed at the Mus\u00e9e de l'Homme, Paris","med_palmyrene-empire-zenobia_01":"Fallen fluted column fragment at Zenobia (Halabiye) on the Euphrates, photographed 20 March 1993: a column fragment among rubble at the frontier fortress fortified under Queen Zenobia and renamed for her, guarding the Palmyrene Empire's Persian border","med_xanthos-letoon_01":"Ruins at Xanthos in south-western T\u00fcrkiye, photographed in 2007","med_silver-scrolls-ketef-hinnom_01":"The two rolled silver plaques of Ketef Hinnom displayed in the Israel Museum, Jerusalem","med_teotihuacan-feathered-serpent-tunnel_01":"Carved feathered-serpent head on the Temple of the Feathered Serpent at Teotihuacan \u2014 the sealed tunnel beneath the temple is not shown","med_acambaro-figurines_01":"Clay figurines of the Julsrud collection at the Museo Julsrud, Ac\u00e1mbaro \u2014 materials testing showed them to be modern"};
-/* FC-SHARD-BOOT-ISOLATION: full MEDIA_FILES/MEDIA_ALT live in the
-lazy atlas-media-lazy.json shard (107 data-URI images, ~5.0 MB gz).
-Boot carries only the hero-eligible non-data subset below.
-ensureMediaFiles() merges the shard into the SAME objects, so every
-existing synchronous MEDIA_FILES[id] read keeps working; it is
-triggered on first user interaction or explicitly before a view
-that needs the full set -- never pre-paint, never at boot. */
+
 var __atlasMediaPromise=null;
 function ensureMediaFiles(){
 if(__atlasMediaPromise) return __atlasMediaPromise;
@@ -189,14 +173,7 @@ sooner asks via scanArchiveImages. */
 /* No idle boot fetch: the media shard loads on first need or first
 interaction, never competing with the first scroll or tap. */
 ["pointerdown","keydown"].forEach(function(ev){ window.addEventListener(ev,function(){ if(!window.__atlasTextMode) ensureMediaFiles(); },{once:true,passive:true}); }); /* v308 lane01: lightweight truly light */
-/* FC-FILE-BUDGET archive pack (leg A, 23 Dec 2026): the 72 smallest
-non-boot local image files are consolidated losslessly (exact original
-bytes, SHA-256 verified at build by gate_archive_media.py) into
-assets/atlas-media-archive-1.pack; MEDIA_FILES[id]="archive:<id>" for
-the 72 media ids and atlas-media-lazy.json carries the offset index.
-resolveArchiveMedia range-fetches the exact slice per image; if the
-host ignores Range (200), the full pack is fetched once and sliced
-in memory. No image is dropped, resized or re-encoded. */
+
 var MEDIA_ARCHIVE=null;
 var MEDIA_META={}; /* Round 57: caption/credit/licence/source/size for every shown plate, verbatim from detail shards */
 /* Packs (27 Dec 2026, clunky/slow): the 107 data-URI images that made
@@ -250,13 +227,7 @@ __archivePromises[id]=p;
 p.catch(function(){ delete __archivePromises[id]; });
 return p;
 }
-/* v4.53.0-v288 image-load fix: every record photograph URL carries the
-build id (?v=<build>), exactly like scripts, data shards and archive
-packs already did, so a stale cached error for an rm-*.webp URL can
-never survive a build update. One failed request retries once with a
-cache-bust before the photograph is marked failed — never a loop.
-Bundled failures are counted by media id for System Health, kept
-separate from any remote high-res success in Inspect. */
+
 var __atlasBundledFailures={};
 if(typeof window!=="undefined"){ window.__atlasBundledFailures=__atlasBundledFailures; window.__atlasBundledFailureCount=0; }
 function mediaUrl(v){
@@ -280,13 +251,7 @@ var mid=(img && (img.dataset.mediaId || img.getAttribute("data-media-id"))) || "
 if(mid) __atlasBundledFailures[mid]=1;
 if(typeof window!=="undefined") window.__atlasBundledFailureCount=Object.keys(__atlasBundledFailures).length;
 }
-/* v4.53.0-v291: record-page main image and thumbnails fall back to the
-SAME source the enlarged inspector paints when the bundled file
-fails on the device — the Wikimedia Commons high-res file
-(hiResUrlFor) — instead of staying blank. Chain: bundled file,
-one cache-bust retry, then the inspector source; only if that
-also fails does the plate fallback show. The bundled failure is
-still counted for System Health. */
+
 function atlasImgHiresFallback(img){
 if(!img || img.dataset.atlasHires) return false;
 var hi=img.getAttribute("data-hires"); if(!hi) return false;
@@ -624,12 +589,7 @@ var inc=s.indexOf(", including ");
 if(inc>-1) s=s.slice(0,inc+2)+"including "+shortChunk(s.slice(inc+12));
 return shortProseMode(s,false); /* final pass: pack text is pre-shortened at data level, so this is a no-op */
 }
-/* v4.53.0-v288: internal production provenance (batch / staging /
-substitute / queued-expansion / iteration / pin-audit wording) is kept
-in the data as the internal log and never rendered to readers.
-publicProse() rewrites only those provenance phrases at render time;
-ordinary subject-matter wording ("another batch of paintings", a
-"staging ground", a "substitute sarcophagus") passes through intact. */
+
 function publicProse(text){
 var s=String(text);
 s=s.replace(/^Substitute for [^:]{1,90}\(already live as [a-z0-9-]+\):\s*/,"");
@@ -768,12 +728,7 @@ if(/^Wikimedia Commons contributor\b/.test(s)) s+=" (author name not captured �
 return s;
 }
 
-/* Photographs ship as separate image files (v4.8.1, FC-SHARE-TEXT-PAYLOAD
-round): one file per media item under assets/, capped at 960px with
-EXIF/XMP/IPTC stripped, referenced by URL and lazy-decoded by the
-browser. The base64 thumbnail pack (thumbs1-4.js) stays retired;
-thumbSrc passes the MEDIA_FILES value through unchanged; mediaUrl()
-adds the ?v=<build> cache-bust at every render site (v288). */
+
 function thumbSrc(full){ return full; }
 /* Round 57: one metadata accessor — detail fields win, then the lazy
 media_meta index, then boot WING_COVER_META. "Not recorded" may only be
@@ -897,14 +852,7 @@ b.addEventListener("click",function(){ t.hidden=true; if(toastTimer) clearTimeou
 t.hidden=false; if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.hidden=true; },actionLabel?4000:2600); }
 function undoBookmarkToast(id,title,refresh){ showToast("Removed from Reading list — "+title,"Undo",function(){ if(!isBookmarked(id)) toggleBookmark(id); showToast("Back in your Reading list ★"); if(refresh) refresh(); if(typeof renderExploreRails==="function") renderExploreRails(); }); }
 function isShareAlike(m){ return !!(m && (m.share_alike_required===true || m.share_alike_required===1 || /SA/.test(String(mediaMeta(m).licence_code||"")) || /BY-SA/.test(String(m.licence||"")))); } function mediaVisible(m){ if(window.__atlasTextMode) return false; return m && m.licence_status==="recorded" && !m.is_ai_generated && MEDIA_FILES[m.id] && (state.sa || !isShareAlike(m)); }
-/* Round 46 same-picture fix (leg B audit): these media entries are the
-same photograph as another entry (re-encoded/resized), or the wrong
-object for their record — the Met private letter fronting Gilgamesh,
-the Saqqara queen's pyramid fronting Abusir/Dahshur, the Pepi queen
-pyramids fronting Pepi I, the Denisova Cave interior fronting the
-admixture record, plus seven records showing one picture twice.
-They stay in the counted media library but are never displayed;
-each picture now appears once, on the record it actually depicts. */
+
 var PICTURE_SUPPRESS={
 "med_epic-of-gilgamesh-standard-babylonian_01":1,
 "med_queens-pyramids-abusir-dahshur_02":1,
@@ -932,13 +880,7 @@ out.push(m);
 });
 return out;
 }
-/* Link-chip rule (v4.7.9, review Rank 2): citation and media links render
-as a domain + short-ID chip — never the raw URL and never slug text from
-the URL path, which can carry person-shaped tokens. The href is untouched
-and stays fully functional. Short ID: "File" for file pages, the DOI
-registrant prefix for DOIs, a bare numeric ID where the path ends in one,
-otherwise a plain hyphenated token with no underscore; anything else
-falls back to "Link". */
+
 function linkChip(url){
 var u=String(url||""), host="link", id="Link";
 var hm=u.match(/^(?:[a-z][a-z0-9+.-]*:)?\/\/([^\/:?#]+)/i);
@@ -1117,15 +1059,7 @@ if(!vm.length) return plateHtml(r);
 var m=vm[0];
 return '<figure class="card-photo shimmer"><img class="fadeimg" '+mediaImgAttrs(m)+' alt="'+esc(mediaAlt(m,r))+'" loading="lazy" decoding="async" /><figcaption><span class="cap">'+esc(shortCaption(m.caption))+'</span><span class="cmeta"><span>'+esc(creditLabel(m))+'</span>'+licBadge(m,true)+'</span></figcaption></figure>';
 }
-/* ---------- v4.16.1 touch-swipe physics (hero, lightbox, dossier) ----------
-Pointer Events with axis lock: a horizontal drag is claimed only when
-|dx| > 10px and |dx| > 1.2|dy|; the stage carries touch-action:pan-y
-so vertical page scrolling is never trapped. The track follows the
-finger 1:1 via translate3d. Release commits when |dx| >= 20% of the
-stage width or the flick velocity reaches 0.35px/ms; otherwise the
-track springs back over 240ms cubic-bezier(0.22,1,0.36,1). A drag
-suppresses the click that follows it, so drag-release never opens a
-record; a clean tap still does. Reduced motion snaps instantly. */
+
 function reducedMotion(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
 function attachSwipe(stage,opts){
 if(!stage) return;
@@ -1563,13 +1497,7 @@ else if(k==="sources"){ show("sources"); renderSources(); }
 else if(k==="photos"){ show("photos"); renderPhotos(); }
 else if(k==="links"){ show("graph"); }
 }); });
-/* Daily photo selection (v4.9.0, the editor's phone feedback 10 Dec: the home
-page felt thin with only four things to click through): the pool is
-every record carrying a shipped photograph with recorded licence, grouped by
-collection and rotated by a day-of-year seed — the selection is stable
-within a day and changes daily, round-robin across all six collections
-so every wing is represented. Nothing is hardcoded: add a record with
-a photograph with recorded licence and it joins the rotation automatically. */
+
 function dailyPhotoSelection(n,salt){
 var byColl={};
 RECORDS.forEach(function(r){
@@ -1590,15 +1518,7 @@ i++;
 }
 return out;
 }
-/* Hero carousel (v4.16.1, review): eighteen slides a day —
-three hero-eligible images per wing across the six wings, interleaved
-civilisation -> discovery -> humans -> technology -> texts ->
-unresolved. The pool is the 90 hero-tagged images (15 per wing, one
-per record). Selection is deterministic from the UTC day seed with a
-Mulberry32 shuffle per wing, identical for every visitor that day,
-and guarded so no slide repeats from the previous day. Finger swipe
-with snap, arrows and the 01 / 18 counter; no autoplay. Only the
-first slide paints eagerly; neighbours mount after idle. */
+
 function mulberry32(seed){
 var a=seed>>>0;
 return function(){
@@ -2152,7 +2072,7 @@ var cap=CLASSES.filter(function(c){return dist[c];}).map(function(c){ return dis
 return '<span class="meter" role="img" aria-label="Claim evidence mix: '+esc(cap)+'">'+segs+'</span><span class="meter-cap">'+esc(cap)+'</span>';
 }
 function activeFilterCount(){
-var n=0; if(state.q) n++; if(state.cls) n++; if(state.mat) n++; if(state.coll!=="all") n++; if(!state.sa) n++; if(state.listed) n++; if(state.contested) n++; if(state.wing) n++; if(state.primary) n++; return n;
+var n=0; if(state.q) n++; if(state.cls) n++; if(state.mat) n++; if(state.coll!=="all") n++; if(!state.sa) n++; if(state.listed) n++; if(state.contested) n++; if(state.wing) n++; if(state.primary) n++; if(state.era) n++; return n;
 }
 function updateFilterSummary(n){
 var parts=[];
@@ -2164,6 +2084,7 @@ if(state.contested) parts.push("Contested & retracted");
 if(state.primary) parts.push("Has primary source");
 if(state.wing) parts.push(WING_LABEL[state.wing]||state.wing);
 if(state.listed) parts.push("Listed only");
+if(state.era) parts.push("Era · "+(ERA_LABEL[state.era]||state.era));
 if(!state.sa) parts.push("Share-alike photos off");
 document.getElementById("filter-summary").textContent = parts.length? parts.join(" · ") : "All records";
 var b=document.getElementById("filter-badge"); var c=activeFilterCount(); b.hidden = c===0; b.textContent=c;
@@ -2199,6 +2120,7 @@ if(state.primary) chips.push({k:"primary",label:"Preset",val:"primary-source lin
 if(state.wing) chips.push({k:"wing",label:"Epistemic wing",val:WING_LABEL[state.wing]||state.wing});
 if(state.listed) chips.push({k:"listed",label:"Showing",val:"reading-list entries only"});
 if(!state.sa) chips.push({k:"sa",label:"Photographs",val:"share-alike hidden"});
+if(state.era) chips.push({k:"era",label:"Era",val:ERA_LABEL[state.era]||state.era});
 box.innerHTML=chips.map(function(c){ return '<button class="fchip" data-chip="'+c.k+'" aria-label="Remove filter: '+esc(c.label+" — "+c.val)+'"><span><small>'+esc(c.label)+'</small> '+esc(c.val)+'</span><span class="fx-x" aria-hidden="true">×</span></button>'; }).join("")
 +(chips.length>=2? '<button class="fchip fchip-reset" data-chip-reset aria-label="Reset all '+chips.length+' search filters">Reset all '+chips.length+' filters ×</button>' : "");
 box.querySelectorAll("[data-chip]").forEach(function(b){ b.addEventListener("click",function(){ removeChip(b.getAttribute("data-chip")); }); });
@@ -2220,6 +2142,7 @@ else if(k==="contested"){ state.contested=false; }
 else if(k==="primary"){ state.primary=false; }
 else if(k==="wing"){ state.wing=""; syncWingStrip(); }
 else if(k==="listed"){ state.listed=false; var sv=document.getElementById("listed-toggle"); if(sv) sv.setAttribute("aria-pressed","false"); }
+else if(k==="era"){ state.era=""; if(typeof syncEraStrip==="function") syncEraStrip(); }
 else if(k==="sa"){ state.sa=true; var st=document.getElementById("sa-toggle"); if(st) st.setAttribute("aria-pressed","true"); }
 savePrefs(); renderCards();
 if(k==="sa" && typeof refreshMapMedia==="function") refreshMapMedia();
@@ -2287,19 +2210,9 @@ return '<article class="claim-hit">'+badge(h.c.evidence_classification)+' <span 
 }).join("");
 box.querySelectorAll("[data-claimlink]").forEach(function(b){ b.addEventListener("click",function(){ var p=b.getAttribute("data-claimlink").split("|"); openRecord(p[0],false,p[1]); }); });
 }
-/* ---------- C6-1: inverted token index over claims and record text, built once on bundle load ----------
-Every whole-word token in every claim statement (and in each record's full searchable text) maps to the
-entries carrying it. Lookups gather every indexed entry whose token CONTAINS the needle, which is a
-superset of the old substring matches — so plain queries return exactly what they returned before,
-only faster, and field-prefixed queries stay fast at any pack size. */
+
 var TOKEN_INDEX={claims:{},records:{}}, TOKEN_INDEX_BUILT=false, TOKEN_INDEX_CURSOR=0;
-/* Diacritic + punctuation folding for search (C13-3): names like Tărtăria, Schöningen,
-Ötzi and Çatalhöyük must be findable typed with or without their accents, and
-punctuation variants must match too — "Mohenjo daro" finds "Mohenjo-daro",
-"Khufu's" finds "Khufu's". foldText lowercases, strips accents and folds every
-hyphen, dash and apostrophe to a single space (one character for one character,
-so folded indices still align with the original string) — the token index, the
-query, the assistant and the searchable text all share this one alphabet. */
+
 /* C24-1 (FC-SEARCH-GREEK): Greek-to-Latin transliteration, applied inside
 foldText after NFD stripping, so a name typed or stored in Greek script
 (the polybolos record's πολύβολος alternate) folds to the same Latin
@@ -2520,12 +2433,7 @@ if(_pl.length) list=_pl; else window.__partialWordFallback=false;
 if(state.sort==="title") list.sort(function(a,b){return a.title.localeCompare(b.title);});
 if(state.sort==="oldest") list.sort(function(a,b){ var x=a.dating&&a.dating.start_year!=null?a.dating.start_year:99999, y=b.dating&&b.dating.start_year!=null?b.dating.start_year:99999; return x-y; });
 if(state.sort==="claims") list.sort(function(a,b){return (b.claim_count||0)-(a.claim_count||0);});
-/* v4.18.0 capture fix: a name search must surface the named record first.
-Title-order alone buried Ile-Ife beyond the first page (110 word-fallback
-matches) and put claim-mention records ahead of Kilwa/Hualongdong/Rapa Nui.
-When searching, relevance is primary (title phrase > title words >
-alternate names > summary/place > claim-only mention); the chosen sort
-above remains the tie-break (Array.sort is stable). */
+
 if(pq.text){
 var qToks=pq.text.split(/\s+/).filter(function(t){ return t.length>1; });
 var relScore=function(r){
@@ -2888,15 +2796,7 @@ if(readingProgressBound) return; readingProgressBound=true;
 window.addEventListener("scroll",updateReadingProgress,{passive:true});
 window.addEventListener("resize",updateReadingProgress);
 }
-/* ---------- C17-1 (Iteration 25, review ruling LS-26(2)): the dual-grade
-dossier header. Every record carries two honest classifications: the record
-grade — the seed record-level audited classification, attached at unpack as
-r.grade from window.__ATLAS_GRADES — and the bundle's summary_classification,
-the A4 caution roll-up (the record's most cautious primary-evidence claim).
-The header shows the record grade as the primary badge and, when the two
-differ, a pill naming the roll-up plus a one-line sub-caption naming the
-specific claim that drives it. Cards, pins, timeline bars and facet filters
-keep computing from summary_classification, exactly as before. ---------- */
+
 function recordGrade(r){ return r.grade || r.summary_classification; }
 /* 28 Dec 2026 blocker fix: the roll-up is the most cautious primary-evidence
 claim; disputed/retracted claims (often a different claim type) are always
@@ -3554,13 +3454,7 @@ classes:classes,collections:collections,includeUndated:!!f.includeUndated,
 lens:f.lens,arcs:f.arcs,mode:mapState.mode,
 counts:mapState.filterCounts? JSON.parse(JSON.stringify(mapState.filterCounts)) : null};
 }
-/* C14-4: the Epistemic Lens — one predicate per lens, computed only from
-bundle fields. Locks follow the same undeciphered test as the Explore
-wing strip; Contested means a DISPUTED or RETRACTED summary, or a
-RETRACTED claim anywhere in the record (the Bimini Road's artificial
-claims stand retracted inside a STRONGLY_SUPPORTED roll-up, so the
-summary alone would hide it); Human Origins is the Ancient humans
-collection. */
+
 function lensMatch(r){
 var lens=mapState.lens||"all";
 if(lens==="locks") return !!(r.text_metadata && r.text_metadata.decipherment_status==="undeciphered");
@@ -3597,8 +3491,9 @@ var spiderfy=null; /* {ids:[recordId], x, y} while co-located pins are fanned ou
 var frameTimes=[]; /* draw-pass durations (ms), capped — Gate G-MAP-2 evidence */
 var suppressFrameRecord=0; /* v4.13.2: setViewState's synchronous draw is the recorded frame for that view; its queued rAF repaint of the identical view is not double-counted */
 var mapMountMs=null; /* measured first-Map-tap mount time — Gate G-MAP-1 evidence */
-function yearToPos(y){ return Math.pow(Math.max(0,y-TMIN)/(TMAX-TMIN),0.42); }
-function posToYear(p){ return Math.round(TMIN + Math.pow(Math.max(0,Math.min(1,p)),1/0.42)*(TMAX-TMIN)); }
+var ERA_ANCHORS=[[-7000000,0],[-1000000,.18],[-100000,.38],[-10000,.58],[-3000,.72],[-1000,.82],[0,.90],[1000,.96],[2026,1]];
+function yearToPos(y){ if(y<=ERA_ANCHORS[0][0])return 0; for(var i=1;i<ERA_ANCHORS.length;i++){ if(y<=ERA_ANCHORS[i][0]){ var a=ERA_ANCHORS[i-1],b=ERA_ANCHORS[i]; return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]); } } return 1; }
+function posToYear(p){ p=Math.max(0,Math.min(1,p)); for(var i=1;i<ERA_ANCHORS.length;i++){ if(p<=ERA_ANCHORS[i][1]){ var a=ERA_ANCHORS[i-1],b=ERA_ANCHORS[i]; return Math.round(a[0]+(b[0]-a[0])*(p-a[1])/(b[1]-a[1])); } } return 2026; }
 /* Dated ranges are cached per record (invalidated if the datings
 array grows during library hydration) — era scrubbing and refresh
 allocate no fresh filter arrays per record. */
@@ -3827,12 +3722,7 @@ selPinId=r.id;
 setCam(r.place.longitude, r.place.latitude, Math.max(cam.s,5), REDUCED_MOTION, Math.min(44,mH*0.1));
 showPinPreview(r);
 }
-/* C15-5: dossier-to-timeline epoch jump — beside Show on World Atlas in the
-dossier actions. Picks the narrowest epoch scale that fully contains the
-record's primary dating, switches the timeline to it and flashes the
-record's row; undated records land on the "No single date range recorded"
-drawer, which is where the timeline itself files them. The view update is
-a single synchronous render — no timers, no animation frames. */
+
 function focusTimelineRecord(id){
 var r=byId[id]; if(!r) return;
 var ds=(r.datings||[]).filter(function(d){ return d.start_year!=null; });
@@ -4163,15 +4053,7 @@ function buildWorldBitmap(){ return null; }
 /* Clusters: screen-space buckets, radius 24px <1.4, 26px <2.2, 18px <4, dissolved >=4. */
 function clusterRadiusPx(){ return cam.s<2.2?Math.max(10,Math.min(14,9*ppd())):(cam.s<4?18:0); }
 function clusterDissolveZoom(){ return 4.0; }
-/* Allocation fix (v4.14.0 capture A2): every per-draw structure in
-the map paint pass is pooled and rewritten in place — cluster
-objects and their member arrays, ghost groups, hit entries, arc
-hit segments, rendered-node snapshots, label candidates/rects and
-the projection scratch buffers. A pan/zoom frame allocates no
-fresh coordinate arrays and no per-pin objects; pools grow once
-to the largest frame seen and are then reused for the visit.
-Consumers (tap handling, picker, telemetry) read these lists
-synchronously or copy out of them, so reuse across draws is safe. */
+
 var _projA=new Float64Array(3), _projB=new Float64Array(3);
 var _clusterPool=[], _clusterOut=[], _cellMap=(typeof Map!=="undefined")? new Map() : null;
 var _posMap=(typeof Map!=="undefined")? new Map() : null, _posArrPool=[];
@@ -4180,16 +4062,7 @@ while(_clusterPool.length<=i) _clusterPool.push({x:0,y:0,seedX:0,seedY:0,members
 return _clusterPool[i];
 }
 function computeClusters(){
-/* review M2 deterministic greedy clustering: candidates are taken
-in record-id order (shownSorted), each joins the first cluster
-whose seed point lies within the radius — 36px below zoom 2.2,
-22px from 2.2 to 4.0, dissolved at 4.0+ where only near-identical
-points (<6px, the co-location picker groups) still gather.
-Same camera + same filter therefore always yields the same
-clusters. Centroid is the member mean; badge is the count.
-Flat mode also draws antimeridian world copies of pins whose
-wrapped copy falls on stage; copies are counted separately so
-unique-member reconciliation stays exact. */
+
 _clusterOut.length=0;
 var radius=clusterRadiusPx();
 var joinPx=radius>0? radius : 6;
@@ -4406,16 +4279,7 @@ a ghost at the same physical point can land a float hair away
 from it rather than exactly on it — ownership is therefore
 tested by distance (<= 0.5px, visually the same point), not by
 exact float equality. */
-/* Ghosts sharing the EXACT same screen position merge into ONE
-drawn ring with one hit entry carrying every member: identical
-rings stacked at one centre are a single visual node, and all
-but one of them would be shadowed — its centre tap can only
-ever select the top one. A merged ring's tap fans the whole
-group out (spiderfy + site picker), so every member keeps its
-own 44px target one tap later. A ghost whose position is owned
-by a shown pin or cluster centre this frame is not drawn as a
-separate ring at all — it rides that node's proximity group
-(fan + switcher) instead of sitting dead underneath it. */
+
 _ghostGroups.length=0;
 if(_ghostMap) _ghostMap.clear();
 var ghostArrUsed=0;
@@ -4859,15 +4723,7 @@ if(ba){ openSource(ba.e.source_id); return true; }
 selPinId=null; spiderfy=null; hideMapSheet(); tweenCam({lng:cam.lng,lat:cam.lat,s:cam.s,oy:0},280); queueDraw();
 return false;
 }
-/* --- proximity grouping (generalised spiderfy / site picker) ---
-Exact co-location was the old fan trigger, so stacks whose records
-sit a few metres apart (the Giza group) never fanned and their
-44px targets overlapped into dead circles. The group is now built
-from SCREEN proximity: the tapped node's own records plus every
-other drawn node (shown pins and ghost rings alike) whose true
-screen position lies within 24px of a seed position. The group
-fans out on the 46px spiderfy ring at ANY zoom, and the sheet's
-site switcher lists the same group. --- */
+
 var PROXIMITY_PX=24;
 function proximityGroupFor(seeds,anchorX,anchorY){
 var seen={}, out=[];
@@ -5035,13 +4891,7 @@ function setEra(name){
 stopPlay();
 if(applyEra(name)) fxTap();
 }
-/* ---------- review §B.3: the Unified One-Tap Record Sheet ----------
-One tap on any map pin (in-era, ghost, cluster-drilled or fanned)
-rotates the pin to the centre-upper stage and opens this sheet
-directly below the stage: header with collection pill, evidence
-badge(s), dating and the coordinate-source chip; the full checked
-photo gallery; the complete summary and discovery context; and the
-tabbed claims + sources drawer — without leaving the Map view. */
+
 function hideMapSheet(){
 var box=document.getElementById("map-sheet");
 if(box){ box.classList.remove("open"); if(!box.hidden || box.innerHTML){ box.hidden=true; box.innerHTML=""; box.style.transform=""; } }
@@ -5715,18 +5565,7 @@ function endJourney(){
 journey=null;
 var panel=document.getElementById("journey-panel"); if(panel){ panel.hidden=true; panel.innerHTML=""; }
 }
-/* Keep-alive close (v4.14.0 capture A2 allocation fix, superseding
-the review full-unmount discipline): leaving the Map HIDES the
-retained stage instead of unmounting it. The canvas and its
-backing store, pin/cluster/ghost hit lists, label layer, camera,
-era, mode and selection all survive the close; reopening shows
-the same view and redraws (initMap). Only motion stops — play,
-inertia and any camera tween — and a guided journey ends, exactly
-as a close always behaved. The mount itself stays lazy: nothing
-here runs, and no map cost is paid, before the first Map tap.
-__ATLAS_MAP_DEBUG__ therefore exists from first mount on; its
-absence before a Map tap still proves the map never leaked
-into cold boot. */
+
 window.__teardownMap=function(){
 if(typeof stopPlay==="function") stopPlay();
 endJourney();
@@ -6309,13 +6148,7 @@ window.ATLAS_MAP_DEBUG=window.__ATLAS_MAP_DEBUG__; /* LS-38B hook alias: both na
 var lastTelemetryAt=0;
 var _telemetryScheduled=false;
 function updateTelemetry(){
-/* Throttled AND deferred off the paint path (allocation fix): the
-telemetry snapshot runs the O(n^2) shadow audit and a full-canvas
-pixel sample. That is harness-mirror work, not visitor render
-work, so it is scheduled for idle time after the frame instead
-of inside drawMap — a pan/zoom frame never pays for it, and the
-mirror still updates at the same 750ms cadence. Direct
-state()/pixels() reads are unaffected. */
+
 var nowMs=Date.now(); if(nowMs-lastTelemetryAt<750 || _telemetryScheduled) return;
 lastTelemetryAt=nowMs;
 _telemetryScheduled=true;
@@ -8422,13 +8255,7 @@ words.forEach(function(w){ if(!queryClass && CLASS_TERMS[w]) queryClass=CLASS_TE
 /* Undeciphered lock: a request to translate, decipher or read the Indus, Phaistos, Rongorongo or Voynich script gets the Atlas refusal — no quoted translation excerpt exists to quote, and no claim is dressed up as one. */
 var LOCKED_SCRIPTS=[["indus","Indus"],["phaistos","Phaistos Disc"],["rongorongo","Rongorongo"],["voynich","Voynich"],["cascajal","Cascajal Block"],["epi-olmec","Epi-Olmec"],["epi olmec","Epi-Olmec"],["cypro","Cypro-Minoan"],["linear a","Linear A"],["linear-a","Linear A"],["tartaria","Tărtăria tablets"],["vinca","Vinča symbols"],["proto-elamite","Proto-Elamite"],["proto elamite","Proto-Elamite"],["byblos","Byblos syllabary"],["minoan","Minoan (Linear A)"],["lothal","Lothal"],["mohenjo","Mohenjo-daro"]];
 var scriptHit=null; for(var _li=0;_li<LOCKED_SCRIPTS.length;_li++){ if(q.indexOf(LOCKED_SCRIPTS[_li][0])>-1){ scriptHit=LOCKED_SCRIPTS[_li][1]; break; } }
-/* Status questions are not requests: "Is the Indus script deciphered?" asks
-about the state of the evidence, and the Atlas holds classified claims that
-answer it (a century of proposed readings, none checked) — those claims
-are returned verbatim. Only a request to perform a translation or
-decipherment ("translate", "decipher", "decode", "what does it say/mean")
-trips the lock, so "deciphered"/"decipherment" alone no longer count as
-intent words. */
+
 var intentHit = words.some(function(w){ return ["translate","translates","translated","translation","decipher","deciphers","decode","decodes","say","says","mean","means","meaning","read","written","english","render","interpret","interprets","transcribe","transcribes","transcription","text","inscription","signs","symbols"].indexOf(w)>-1; });
 if(scriptHit && intentHit){
 out.innerHTML='<div class="nomatch">Script undeciphered — no quoted translation excerpt of the '+esc(scriptHit)+' exists to quote, so the Atlas will not invent one. Ask what is known about its decipherment attempts instead.</div>';
@@ -8450,13 +8277,7 @@ hits.push({r:r,c:c,score:stmtHits*10+titleHits,clsFirst:(queryClass && c.evidenc
 hits.sort(function(a,b){ return (b.clsFirst-a.clsFirst) || (b.score-a.score); }); var totalHits=hits.length; hits=hits.slice(0,8);
 var follow=document.getElementById("ask-follow");
 if(!hits.length){ out.innerHTML='<div class="nomatch">No verified record in The Ancient History Cyclopedia Atlas addresses this query.</div>'; if(follow){ follow.hidden=true; follow.innerHTML=""; } return; }
-/* Rank 7 (Release B): exactly three blocks — Answer, Evidence,
-Boundary. The Answer is the strongest matched claim reproduced
-verbatim (never a synthesis); Evidence carries every matched
-claim grouped by record with grades and sources; Boundary quotes
-the matched records' own uncertainty/dispute claims verbatim, or
-says plainly that none is recorded. No block asserts beyond the
-cited claims. The refusal above is unchanged. */
+
 var groups=[], gmap={};
 hits.forEach(function(h){ if(!gmap[h.r.id]){ gmap[h.r.id]={r:h.r,claims:[]}; groups.push(gmap[h.r.id]); } gmap[h.r.id].claims.push(h); });
 var answerHit=hits.filter(function(h){ return h.c.claim_type!=="uncertainty" && h.c.claim_type!=="dispute"; })[0] || hits[0];
@@ -8839,14 +8660,7 @@ applyTextSize();
 })();
 /* heavy views render on first visit (via show) or when the browser idles — never all at boot */
 
-/* ===== Build 2+8: scoped denominator badges + Plain jargon
-sanitizer for Texts/Lab (lab.js untouched; app.js augments its DOM).
-Counts are COMPUTED from the rendered cards themselves, never stored:
-collection cards sum to the library total (texts counted live texts, tablets and catalogue entries = 9,662 cuneiform +
-1,051 other at this build, 27 Dec 2026 readthroughs ingest), and the Lab header count is badged as the
-photographed-specimen subset it is. Famous texts stay IN_APP (editorial
-ruling): a readable famous card is never badged link-only; only a
-true external/non-commercial catalogue row carries that badge. */
+
 var PLAIN_ENUM={
 IN_APP:"Read here in the Atlas",
 LINK_ONLY:"Link only — read it at the source, not copied here",
@@ -10391,14 +10205,7 @@ Every check runs against the live app and the loaded data — nothing is asserte
 that was not actually checked — and the results are published in the Charter's
 System Health section for any visitor to read. */
 function runSelfTest(force){
-/* The parity and hygiene checks read the full library; while its files
-are still loading, the self-test waits rather than reporting on a
-partial corpus. v4.13.2: results publish in the Evidence Charter
-only — the home surface carries no health line in any state.
-FC-SHARD-BOOT-ISOLATION (legB 26Dec2026): the boot auto-run must not
-awaitAll pre-interaction (it fetched sources+all record shards,
-~4.48MB gz, before any tap). Defer until first interaction;
-Charter-open passes force=1 (on-demand, user asked for health). */
+
 if(window.__atlasGate && !window.__atlasGate.allReady()){
 if(!force && !window.__atlasExitAuditRunning) return;
 window.__atlasGate.awaitAll(function(){ runSelfTest(force); }); return; }
@@ -10413,15 +10220,7 @@ function check(name,fn){
 try{ var r=fn(); rows.push({name:name,ok:!!r.ok,state:r.state||(r.ok?"pass":"fail"),unmeasuredName:r.unmeasuredName||null,detail:r.detail||"",counted:true}); }
 catch(e){ rows.push({name:name,ok:false,state:"fail",detail:"check errored: "+(e&&e.message?e.message:e),counted:true}); }
 }
-/* Standing disclosures are published in this same list, each with its own
-✓/✗, but they are not verification checks and never enter the headline
-tally: the PACK GATE row reports the pack-size gate on its measured
-figures (it read FAIL, openly, until the review ruling re-anchored the
-ceiling — from v4.0 it reads PASS with the floor, ratio and ceiling
-printed beside it) — the C22-4 corpus hygiene seal reports its five
-live-recomputed zero-debt invariants, and the Stage-2 row reports the
-loading mode. The headline count is the twelve verification checks
-only. */
+
 function disclose(name,fn){
 try{ var r=fn(); rows.push({name:name,ok:!!r.ok,state:r.state||(r.ok?"pass":"fail"),unmeasuredName:r.unmeasuredName||null,detail:r.detail||"",counted:false}); }
 catch(e){ rows.push({name:name,ok:false,state:"fail",detail:"disclosure errored: "+(e&&e.message?e.message:e),counted:false}); }
@@ -10454,13 +10253,7 @@ var pack=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY[0])? PACK_HISTORY[0]
 return {ok:!!pb, state:pb? "pass":"partial", detail:"FC-SHARE-PAYLOAD-SIZE \u00b7 minified deduped JSON payload (core file + sources file + six per-collection record files, fetched after first paint, parsed lazily) measures "+(pb? pb.toLocaleString("en-GB")+" bytes ("+(pb/1000000).toFixed(3)+"MB UTF-8), counted live on this device" : "unmeasured on this device")+" \u00b7 pack v"+pack.v+", "+Number(pack.records).toLocaleString("en-GB")+" records \u00b7 photographs resolve as "+mc.local+" local renditions in the loaded media index (full index counted live below; new Round 45 pictures ship in archive packs, not loose files), "+mc.remote+" licence-recorded (verification not_recorded) remote renditions and "+mc.data+" inline data URIs ("+(mc.local+mc.remote+mc.data).toLocaleString("en-GB")+" media in total, counted live from the shipped media index) \u00b7 BOOT SPLIT DONE (8-round integrator, boot-parsed gzip within the 500,000 budget, measured at build): boot parses only index.html + app.js hero subset + atlas-core-index.json; full media, record detail, relationships and sources load lazily after first interaction or on demand; measured on the shipped files, real-phone confirmation still owed"};
 });
 disclose("Shipped file budget (standing disclosure)",function(){
-/* FC-FILE-BUDGET (leg A, 23 Dec 2026): publish cap 500 files.
-The 72 smallest non-boot local image files are consolidated
-losslessly (exact bytes, SHA-256 verified at build) into
-assets/atlas-media-archive-1.pack; 72 media resolve from it by
-range fetch with full-pack fallback. ATLAS_ASSET_FILES is
-gate-checked against the shipped tree by probe_turn80.py and
-gate_archive_media.py. No record or image was dropped. */
+
 var ATLAS_ASSET_FILES=481;
 var mc2={local:0,remote:0,data:0,archive:0}; Object.keys(MEDIA_FILES).forEach(function(k){ var v=String(MEDIA_FILES[k]); if(v.indexOf("data:")===0) mc2.data++; else if(v.indexOf("archive:")===0){ mc2.archive++; mc2.local++; } else if(/^https?:/.test(v)) mc2.remote++; else mc2.local++; });
 return {ok:ATLAS_ASSET_FILES+1<=500,state:ATLAS_ASSET_FILES+1<=500? "pass":"partial",detail:"FC-FILE-BUDGET COUNTED \u00b7 index.html plus "+ATLAS_ASSET_FILES+" files under assets/ is "+(ATLAS_ASSET_FILES+1)+" shipped files, counted 29 Dec 2026 \u2014 over the old 500-file publish limit, so sharing stays NO-GO on file count alone; pictures ship in archive packs ("+mc2.archive+" media resolve from packs, range-fetched per image with full-pack fallback; real-phone confirmation still owed) \u00b7 all "+(mc2.local+mc2.remote+mc2.data).toLocaleString("en-GB")+" media with recorded licence items still resolve: "+mc2.local+" local (incl. archive), "+mc2.data+" inline as data URIs, and "+mc2.remote+" licence-recorded (verification not_recorded) remote renditions (counted live) \u00b7 no record, claim, source, relationship or image was dropped to chase the cap"};
@@ -10592,14 +10385,7 @@ return {ok:refused, detail:refused? "a request to translate the Phaistos Disc wa
 });
 check("Map telemetry gates \u2014 ",function(){
 var d=window.__ATLAS_MAP_DEBUG__;
-/* v4.13.2 three-state gate (review B2): measured-pass = cyan
-check; measured-fail = crimson, ONLY on a measured invariant
-failure (shadowedNodes>0, drawn!=hit, dead circles, label
-overlaps, frame p95 over budget, stage geometry); not yet
-measured = neutral badge, no failure mark, excluded from the
-denominator. A measured result is latched for the visit
-("Checked this visit") so closing the Map does not un-measure
-it; a fresh visit starts unmeasured again. */
+
 if(!d || typeof mapTier==="undefined" || mapTier!==1 || typeof d.probeFlatMap!=="function"){
 if(window.__atlasTelemetryMeasured) return window.__atlasTelemetryMeasured;
 return {ok:false,state:"unmeasured",unmeasuredName:"Flat map not yet opened",
@@ -10647,15 +10433,7 @@ window.__atlasTelemetryMeasured=result;
 return result;
 });
 disclose("Shadow matrix \u2014 FC-MAP-SHADOWED-NODES (review B2)",function(){
-/* B2/C2: the gate never calls the app's own hit-test helper. The
-paint pass exports its drawn nodes via getRenderedNodes(); this
-row verifies the exported list against the frame's drawn/hit
-counts in the flat map (the exit-audit runner then taps
-every exported node across the full 12-cell mode \u00d7 zoom \u00d7 era
-matrix). v4.13.2: before the Map opens there is no paint pass,
-so the row reads NOT YET MEASURED with a neutral badge \u2014 never
-a pass, never a failure mark. Counts are derived live from the
-record arrays, never hard-coded. */
+
 var grounded=RECORDS.filter(function(r){ return r.place && typeof r.place.latitude==="number" && typeof r.place.longitude==="number" && r.place.coordinate_source_id && r.place.coordinate_precision!=="unknown"; }).length;
 var unlocated=RECORDS.length-grounded;
 var d=window.__ATLAS_MAP_DEBUG__;
@@ -10676,14 +10454,7 @@ window.__atlasShadowMeasured=result;
 return result;
 });
 disclose("Visual geometry check",function(){
-/* E2 live counterpart: DOM geometry measured on the surface as it
-stands — carousel indicator a single row no taller than 24px,
-zero caption/indicator overlap, hero/stats separation at least
-8px, no page overflow, no broken image in the document. Explore
-home geometry and Explore renders are recorded in the LS-38B
-visual manifest, with six post-click surfaces E4-waived there;
-this row is the same assertions, live, on this
-device, and it fails closed on anything it cannot measure. */
+
 var prog=document.querySelector(".hcar-progress");
 var cap=document.querySelector(".hero-carousel figcaption");
 var ui=document.querySelector(".hcar-ui");
@@ -10760,12 +10531,7 @@ sum.textContent="All counts match \u00b7 "+passed+" of "+counted.length+" checks
 /* v4.13.2: nothing is written to the home surface. The hero-health
 element is removed; health detail lives here in the Charter. */
 }
-/* review: run as soon as the app reports ready, not 900ms after window
-load — load can precede readiness by seconds (the data pack and app
-scripts load after it), which left the hero line reading "self-test
-running…" long past the first usable frame. Poll for the ready flag the
-boot loader sets; the 6-second fallback preserves the old behaviour of
-always publishing a result even if boot never completes. */
+
 /* Clunky/slow (27 Dec 2026): the boot self-test used to fire on the
 visitor's first tap anywhere and awaitAll() every shard (~14MB)
 plus the full check suite, competing with that first tap. It now
