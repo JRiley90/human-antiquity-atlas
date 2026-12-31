@@ -230,3 +230,519 @@
   }
   window.addEventListener("hashchange", function () { setTimeout(function () { try { render(); } catch (e) {} }, 120); });
 })();
+;
+/* ===== folded identity341.js (v343 single-script) ===== */
+/* Atlas v341 Epigraphic Astrolabe — guarded composition/decoration only */
+
+/* ===== homepage/home.js ===== */
+/* Atlas v341 homepage composition — reorder existing rooms only.
+   Moves nodes (handlers travel with them), sets wayfinding eyebrows,
+   creates no content, fetches nothing. Guarded + idempotent; retries
+   while the async v338-fix layers mount (<=8s). Load after v338-fix.js. */
+(function () {
+  "use strict";
+  try {
+    if (window.__atlasV341Home) return;
+    window.__atlasV341Home = true;
+
+    function railBlock(host, headingText, containerId) {
+      var box = document.getElementById(containerId);
+      if (!box || box.parentNode !== host) return null;
+      var nodes = [box], el = box.previousElementSibling, guard = 0;
+      while (el && guard++ < 4) {
+        if (el.classList && el.classList.contains("rail-sub")) { nodes.unshift(el); el = el.previousElementSibling; continue; }
+        if (el.classList && el.classList.contains("rail-h") &&
+            el.textContent.indexOf(headingText) > -1) { nodes.unshift(el); break; }
+        return null; /* unexpected neighbour: do not guess */
+      }
+      return nodes.length > 1 ? nodes : null;
+    }
+
+    var composedOnce = false;
+    function compose() {
+      var host = document.getElementById("view-explore");
+      if (!host) return false;
+      var chamber = document.getElementById("image-first-home");
+      var hero = host.querySelector(":scope > .hero");
+      var journeys = document.getElementById("journeys-wrap");
+      var newly = document.getElementById("v330-new");
+      var anchor = document.getElementById("opened-wrap") ||
+                   document.getElementById("filterbar");
+      if (!chamber || !hero || !anchor || anchor.parentNode !== host) return false;
+
+      var wings = railBlock(host, "six wings", "wings");
+      var featured = railBlock(host, "Featured records", "hero-strip");
+      var epistemic = railBlock(host, "evidence by its state", "epistemic-wings");
+      var era = railBlock(host, "Browse by era", "era-bands");
+      if (!wings || !featured || !epistemic || !era || !journeys) return false;
+
+      /* #v330-new's own layer re-inserts it after the chamber until it
+         is filled; only move it once filled, else keep retrying. */
+      var newlyReady = newly && newly.parentNode === host &&
+                       !newly.hasAttribute("data-lane6-placeholder");
+
+      /* Never yank the page from under a visitor who has scrolled. */
+      if ((window.scrollY || 0) > 400) return true;
+
+      var seq = [];
+      if (!composedOnce) {
+        seq.push([chamber], [hero], wings, featured, [journeys], epistemic, era);
+        composedOnce = true;
+      }
+      if (newlyReady) seq.push([newly]);
+      seq.forEach(function (block) {
+        block.forEach(function (node) { host.insertBefore(node, anchor); });
+      });
+
+      var labels = [
+        [chamber, "I · The chamber"],
+        [hero, "II · The inscription"],
+        [wings[0], "III · The six wings"],
+        [featured[0], "IV · The gallery"],
+        [journeys.querySelector(".rail-h") || journeys, "V · Journeys"],
+        [epistemic[0], "VI · The instruments"],
+        [era[0], "VI · The instruments"]
+      ];
+      if (newlyReady) labels.push([newly, "VII · New arrivals"]);
+      labels.forEach(function (pair) {
+        if (pair[0] && pair[0].getAttribute("data-obs") !== pair[1]) {
+          pair[0].setAttribute("data-obs", pair[1]);
+        }
+      });
+      document.body.classList.add("v341-home");
+      return newlyReady; /* keep retrying until newly-added lands */
+    }
+
+    var started = Date.now();
+    (function attempt() {
+      var done = false;
+      try { done = compose(); } catch (e) { done = false; }
+      if (!done && Date.now() - started < 8000) setTimeout(attempt, 250);
+    })();
+  } catch (e) { /* leave the Atlas exactly as it was */ }
+})();
+
+
+/* ===== sections/sections.js ===== */
+/* Atlas v341 — SECTIONS lane decoration.
+   Safe node decoration ONLY: adds section classes + one aria-hidden eyebrow
+   per record card, derived from data already on the card. No fetching, no
+   storage, no event handling, no text changes to existing nodes, no
+   reordering. Every step is guarded and idempotent; if anything here
+   fails, the Atlas renders exactly as v339 (sections.css still styles
+   wing doors / filters / badges / plates without this file).
+
+   Why this file exists: v339 renderCards() emits
+     <article class="card"> … <span class="coll-tag">Discovery</span> …
+   with NO collection data attribute, and wing-*.html pages carry no body
+   class at all. Section personality per card/page is therefore impossible
+   in pure CSS. Derivation sources, all already printed on the node:
+     - collection  <- .coll-tag text (exact COLL_LABEL strings from app.js)
+     - rock art    <- record slug (data-open) + card title phrases only
+                      ("rock art", "petroglyph", "cave paintings", …);
+                      summary/caption text is deliberately NOT searched,
+                      so a record that merely mentions rock art is not
+                      dressed as one. Dataset/archive/manuscript records
+                      about rock art are excluded.
+     - site/placed <- .meta coordinate line renderCards printed
+                      ("12.3456, -1.2345" vs "Coordinates: none recorded…")
+     - grid gait   <- pressed #coll-chips chip (data-coll / aria-pressed)
+     - wing page   <- location.pathname (wing-discovery.html etc.)
+   Eyebrow text is the section's purpose label; it duplicates the section
+   name already in .coll-tag, so it is aria-hidden. */
+(function () {
+  "use strict";
+  if (window.__atlasSections) return; /* double-include guard */
+
+  var COLL_BY_TAG = {
+    "Civilisation": "civilisation",
+    "Discovery": "discovery",
+    "Ancient humans": "humans",
+    "Tools & technology": "technology",
+    "Text & script": "texts",
+    "Unresolved": "unresolved"
+  };
+  var EYEBROW = {
+    civilisation: "Civilisation profile",
+    discovery: "Museum presentation",
+    humans: "Ancient humans",
+    technology: "Tools & technology",
+    texts: "Texts & scripts",
+    unresolved: "Unresolved — assessed honestly",
+    "rock-art": "Rock art"
+  };
+  /* Wing-page eyebrow: purpose + the wing's own subtitle as written in
+     renderWingFronts() (app.js). No new claims about any record. */
+  var WING_PAGE = {
+    civilisation: "Immersive profiles · Empires, cities and the first states",
+    discovery: "Museum presentation · Sites and finds, as excavated",
+    humans: "Ancient humans · Our species and its extinct kin",
+    technology: "Tools & technology · Tools, machines and engineering",
+    texts: "Texts & scripts · Scripts, tablets and inscriptions",
+    unresolved: "Unresolved · Assessed honestly, left open"
+  };
+  var ROCK_ART = /\b(rock[- ]art|petroglyphs?|pictographs?|cave paintings?|cave art|hand stencils?|rock paintings?|rock engravings?|rock carvings?|painted shelters?|parietal art)\b/i;
+  var ROCK_ART_EXCLUDE = /\b(dataset|archive|manuscripts?)\b/i;
+  var COORDS = /^-?\d+\.\d{4},\s-?\d+\.\d{4}$/;
+  var NO_COORDS = /^Coordinates:\s*none recorded/i;
+
+  function isRockArt(slug, title) {
+    var hay = String(slug || "").replace(/-/g, " ") + " " + String(title || "");
+    return ROCK_ART.test(hay) && !ROCK_ART_EXCLUDE.test(hay);
+  }
+  function textOf(el) { return el ? String(el.textContent || "").trim() : ""; }
+
+  function decorateCard(card) {
+    if (!card || card.getAttribute("data-sec-done")) return;
+    card.setAttribute("data-sec-done", "1");
+    var tag = textOf(card.querySelector(".coll-tag"));
+    var coll = COLL_BY_TAG[tag] || "";
+    var open = card.querySelector(".card-open[data-open]");
+    var slug = open ? open.getAttribute("data-open") : "";
+    var title = textOf(open);
+    var rock = isRockArt(slug, title);
+
+    if (coll) {
+      card.classList.add("sec-" + coll);
+      card.setAttribute("data-sec", coll);
+    }
+    if (rock) card.classList.add("sec-rock-art");
+
+    /* Sites overlay: mark the coordinate line renderCards already printed. */
+    var metaSpans = card.querySelectorAll(".meta > span");
+    for (var i = 0; i < metaSpans.length; i++) {
+      var t = textOf(metaSpans[i]);
+      if (COORDS.test(t)) {
+        metaSpans[i].classList.add("sec-coords");
+        card.classList.add("sec-site");
+      } else if (NO_COORDS.test(t)) {
+        metaSpans[i].classList.add("sec-no-coords");
+      }
+    }
+
+    /* Eyebrow label strip under the photograph / plate. */
+    var label = rock ? EYEBROW["rock-art"] : (coll ? EYEBROW[coll] : "");
+    var top = card.querySelector(".card-top");
+    if (label && top && !card.querySelector(".sec-eyebrow")) {
+      var eye = document.createElement("span");
+      eye.className = "sec-eyebrow";
+      eye.setAttribute("aria-hidden", "true");
+      eye.textContent = label;
+      top.parentNode.insertBefore(eye, top);
+    }
+  }
+
+  /* Rails/featured tiles carry slug + title but no collection text, so
+     only the rock-art overlay is honestly derivable there. */
+  function decorateTile(tile) {
+    if (!tile || tile.getAttribute("data-sec-done")) return;
+    tile.setAttribute("data-sec-done", "1");
+    if (isRockArt(tile.getAttribute("data-open"), textOf(tile))) {
+      tile.classList.add("sec-rock-art");
+    }
+  }
+
+  function decorateGrid() {
+    var grid = document.getElementById("cards");
+    if (!grid) return;
+    var pressed = document.querySelector(
+      '#coll-chips .chip[aria-pressed="true"][data-coll]');
+    var coll = pressed ? pressed.getAttribute("data-coll") : "";
+    var want = (coll && coll !== "all") ? "sec-filter-" + coll : "";
+    if (grid.getAttribute("data-sec-filter") === want) return;
+    grid.setAttribute("data-sec-filter", want);
+    ["civilisation", "discovery", "humans", "technology", "texts", "unresolved"]
+      .forEach(function (c) {
+        grid.classList.toggle("sec-filter-" + c, want === "sec-filter-" + c);
+      });
+  }
+
+  function decorateWingPage() {
+    var m = /wing-(civilisation|discovery|humans|technology|texts|unresolved)\.html$/
+      .exec(String(location.pathname || ""));
+    if (!m || !document.body) return;
+    var coll = m[1];
+    document.body.classList.add("sec-page", "sec-page-" + coll);
+    var h1 = document.querySelector("h1");
+    if (h1 && !document.querySelector(".sec-page-eyebrow")) {
+      var eye = document.createElement("p");
+      eye.className = "sec-page-eyebrow";
+      eye.setAttribute("aria-hidden", "true");
+      eye.textContent = WING_PAGE[coll];
+      h1.parentNode.insertBefore(eye, h1);
+    }
+    document.querySelectorAll("li > a[href]").forEach(function (a) {
+      var li = a.parentNode;
+      if (!li || li.getAttribute("data-sec-done")) return;
+      li.setAttribute("data-sec-done", "1");
+      var href = a.getAttribute("href") || "";
+      var slug = href.split("/record/")[1] || "";
+      if (isRockArt(slug, textOf(a))) li.classList.add("sec-rock-art");
+    });
+  }
+
+  function decorate() {
+    try {
+      document.querySelectorAll("#view-explore .card:not([data-sec-done])")
+        .forEach(function (c) { try { decorateCard(c); } catch (e) { /* one card never blocks the rest */ } });
+      document.querySelectorAll(
+        "#view-explore .minicard:not([data-sec-done])," +
+        "#view-explore .hstrip-tile:not([data-sec-done])")
+        .forEach(function (t) { try { decorateTile(t); } catch (e) { /* ditto */ } });
+      decorateGrid();
+      decorateWingPage();
+    } catch (e) { /* decoration is optional; the Atlas must never break for it */ }
+  }
+
+  var scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    var run = function () { scheduled = false; decorate(); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+    else setTimeout(run, 50);
+  }
+
+  function start() {
+    decorate();
+    /* Cards/rails/wing doors are re-rendered by app.js on filter, search,
+       pagination and photo hydration; observe and decorate new nodes.
+       Our own eyebrow insertions retrigger this once, then every node is
+       marked data-sec-done and the pass is a no-op — no loop. */
+    try {
+      var root = document.getElementById("view-explore") || document.body;
+      if (root && window.MutationObserver) {
+        new MutationObserver(schedule).observe(root, {
+          childList: true, subtree: true,
+          attributes: true, attributeFilter: ["aria-pressed"]
+        });
+      }
+    } catch (e) { /* static decoration above still stands */ }
+  }
+
+  window.__atlasSections = { version: "v341-sections-1", decorate: decorate };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+
+
+/* ===== record-texts/record.js ===== */
+/* Atlas v341 — RECORD+TEXTS lane, guarded annotation only.
+ *
+ * What this does (and nothing else):
+ *   1. Tags each .fact placard in #view-detail with data-r341-kicker naming
+ *      the museum question it answers (Made / Found / Held), derived from
+ *      its existing <h4> text. "Held" is added only where the placard
+ *      already records a holding institution — never invented.
+ *   2. Tags background-reference source rows with data-r341-bg="1" (rows
+ *      after the existing "Background reference (not counted for grade)"
+ *      label inside the same .src-links), so counted vs background is
+ *      legible as a ledger distinction, not just a sentence.
+ *   3. Tags reader lines with data-r341-layer (translation / gloss /
+ *      transliteration / gap) from the classes already on their children.
+ *
+ * What it never does: change text, move nodes, add/remove elements,
+ * touch handlers, focus, scroll, hash, or storage. Every step is
+ * idempotent (re-running sets the same attributes), wrapped in try/catch,
+ * and the observer only watches the three lane roots, debounced to one
+ * animation frame. If anything is missing, it silently does nothing and
+ * record.css nth-child / :has() fallbacks carry the design alone.
+ * Load defer, after app.js; safe to load before lab.js mounts.
+ */
+(function () {
+  "use strict";
+  if (window.__atlasRecord341) return;
+  window.__atlasRecord341 = 1;
+
+  var KICKERS = {
+    "What was discovered": "Found — what",
+    "Where": "Found — where",
+    "Excavation context": "Found — context",
+    "Discovery": "Found — when",
+    "Materials": "Made — material"
+  };
+
+  function tagFacts(root) {
+    var facts = root.querySelectorAll("#view-detail .factgrid .fact");
+    for (var i = 0; i < facts.length; i++) {
+      var fact = facts[i];
+      if (fact.getAttribute("data-r341-kicker")) continue;
+      var h = fact.querySelector("h4");
+      var kicker = h ? KICKERS[(h.textContent || "").trim()] : null;
+      if (!kicker) continue;
+      /* Held joins the kicker only on evidence already on the placard. */
+      if (/Holding institution as recorded:/.test(fact.textContent || "")) {
+        kicker = kicker + " · Held";
+      }
+      fact.setAttribute("data-r341-kicker", kicker);
+    }
+  }
+
+  function tagBackgroundSources(root) {
+    var lists = root.querySelectorAll(
+      "#view-detail .src-links, #view-texts .src-links");
+    for (var i = 0; i < lists.length; i++) {
+      var seenLabel = false;
+      var items = lists[i].querySelectorAll(":scope > .src-item");
+      for (var j = 0; j < items.length; j++) {
+        var item = items[j];
+        if (!seenLabel && item.querySelector(":scope > small")) {
+          seenLabel = true;
+          continue;
+        }
+        if (seenLabel && !item.getAttribute("data-r341-bg")) {
+          item.setAttribute("data-r341-bg", "1");
+        }
+      }
+    }
+  }
+
+  function tagReaderLines(root) {
+    var lines = root.querySelectorAll("#view-lab .lab-fc-line");
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (line.getAttribute("data-r341-layer")) continue;
+      var layer = line.querySelector(".lab-fc-none") ? "gap"
+        : line.querySelector(".lab-fc-gloss") ? "gloss"
+        : line.querySelector(".lab-fc-en") ? "translation"
+        : line.querySelector(".lab-fc-sound") ? "transliteration"
+        : null;
+      if (layer) line.setAttribute("data-r341-layer", layer);
+    }
+  }
+
+  function run() {
+    try {
+      /* Cheap exit: nothing untagged on screen, nothing to do. */
+      if (!document.querySelector(
+        "#view-detail .fact:not([data-r341-kicker])," +
+        "#view-detail .src-item, #view-texts .src-item," +
+        "#view-lab .lab-fc-line:not([data-r341-layer])")) return;
+      tagFacts(document);
+      tagBackgroundSources(document);
+      tagReaderLines(document);
+    } catch (e) { /* annotation is an enhancement; never break the Atlas */ }
+  }
+
+  var queued = false;
+  function queue() {
+    if (queued) return;
+    queued = true;
+    /* Debounced, not per-frame: dossier/reader renders mutate in bursts. */
+    setTimeout(function () { queued = false; run(); }, 250);
+  }
+
+  function start() {
+    run();
+    if (!window.MutationObserver || !document.body) return;
+    var observer = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var t = mutations[i].target;
+        if (t && t.closest && t.closest("#view-detail, #view-texts, #view-lab")) {
+          queue();
+          return;
+        }
+      }
+    });
+    /* childList only: our own attribute writes cannot retrigger this. */
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+
+
+/* ===== map-timeline/map.js ===== */
+/* Atlas v341 — MAP + TIMELINE lane styling hooks (map.js)
+   OPTIONAL companion to this lane's map.css. Styling hooks ONLY:
+   - sets data-v341-zoom="world|region|site" on #map-stage (read-only
+     camera snapshot via the existing __ATLAS_MAP_DEBUG__.getCamera()),
+   - sets data-v341-scale on #view-timeline from the pressed scale button,
+   - sets --v341-fill (%) on the three era/year sliders for track fill.
+   No data, pin, coordinate, count or camera changes. No fetch, no timers,
+   no observers, nothing at boot beyond one guarded listener registration.
+   Safe to load defer, before or after app.js: all DOM reads happen inside
+   event handlers. Idempotent. */
+(function () {
+  "use strict";
+  if (window.__atlasV341MapHooks) return;
+  window.__atlasV341MapHooks = true;
+
+  function sliderFill(el) {
+    try {
+      if (!el || el.type !== "range") return;
+      var min = parseFloat(el.min), max = parseFloat(el.max), v = parseFloat(el.value);
+      if (!isFinite(min) || !isFinite(max) || !isFinite(v) || max <= min) return;
+      var pct = Math.max(0, Math.min(100, (v - min) / (max - min) * 100));
+      el.style.setProperty("--v341-fill", pct.toFixed(1) + "%");
+    } catch (e) { /* styling only — never break the Atlas */ }
+  }
+
+  function zoomBand() {
+    try {
+      var stage = document.getElementById("map-stage");
+      if (!stage) return;
+      var dbg = window.__ATLAS_MAP_DEBUG__;
+      if (!dbg || typeof dbg.getCamera !== "function") return;
+      var cam = dbg.getCamera();
+      if (!cam || typeof cam.s !== "number" || !isFinite(cam.s)) return;
+      /* cam.s zoom range is [1,12] (getCamera zoomRange); bands are
+         presentational only and mirror cluster→pin reading distance. */
+      var band = cam.s < 2.6 ? "world" : (cam.s < 6 ? "region" : "site");
+      if (stage.getAttribute("data-v341-zoom") !== band) {
+        stage.setAttribute("data-v341-zoom", band);
+      }
+    } catch (e) { /* styling only */ }
+  }
+
+  function scaleBand() {
+    try {
+      var view = document.getElementById("view-timeline");
+      if (!view) return;
+      var pressed = view.querySelector('.tl-scale button[data-scale][aria-pressed="true"]');
+      var scale = pressed ? pressed.getAttribute("data-scale") : null;
+      if (scale && view.getAttribute("data-v341-scale") !== scale) {
+        view.setAttribute("data-v341-scale", scale);
+      }
+    } catch (e) { /* styling only */ }
+  }
+
+  function syncAll() {
+    sliderFill(document.getElementById("t-slider"));
+    sliderFill(document.getElementById("tl-range"));
+    sliderFill(document.getElementById("b326-year"));
+    zoomBand();
+    scaleBand();
+  }
+
+  /* Delegated, passive where possible; rAF-throttled so pan/zoom gestures
+     never pay for styling work per touchmove. */
+  var queued = false;
+  function queue() {
+    if (queued) return;
+    queued = true;
+    var run = function () { queued = false; syncAll(); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+    else run();
+  }
+
+  document.addEventListener("input", function (e) {
+    var id = e.target && e.target.id;
+    if (id === "t-slider" || id === "tl-range" || id === "b326-year") {
+      sliderFill(e.target);
+    }
+  }, true);
+  document.addEventListener("click", queue, true);
+  document.addEventListener("pointerup", queue, true);
+  document.addEventListener("touchend", queue, { capture: true, passive: true });
+  document.addEventListener("wheel", queue, { capture: true, passive: true });
+  document.addEventListener("keyup", queue, true);
+})();

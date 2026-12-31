@@ -125,15 +125,85 @@ function openBasics(term) {
 }
 
 /* ---------- In brief strip on the record view ---------- */
-function inBriefHtml(r, core, detailText) {
-  var dated = r.dating_start != null;
-  var text = "<strong>" + esc(r.title) + "</strong> sits in the " + esc(wingLabel(r, core)) + " wing. " +
-    (dated ? "It is dated " + esc(span(r)) + ". " : "Its date is not securely known, so none is invented here. ") +
-    "Its evidence label is <strong>" + esc(gradeLabel(r.gradeName)) + "</strong> — " + esc(GRADE_LINE[r.gradeName] || "see the record for what backs it") + ". " +
-    "The record is built from " + r.claim_count + " claim" + (r.claim_count === 1 ? "" : "s") +
-    "; below, each claim carries its own label and its sources, so you can check the working rather than take the label on trust.";
-  var found = BASICS.filter(function (b) { return b[1].test(detailText || ""); });
-  return "<h3>In brief · 30 seconds</h3><p>" + text + "</p>" +
+/* Record-specific by construction: the lead is this record's own summary
+   (first sentences, capped) and up to two of its own claim statements,
+   grade-labelled, read from the settled dossier DOM. No templated prose:
+   wing/date/grade/count appear only as factual chips. If the settled
+   record carries no summary or claim text, the brief says so and states
+   only recorded facts — nothing is written to fill the gap. */
+function briefClean(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+function briefNorm(s) { return briefClean(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+function briefCap(s, max) {
+  s = briefClean(s);
+  if (s.length <= max) return s;
+  var cut = s.slice(0, max), i = cut.lastIndexOf(" ");
+  if (i > max * 0.6) cut = cut.slice(0, i);
+  return cut.replace(/[,;:]+$/, "") + "…";
+}
+function briefSentences(s) {
+  /* Protect abbreviations/decimals so "c. 2,500 BCE" and "2.3 km" do not
+     split mid-sentence; restore after splitting. */
+  var p = briefClean(s)
+    .replace(/\b(c|ca|Dr|Mr|Mrs|Ms|St|vs|No|Fig|e\.g|i\.e)\./g, "$1\u0001")
+    .replace(/(\d)\.(\d)/g, "$1\u0001$2");
+  var parts = p.match(/[^.!?]+(?:[.!?]+["'”)]?|$)/g) || [];
+  return parts.map(function (x) { return briefClean(x.replace(/\u0001/g, ".")); })
+    .filter(function (x) { return x.length > 1; });
+}
+function briefLead(summary) {
+  var out = "", ss = briefSentences(summary);
+  for (var i = 0; i < ss.length && out.length < 180 && i < 2; i++)
+    out = out ? out + " " + ss[i] : ss[i];
+  return briefCap(out, 340);
+}
+function briefOverlap(a, b) {
+  var A = {}, B = {}, inter = 0, n = 0;
+  briefNorm(a).split(" ").forEach(function (w) { if (w) A[w] = 1; });
+  briefNorm(b).split(" ").forEach(function (w) { if (w) B[w] = 1; });
+  Object.keys(A).forEach(function (w) { n++; if (B[w]) inter++; });
+  var union = n + Object.keys(B).length - inter;
+  return union ? inter / union : 0;
+}
+function recordBriefParts(host) {
+  var sumEl = host.querySelector(".detail-summary");
+  var lead = sumEl ? briefLead(sumEl.textContent) : "";
+  var claims = [], seen = lead ? [lead] : [];
+  var stmts = host.querySelectorAll(".claim .stmt");
+  for (var i = 0; i < stmts.length && claims.length < 2; i++) {
+    var stmt = briefClean(stmts[i].textContent);
+    if (stmt.length < 40) continue;
+    var art = stmts[i].closest ? stmts[i].closest(".claim") : null;
+    var badge = art ? art.querySelector(".badge") : null;
+    var grade = badge ? briefClean(badge.textContent) : "";
+    if (/^(UNKNOWN|RETRACTED|SUPERSEDED)$/i.test(grade.replace(/ /g, "_"))) continue;
+    var dup = seen.some(function (s) {
+      return briefNorm(s).indexOf(briefNorm(stmt).slice(0, 60)) > -1 ||
+             briefOverlap(s, stmt) > 0.75;
+    });
+    if (dup) continue;
+    claims.push({ grade: grade, text: briefCap(stmt, 240) });
+    seen.push(stmt);
+  }
+  return { lead: lead, claims: claims };
+}
+function inBriefHtml(r, core, host) {
+  var parts = recordBriefParts(host);
+  var body;
+  if (parts.lead || parts.claims.length) {
+    body = (parts.lead ? "<p>" + esc(parts.lead) + "</p>" : "") +
+      parts.claims.map(function (c) {
+        return "<p>" + (c.grade ? "<span class='l11-chip'>" + esc(c.grade) + "</span> " : "") +
+          esc(c.text) + "</p>";
+      }).join("");
+  } else { /* honest fallback: recorded facts only, gap stated */
+    body = "<p>No summary or claim text is available for <strong>" + esc(r.title) +
+      "</strong> in this view yet, so this brief states only its recorded facts: " +
+      esc(wingLabel(r, core)) + " wing, " + esc(span(r)) + ", evidence label " +
+      esc(gradeLabel(r.gradeName)) + ", " + r.claim_count + " claim" +
+      (r.claim_count === 1 ? "" : "s") + ". Nothing has been written to fill the gap.</p>";
+  }
+  var found = BASICS.filter(function (b) { return b[1].test(host.textContent || ""); });
+  return "<h3>In brief · 30 seconds</h3>" + body +
     "<span class='l11-chip'>" + esc(wingLabel(r, core)) + "</span><span class='l11-chip'>" + esc(span(r)) + "</span>" +
     "<span class='l11-chip'>" + esc(gradeLabel(r.gradeName)) + "</span><span class='l11-chip'>" + r.claim_count + " claims</span>" +
     (found.length ? "<div class='l11-row'><span class='l11-muted'>Basics in this record:</span>" +
@@ -148,14 +218,20 @@ function mountInBrief() {
   if (!m || !host || host.hidden) return;
   var id = decodeURIComponent(m[1]);
   if (briefFor === id && document.getElementById("l11-inbrief")) return;
+  /* Settled dossier only: the loading shell carries a truncated summary
+     snippet and no claims, so briefing from it would be snippet-deep.
+     The host MutationObserver retries when the settled render lands. */
+  if (!host.querySelector(".detail-actions-strip")) return;
   loadCore().then(function (core) {
     var r = core.byId[id]; if (!r) return;
+    var now = (location.hash || "").match(/^#\/record\/([^?]+)/);
+    if (!now || decodeURIComponent(now[1]) !== id) return; /* navigated away */
     var head = host.querySelector(".detail-head");
-    if (!head || host.hidden) return;
+    if (!head || host.hidden || !host.querySelector(".detail-actions-strip")) return;
     var old = document.getElementById("l11-inbrief"); if (old) old.remove();
     var box = document.createElement("section");
     box.id = "l11-inbrief"; box.setAttribute("aria-label", "In brief: 30-second summary");
-    box.innerHTML = inBriefHtml(r, core, host.textContent);
+    box.innerHTML = inBriefHtml(r, core, host);
     head.insertAdjacentElement("afterend", box);
     briefFor = id;
   }).catch(function () { /* strip is additive; record view stands without it */ });

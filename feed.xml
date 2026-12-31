@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Ancient History Cyclopedia Atlas — newly added records and Today in Deep Time</title>
-  <subtitle>2,133 records (2,038 main collection + 95 newly added). New entries appear when the Atlas is rebuilt and this feed is regenerated; the Today entry names the same daily pick the app shows.</subtitle>
+  <subtitle>2,132 records (2,038 main collection + 94 newly added). New entries appear when the Atlas is rebuilt and this feed is regenerated; the Today entry names the same daily pick the app shows.</subtitle>
   <link href="https://jriley90.github.io/human-antiquity-atlas/"/>
   <link rel="self" href="https://jriley90.github.io/human-antiquity-atlas/feed.xml"/>
   <id>https://jriley90.github.io/human-antiquity-atlas/feed.xml</id>
@@ -717,15 +717,6 @@
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. c.1 ha limestone-outcrop site overlooking lower Oued Laou Valley, Tetouan Province, c.10 km from coast; discovered 1988, excavated 1992, resumed 2021 (INSAP/University of Barcelona). 16 radiocarbon dates: KK1 2200-2000 cal BC (sparse basal context), hiatus, KK2 stable wattle-and-daub farming settlement c.1300-900 cal BC, continuity to c.600 BC. Authors: first Bronze Age settled occupation in NW Maghreb (attributed). (2,200 BCE – 600 BCE; place not securely known; Civilisation; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
-  </entry>
-  <entry>
-    <title>Afanasevo culture</title>
-    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/afanasevo-culture"/>
-    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/afanasevo-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <category term="Newly added"/>
-    <category term="Civilisation"/>
-    <summary type="text">Newly added to the Atlas. Early metal-age culture of the Altai and Middle Yenisei whose AMS-dated burials form a short core chronology, earlier in the Altai than on the Yenisei, with genetic links westward to Yamnaya-related populations. Language identity is not staged. (3,100 BCE – 2,400 BCE; Russia (Altai and Middle Yenisei, southern Siberia); Civilisation; best claim grade Established; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
   </entry>
   <entry>
     <title>Glazkovo culture</title>

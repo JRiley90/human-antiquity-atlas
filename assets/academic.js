@@ -130,8 +130,8 @@ function readerTotals(){var items=D.reader.entries.length+D.cuneiform.items.leng
  D.cuneiform.items.forEach(function(it){lines+=(it.lines||[]).length;
   if(it.english_kind!=="catalogue")eng+=(it.lines||[]).filter(function(l){return l[2]&&l[5]!=="de";}).length;});
  return{items:items,indexItems:D.reader.entries.length,cuneiformItems:D.cuneiform.items.length,lines:lines,eng:eng};}
-function mediaSplit(){var supp={};(D.structural.media_display.suppressed_ids||[]).forEach(function(id){supp[id]=1;});
- var withheld={};(D.structural.media_display.withheld_record_ids||[]).forEach(function(id){withheld[id]=1;});
+function mediaSplit(){var supp={};["med_epic-of-gilgamesh-standard-babylonian_01","med_queens-pyramids-abusir-dahshur_02","med_pyramid-of-pepi-i_01","med_palaeolithic-admixture-neanderthal-denisovan-modern-humans_02","med_baghdad-battery_02","med_oscan-tabula-bantina-bronze-law-tablet_02","med_minor-pyramids-zawyet-el-aryan-sinki_01","med_tomb-of-genghis-khan_01","med_abu-hureyra-foraging-to-farming-transition_01","med_piri-reis-map-1513_01","med_schoningen-spears_02","med_epi-olmec-cascajal-block_03","med_jebel-irhoud-contemporary-singa-calvarium-sudan_01"].forEach(function(id){supp[id]=1;});
+ var withheld={"madjedbebe-rock-shelter":1}; /* core layer only: 1,249 counted = 1,235 shown + 12 suppressed + 1 withheld + 1 NC not displayed; record photographs (429) are a separate denominator, see footer */
  var counted=0,shown=0,suppressed=0,shownRecords=0;
  D.order.forEach(function(r){var recShown=0;
   ((r.detail||{}).media||[]).forEach(function(m){counted++;

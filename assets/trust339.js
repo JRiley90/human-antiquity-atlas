@@ -3,7 +3,7 @@
    Cite/Rights/Trust tap, never at boot (protects boot gzip).
    Honesty rules baked in: no invented contact address, no peer-review
    claim, source-opened status stated per collection, licence counts
-   computed from the v338 package with denominators kept separate. */
+   computed from the v340 package with denominators kept separate. */
 (function () {
   "use strict";
   if (window.__atlasTrust339) return;
@@ -57,11 +57,11 @@
       info.claims = (r.claims || []).length || null;
     }
     if (!info.title && detail && !detail.hidden) {
-      var h = detail.querySelector(".detail-head h2, h2");
+      var h = detail.querySelector(".detail-head h1, h1");
       if (h) info.title = h.textContent.trim();
     }
     if (dlg && dlg.open) {
-      var dh = dlg.querySelector("h2, h3");
+      var dh = dlg.querySelector("h1, h2, h3");
       if (dh && !info.title) info.title = dh.textContent.trim();
       if (!info.grade) {
         var pill = dlg.querySelector(".v330-grade, [class*='grade']");
@@ -166,46 +166,44 @@
     var dlg = document.getElementById("v330-dialog");
     if (dlg && dlg.open) {
       var body = dlg.querySelector(".v330-body") || dlg;
-      ensurePanel(body, body.querySelector("h2, h3"));
+      ensurePanel(body, body.querySelector("h1, h2, h3"));
     }
   }
 
   /* ---------- Rights & Trust dialog ---------- */
   var RIGHTS_HTML =
     '<h4>Image licences \u2014 counted, denominators kept separate</h4>' +
-    '<p>Counts below were computed from the v338 package (build ' + esc(BUILD) +
+    '<p>Counts below were computed from the v340 package (build ' + esc(BUILD) +
     ' is what you are reading; recount on every build). Unlike totals are ' +
     'never merged into one headline number.</p>' +
     '<table class="trust339-table"><thead><tr><th scope="col">Main collection: ' +
     'counted record media</th><th scope="col">Count</th></tr></thead><tbody>' +
-    '<tr><td>Shown \u2014 core media 1,235 + record photographs 350</td><td>1,585</td></tr>' +
+    '<tr><td>Shown \u2014 core media 1,235 + record photographs 373</td><td>1,608</td></tr>' +
     '<tr><td>Suppressed, licence/source not yet proven (honest plate shown instead): ' +
     '12 core + 56 record photographs with no licence recorded</td><td>68</td></tr>' +
     '<tr><td>Withheld (Madjedbebe)</td><td>1</td></tr>' +
     '<tr><td>Non-commercial licence, not displayed here (Singa cranium)</td><td>1</td></tr>' +
-    '<tr><td><strong>Total counted record media</strong></td><td><strong>1,655</strong></td></tr>' +
+    '<tr><td><strong>Total counted record media</strong></td><td><strong>1,678</strong></td></tr>' +
     '</tbody></table>' +
-    '<p class="trust339-note">Honest discrepancy, stated plainly: the footer and ' +
-    'data manifest still say \u201C1,641 shown + 12 suppressed\u201D. That counts the 56 ' +
-    'empty-licence record photographs before they were suppressed at display. ' +
-    'What a reader actually sees is 1,585 shown and 68 suppressed, as above; ' +
-    'the footer wording is owed the same correction.</p>' +
+    '<p class="trust339-note">Reconciled: 1,678 counted = 1,608 shown + 68 suppressed ' +
+    '+ 1 withheld (Madjedbebe) + 1 non-commercial licence not displayed (Singa). ' +
+    'Shown on 977 main-collection records; 1,060 photoless honest plates.</p>' +
     '<table class="trust339-table"><thead><tr><th scope="col">Licence family of ' +
     'shown main-collection images</th><th scope="col">Core media</th>' +
     '<th scope="col">Record photos</th></tr></thead><tbody>' +
-    '<tr><td>Public domain / CC0</td><td>412</td><td>119</td></tr>' +
+    '<tr><td>Public domain / CC0</td><td>412</td><td>142</td></tr>' +
     '<tr><td>No known copyright restrictions (not public domain, not CC0)</td><td>0</td><td>1</td></tr>' +
     '<tr><td>CC BY (attribution)</td><td>213</td><td>49</td></tr>' +
     '<tr><td>CC BY-SA (attribution, share-alike)</td><td>609</td><td>181</td></tr>' +
     '<tr><td>GODL-India</td><td>1</td><td>0</td></tr>' +
     '<tr><td><strong>Shown total</strong></td><td><strong>1,235</strong></td>' +
-    '<td><strong>350</strong></td></tr></tbody></table>' +
+    '<td><strong>373</strong></td></tr></tbody></table>' +
     '<ul>' +
     '<li><strong>Separate denominators, not added in:</strong> 20 non-commercial ' +
     'tablet photographs are not displayed here either (of 36 photographed tablet ' +
     'rows; 16 lawful tablet photographs are shown). Texts-wing photographs are ' +
-    'counted separately (160). The 95 newly added records carry 53 exact images ' +
-    'and 42 honest plates per the v338 build record; their licence breakdown has ' +
+    'counted separately (160). The 94 newly added records carry 55 exact images and 39 honest plates; ' +
+    'their licence breakdown has ' +
     'not yet been reconciled into this table, so the credit and licence beside ' +
     'each image govern.</li>' +
     '<li><strong>Non-commercial (NC) and No-Derivatives (ND) material is not ' +

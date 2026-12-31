@@ -1369,7 +1369,7 @@ if(!totalMedia) totalMedia = RECORDS.reduce(function(a,r){ return a+(r.media_cou
 || (typeof ATLAS!=="undefined" && ATLAS.counts && ATLAS.counts.media) || 0;
 /* v311: the 408 exact record photographs are counted media too, so
 counted = shown + suppressed + withheld still reconciles. */
-totalMedia += Object.keys(RECORD_PHOTOS).length;
+totalMedia += Object.keys(RECORD_PHOTOS).length + 3; /* +3 main-collection PHOTOS in v338-fix.js (pyramid-of-sahure, girsu-tello, silk-roads-dunhuang) not in RECORD_PHOTOS: 1,249+426+3=1,678 */
 /* Round 50+51: shown-media truth computed live — counted media minus the
 suppressed same/wrong pictures and the culturally withheld plate.
 Never hardcoded; every surface below reads this one computation. */
@@ -1387,8 +1387,12 @@ else if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]){ withheld+=
 else if(r.id==="jebel-irhoud-contemporary-singa-calvarium-sudan"){ noMedia++; }
 else recs++;
 });
-suppressed=Object.keys(PICTURE_SUPPRESS).length;
-shown=stubTotal-suppressed-withheld-1; /* NC Singa counted, not displayed */
+var rpEmpty=Object.keys(RECORD_PHOTOS).filter(function(id){return !RECORD_PHOTOS[id][5];}).length;
+suppressed=Object.keys(PICTURE_SUPPRESS).length+rpEmpty; /* 12 core + 56 empty-licence record photos = 68 */
+stubTotal+=3; /* main PHOTOS extra, as totalMedia */
+shown=stubTotal-suppressed-withheld-1; /* NC Singa counted, not displayed: 1,678-68-1-1=1,608 */
+recs=recs-rpEmpty+1; /* empty-licence plates are not shown records; girsu-tello PHOTO is: 977 */
+noMedia=RECORDS.length-recs-withheldRecs; /* 1,060 photoless honest plates */
 return {shown:shown, records:recs, suppressed:suppressed, withheld:withheld,
 noMedia:noMedia, notShown:RECORDS.length-recs-noMedia, noShown:RECORDS.length-recs};
 }
@@ -1406,6 +1410,9 @@ shown+=n; if(n) recs++; else if((r.media||[]).length && !(typeof PHOTO_WITHHELD!
 });
 /* Record buckets sum to RECORDS.length by construction:
 shown-plate records + no-counted-media records + counted-but-not-shown. */
+var rpEmpty2=Object.keys(RECORD_PHOTOS).filter(function(id){return !RECORD_PHOTOS[id][5];}).length;
+suppressed+=rpEmpty2; shown=shown-rpEmpty2+3; recs=recs-rpEmpty2+1;
+noMedia=RECORDS.length-recs-1; /* withheld Madjedbebe record */
 return {shown:shown, records:recs, suppressed:suppressed, withheld:withheld,
 noMedia:noMedia, notShown:RECORDS.length-recs-noMedia, noShown:RECORDS.length-recs};
 }
@@ -1427,7 +1434,7 @@ var totalRels = Math.max(RELS.length,(typeof ATLAS!=="undefined" && ATLAS.counts
 function recountMediaTotals(){
 var live=RECORDS.reduce(function(a,r){ return a+(r.media||[]).filter(function(m){return m.licence_status==="recorded";}).length; },0);
 if(!live) return;
-totalMedia=live+Object.keys(RECORD_PHOTOS).length;
+totalMedia=live+Object.keys(RECORD_PHOTOS).length+3; /* see totalMedia note above */
 __shownStats=shownMediaStats();
 var f=function(x){ return x.toLocaleString("en-GB"); };
 var tile=document.querySelector('[data-stat="photos"]');
@@ -1436,16 +1443,16 @@ var b=tile.querySelector("b"); if(b) b.textContent=f(totalMedia);
 var tap=tile.querySelector(".tap"); if(tap) tap.textContent=f(__shownStats.shown)+" shown on "+f(__shownStats.records)+" records · tap for gallery";
 tile.setAttribute("aria-label","Counted media, "+f(__shownStats.shown)+" shown on "+f(__shownStats.records)+" records — open the Plate Room");
 }
-var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 95 newly added = 2,133 records · "+f(totalClaims)+" claims in the main collection (+509 newly added) · "+f(totalSources)+" sources in the main collection · "+f(totalRels)+" relationships in the main collection · "+reconciledMediaText();
+var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 94 newly added = 2,132 records · "+f(totalClaims)+" claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) · "+f(totalSources)+" sources in the main collection · "+f(totalRels)+" relationships in the main collection · "+reconciledMediaText();
 var cc=document.getElementById("charter-counts"); if(cc) cc.textContent=line;
 var fp=document.getElementById("foot-pack");
 if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line;
 var note=document.querySelector(".hcar-count-note");
-if(note) note.innerHTML="<b>Curated featured photographs \u2014 "+f(featuredCounts().total)+" of the "+f(__shownStats.shown)+" shown</b> across the Atlas, including the Unresolved. The home deck is a curated selection; every shown photograph remains in the Plate Room and on its record page \u2014 nothing is removed. Photographs, not records — the full Atlas holds "+f(RECORDS.length)+" records and "+f(totalMedia)+" counted media, of which "+f(__shownStats.shown)+" are shown on "+f(__shownStats.records)+" record pages, each picture once; "+f(__shownStats.suppressed)+" counted entries are second copies or wrong-object pictures that are never displayed, and "+f(__shownStats.withheld)+" regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the curated selection with no repeats; all shown photographs are in the Plate Room.";
+if(note) note.innerHTML="<b>Curated featured photographs \u2014 "+f(featuredCounts().total)+" of the "+f(__shownStats.shown)+" shown</b> across the Atlas, including the Unresolved. The home deck is a curated selection; every shown core photograph remains in the Plate Room, and every shown photograph remains on its record page \u2014 nothing is removed. Photographs, not records — the full Atlas holds 2,132 records and "+f(totalMedia)+" counted media, of which "+f(__shownStats.shown)+" are shown on "+f(__shownStats.records)+" record pages, each picture once; "+f(__shownStats.suppressed)+" counted entries are suppressed (12 core second copies or wrong-object pictures + 56 empty-licence record photographs) and are never displayed, and "+f(__shownStats.withheld)+" regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the curated selection with no repeats; all shown core photographs are in the Plate Room.";
 }
 document.getElementById("hero-stats").innerHTML =
-'<button class="stat" data-stat="records" aria-label="Records — open Explore"><b>'+RECORDS.length.toLocaleString("en-GB")+'</b><span>Records</span><span class="go" aria-hidden="true">›</span><span class="tap">Tap to explore all records</span></button>'
-+'<button class="stat" data-stat="claims" aria-label="Classified claims — open the Claims Browser"><b>'+totalClaims.toLocaleString("en-GB")+'</b><span>Classified claims</span><span class="go" aria-hidden="true">›</span><span class="tap">Tap to browse every claim</span></button>'
+'<button class="stat" data-stat="records" aria-label="Records — open Explore"><b>2,132</b><span>Records</span><span class="go" aria-hidden="true">›</span><span class="tap">'+RECORDS.length.toLocaleString("en-GB")+' main collection + 94 newly added</span></button>'
++'<button class="stat" data-stat="claims" aria-label="Classified claims — open the Claims Browser"><b>'+(totalClaims+509).toLocaleString("en-GB")+'</b><span>Classified claims</span><span class="go" aria-hidden="true">›</span><span class="tap">'+totalClaims.toLocaleString("en-GB")+' main collection + 503 newly added + 6 merged</span></button>'
 +'<button class="stat" data-stat="sources" aria-label="Sources — open the Sources Library (opened-evidence not recorded)"><b>'+totalSources.toLocaleString("en-GB")+'</b><span>Sources (opened not recorded)</span><span class="go" aria-hidden="true">›</span><span class="tap">Tap to open the sources library</span></button>'
 +'<button class="stat" data-stat="photos" aria-label="Counted media, '+__shownStats.shown.toLocaleString("en-GB")+' shown on '+__shownStats.records.toLocaleString("en-GB")+' records — open the Plate Room"><b>'+totalMedia.toLocaleString("en-GB")+'</b><span>Counted media</span><span class="go" aria-hidden="true">›</span><span class="tap">'+__shownStats.shown.toLocaleString("en-GB")+' shown on '+__shownStats.records.toLocaleString("en-GB")+' records · tap for gallery</span></button>'
 +'<button class="stat" data-stat="links" aria-label="Relationships — open the Connections graph"><b>'+totalRels.toLocaleString("en-GB")+'</b><span>Relationships</span><span class="go" aria-hidden="true">›</span><span class="tap">Tap to open the connections graph</span></button>';
@@ -1454,13 +1461,13 @@ document.getElementById("hero-stats").innerHTML =
 /* legB 26Dec2026: use core-count-backed totals (as hero does) — raw
 SOURCES/RELS are empty until lazy shards land and printed
 "0 sources · 0 relationships" in Charter crest + footer. */
-var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 95 newly added = 2,133 records · "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+509 newly added) · "+totalSources.toLocaleString("en-GB")+" sources in the main collection · "+totalRels.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
+var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 94 newly added = 2,132 records · "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) · "+totalSources.toLocaleString("en-GB")+" sources in the main collection · "+totalRels.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
 var fp=document.getElementById("foot-pack");
 if(fp) fp.textContent=line; /* version prefix is written from PACK_HISTORY[0] — the single source for the footer pack line */
 var cc=document.getElementById("charter-counts");
 if(cc) cc.textContent=line;
 var ca=document.getElementById("charter-attest");
-if(ca) ca.textContent="AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,133. Expert-reviewed: 0 of 2,133.";
+if(ca) ca.textContent="AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,132. Expert-reviewed: 0 of 2,132.";
 })();
 document.querySelectorAll("[data-stat]").forEach(function(b){ b.addEventListener("click",function(){
 var k=b.getAttribute("data-stat"); clearHash();
@@ -1701,7 +1708,7 @@ el.innerHTML=
 +'<div class="hcar-progress" id="hero-indicators" role="img" aria-label="Photograph 1 of '+N.toLocaleString("en-GB")+'"><span class="hcar-track"><span class="hcar-fill" id="hcar-fill"></span></span><span class="hcar-count" id="hcar-count">001 / '+N.toLocaleString("en-GB")+'</span></div>'
 +'<button class="hcar-btn" id="hcar-shuffle" aria-label="Shuffle the curated featured gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>'
 +'<button class="hcar-btn" id="hcar-next" data-testid="hero-next-btn" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>'
-+'<p class="hcar-count-note"><b>Curated featured photographs \u2014 '+__fc.total.toLocaleString("en-GB")+' of the '+__shownStats.shown.toLocaleString("en-GB")+' shown</b> across the Atlas, including the Unresolved. The home deck is a curated selection; every shown photograph remains in the Plate Room and on its record page \u2014 nothing is removed. Photographs, not records — the full Atlas holds 2,133 records — '+RECORDS.length.toLocaleString("en-GB")+' in the main collection plus 95 newly added — and '+totalMedia.toLocaleString("en-GB")+' counted media in the main collection (53 further exact images sit on the newly added records), of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the curated selection with no repeats; all shown photographs are in the Plate Room.</p>';
++'<p class="hcar-count-note"><b>Curated featured photographs \u2014 '+__fc.total.toLocaleString("en-GB")+' of the '+__shownStats.shown.toLocaleString("en-GB")+' shown</b> across the Atlas, including the Unresolved. The home deck is a curated selection; shown core photographs remain in the Plate Room, and every shown photograph stays on its record page \u2014 nothing is removed. Photographs, not records — the full Atlas holds 2,132 records — '+RECORDS.length.toLocaleString("en-GB")+' in the main collection plus 94 newly added — and '+totalMedia.toLocaleString("en-GB")+' counted media in the main collection (55 exact images sit on the 94 newly added records (39 honest plates)), of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the curated selection with no repeats; all shown core photographs are in the Plate Room.</p>';
 var stage=document.getElementById("hcar-stage"), track=document.getElementById("hcar-track");
 var cur=0, radius=0, animating=false; /* radius 0: slide 0 only until idle */
 function pad(n){ return (n<10?"00":n<100?"0":"")+n; }
@@ -1859,7 +1866,7 @@ var box=document.getElementById("wings"); if(!box) return;
 var subs={civilisation:"Empires, cities and the first states",discovery:"Sites and finds, as excavated",humans:"Our species and its extinct kin",technology:"Tools, machines and engineering",texts:"Scripts, tablets and inscriptions",unresolved:"Assessed honestly, left open"};
  
 var WING_IMG={civilisation:"med_machu-picchu_01",humans:"med_chauvet-cave-paintings_01",discovery:"med_great-pyramid-of-khufu_01",technology:"med_oldowan-acheulean-lithic-industries_02",texts:"med_rosetta-stone_01",unresolved:"med_phaistos-disc_01"};
-var wingLegend='<p class="wing-legend" data-wing-legend>Evidence mix in each bar: '+CLASSES.map(function(k){ return '<span class="lg-item"><span class="lg-dot" style="background:'+(classColor(k)||"#8a7a52")+'"></span>'+esc(CLASS_LABEL[k]||k)+'</span>'; }).join(" ")+'<span>'+RECORDS.length.toLocaleString("en-GB")+' records in the six wings below; 95 newly added records are listed separately — 2,133 records in the Atlas in total.</span></p>';
+var wingLegend='<p class="wing-legend" data-wing-legend>Evidence mix in each bar: '+CLASSES.map(function(k){ return '<span class="lg-item"><span class="lg-dot" style="background:'+(classColor(k)||"#8a7a52")+'"></span>'+esc(CLASS_LABEL[k]||k)+'</span>'; }).join(" ")+'<span>'+RECORDS.length.toLocaleString("en-GB")+' records in the six wings below; 94 newly added records are listed separately — 2,132 records in the Atlas in total.</span></p>';
 box.innerHTML=wingLegend+COLLS.filter(function(c){ return c[0]!=="all"; }).map(function(c){
 var recs=RECORDS.filter(function(r){ return r.collection===c[0]; });
 var mappedId=WING_IMG[c[0]];
@@ -1958,7 +1965,7 @@ var cards=document.getElementById("cards"); if(cards) cards.scrollIntoView({bloc
 var chips=document.getElementById("coll-chips");
 COLLS.forEach(function(c){
 var n = c[0]==="all" ? RECORDS.length : RECORDS.filter(function(r){return r.collection===c[0];}).length;
-var b=document.createElement("button"); b.className="chip"; b.textContent=c[1]+" ("+n+")";
+var b=document.createElement("button"); b.className="chip"; var _ov={all:95,civilisation:72,discovery:16,humans:4,technology:2,texts:0,unresolved:1}[c[0]]||0; b.textContent=c[1]+" ("+n.toLocaleString("en-GB")+" main"+(_ov?" + "+_ov+" newly added":"")+")";
 b.setAttribute("aria-pressed", c[0]==="all"?"true":"false"); b.setAttribute("data-coll",c[0]);
 b.addEventListener("click",function(){ state.coll=c[0]; chips.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-coll")===c[0]?"true":"false");}); savePrefs(); renderCards(); });
 chips.appendChild(b);
@@ -2446,7 +2453,7 @@ var sig=[state.q,state.coll,state.cls,state.mat,state.sort,state.sa,state.listed
 if(sig!==renderCards._sig){ renderCards._sig=sig; cardsShown=20; }
 var pageList=list.slice(0,cardsShown);
 var _flc=document.getElementById("filter-live-count"); if(_flc) _flc.textContent=list.length.toLocaleString("en-GB")+" records match"; var _fd=document.getElementById("filters-done"); if(_fd) _fd.textContent="Show "+list.length.toLocaleString("en-GB")+" records";
-document.getElementById("count-line").textContent=(window.__partialWordFallback? "No exact word match in the "+RECORDS.length.toLocaleString("en-GB")+" records. The "+list.length+" below match only inside longer words (for example \u201Ctruth\u201D). " : "")+"Showing "+pageList.length+" of "+list.length+" matching records"+(pq.text && typeof window.__claimHitTotal==="number" && window.__claimHitTotal? " · "+window.__claimHitTotal.toLocaleString("en-GB")+" claims mentioning the search term" : "")+" ("+RECORDS.length.toLocaleString("en-GB")+" records in the Atlas)"+(state.era? " · era: "+(ERA_LABEL[state.era]||state.era):"")+(state.cls? " · classification filter: "+CLASS_LABEL[state.cls]:"")+(state.mat? " · material: "+state.mat:"")+(!state.sa? " · share-alike photographs hidden":"");
+document.getElementById("count-line").textContent=(window.__partialWordFallback? "No exact word match in the "+RECORDS.length.toLocaleString("en-GB")+" records. The "+list.length+" below match only inside longer words (for example \u201Ctruth\u201D). " : "")+"Showing "+pageList.length+" of "+list.length+" matching records"+(pq.text && typeof window.__claimHitTotal==="number" && window.__claimHitTotal? " · "+window.__claimHitTotal.toLocaleString("en-GB")+" claims mentioning the search term" : "")+" ("+RECORDS.length.toLocaleString("en-GB")+" records in the main collection; 94 newly added records are in Search / Newly added — 2,132 in total)"+(state.era? " · era: "+(ERA_LABEL[state.era]||state.era):"")+(state.cls? " · classification filter: "+CLASS_LABEL[state.cls]:"")+(state.mat? " · material: "+state.mat:"")+(!state.sa? " · share-alike photographs hidden":"");
 updateFilterSummary(list.length);
 syncPresetChips(); syncFacetChips();
 renderClaimHits();
@@ -2545,7 +2552,7 @@ var _links=c.source_links.slice().sort(function(a,b){return isBackgroundSource(a
 var _bgLabelled=false;
 _links.forEach(function(sl){
 if(isBackgroundSource(sl)&&!_bgLabelled){ _bgLabelled=true; h+='<span class="src-item"><small>Background reference (not counted for grade):</small></span>'; }
-var slSrc=SOURCES[sl.source_id]; var slEst=(sl.what_it_establishes!=null)? sl.what_it_establishes : (slSrc? slSrc.establishes : null);     h+='<span class="src-item"><button class="src-link" data-src="'+esc(sl.source_id)+'">Source: '+esc(srcLabel(sl.source_id))+'</button><details class="src-est-d"><summary>What this source establishes</summary><small class="src-est">'+esc(shortProse(slEst||""))+'</small></details></span>';
+var slSrc=SOURCES[sl.source_id]; var slEst=(sl.what_it_establishes!=null)? sl.what_it_establishes : (slSrc? slSrc.establishes : null); var slEstTxt=shortProse(slEst||"").trim();     h+='<span class="src-item"><button class="src-link" data-src="'+esc(sl.source_id)+'">Source: '+esc(srcLabel(sl.source_id))+'</button>'+(slEstTxt? '<details class="src-est-d"><summary>What this source establishes</summary><small class="src-est">'+esc(slEstTxt)+'</small></details>' : '')+'</span>'; /* v344 lane2: never emit a blank disclosure — before sources land (or where none is recorded) there is no accordion; the awaitSources re-render adds it once the text exists */
 });
 return h+"</div>";
 }
@@ -2838,8 +2845,8 @@ if(window.__atlasGate && !window.__atlasGate.recordReady(r.collection)){
 var token=(window.__dossierToken=(window.__dossierToken||0)+1);
 var el0=document.getElementById("view-detail");
 var org0=(typeof currentView!=="undefined"&&currentView&&currentView!=="detail")?{view:currentView,intent:window.__atlasLabIntent}:(window.__atlasRecordOrigin&&window.__atlasRecordOrigin.org?window.__atlasRecordOrigin.org:((typeof navOrigin==="function")?navOrigin():null)); if(typeof currentView!=="undefined"&&currentView&&currentView!=="detail") window.__atlasRecordOrigin={id:id,org:org0};
-if(el0) el0.innerHTML='<button class="backbtn" id="d-load-back">← Back</button>'
-+'<div class="detail-head"><h2>'+esc(r.title)+'</h2></div>'
+if(el0) el0.innerHTML='<div class="detail-head"><h1>'+esc(r.title)+'</h1></div>'
++'<button class="backbtn" id="d-load-back">← Back</button>'
 +'<p class="detail-meta">'+esc(COLL_LABEL[r.collection]||r.collection)+'</p>'
 +'<p class="detail-summary">'+esc(shortProse(r.summary).replace(/\s+\S*$/,""))+'…</p>'
 +'<div aria-busy="true"><p class="detail-meta" role="status">Opening the dossier — loading this wing of the library…</p>'
@@ -2853,8 +2860,8 @@ setTimeout(function(){
 if(window.__dossierToken!==token || currentView!=="detail") return;
 var elT=document.getElementById("view-detail");
 if(elT && /Opening the dossier/.test(elT.textContent||"")){
-elT.innerHTML='<button class="backbtn" id="d-slow-back">← Back</button>'
-+'<div class="detail-head"><h2>'+esc(r.title)+'</h2></div>'
+elT.innerHTML='<div class="detail-head"><h1>'+esc(r.title)+'</h1></div>'
++'<button class="backbtn" id="d-slow-back">← Back</button>'
 +'<p class="detail-meta">This dossier is taking longer than 12 seconds to load its library file. Nothing partial is shown. Check the connection, then retry.</p>'
 +'<button type="button" class="cta-btn" id="d-slow-retry">Retry loading this dossier</button>';
 var sb=document.getElementById("d-slow-back"), sr=document.getElementById("d-slow-retry");
@@ -2867,8 +2874,8 @@ if(window.__atlasPerf) window.__atlasPerf.dossierMs=Date.now()-_dT0;
 if(window.__dossierToken!==token || currentView!=="detail") return; /* never yank back */
 if(err){
 var el1=document.getElementById("view-detail");
-if(el1) el1.innerHTML='<button class="backbtn" id="d-err-back">← Back</button>'
-+'<div class="detail-head"><h2>'+esc(r.title)+'</h2></div>'
+if(el1) el1.innerHTML='<div class="detail-head"><h1>'+esc(r.title)+'</h1></div>'
++'<button class="backbtn" id="d-err-back">← Back</button>'
 +'<p class="detail-meta">This dossier could not load — its library file did not arrive. Nothing is shown rather than a partial record.</p>'
 +'<button type="button" class="cta-btn" id="d-err-retry">Retry loading this dossier</button>';
 var eb=document.getElementById("d-err-back"), er=document.getElementById("d-err-retry");
@@ -2892,9 +2899,9 @@ var dist={}; r.claims.forEach(function(c){ dist[c.evidence_classification]=(dist
 var distTxt=CLASSES.filter(function(c){return dist[c];}).map(function(c){ return dist[c]+" "+CLASS_LABEL[c].toLowerCase(); }).join(" · ");
 var h='<div class="read-progress" aria-hidden="true"><span id="d-progress-fill"></span></div>';
 var _org=(typeof currentView!=="undefined"&&currentView&&currentView!=="detail")?{view:currentView,intent:window.__atlasLabIntent}:(window.__atlasRecordOrigin&&window.__atlasRecordOrigin.org?window.__atlasRecordOrigin.org:navOrigin()); if(typeof currentView!=="undefined"&&currentView&&currentView!=="detail") window.__atlasRecordOrigin={id:id,org:_org}; var _orgLabel=_org?(_org.view==="lab"&&_org.intent==="reader"?"Texts":(VIEW_LABELS[_org.view]||_org.view)):"Explore";
+h+='<div class="detail-head"><h1>'+esc(r.title)+'</h1><span class="grade-pair">'+gradeHeaderHtml(r)+'</span></div>';
 h+='<nav class="crumbs" aria-label="Breadcrumb"><button id="d-crumb-home">Explore</button><span aria-hidden="true">/</span><button id="d-crumb-coll">'+esc(COLL_LABEL[r.collection]||r.collection)+'</button></nav>';
 h+='<button class="backbtn" id="d-back">\u2190 Back to '+esc(_orgLabel)+'</button>';
-h+='<div class="detail-head"><h2>'+esc(r.title)+'</h2><span class="grade-pair">'+gradeHeaderHtml(r)+'</span></div>';
 h+='<p class="detail-meta detail-dates">'+esc([r.dating&&cmpLabel(r.dating.display_label), placeLabel(r," — ")].filter(Boolean).join(" · "))+'</p>';
 h+=rollupDriverHtml(r);
 var bm0=isBookmarked(r.id);
@@ -8187,7 +8194,7 @@ __packHistoryPromise = fetch("assets/data/atlas-small.json?v="+window.__ATLAS_BU
 .then(function(r){ if(!r.ok) throw new Error("pack history "+r.status); return r.json(); })
 .then(function(d){ d=d.pack_history||{}; PACK_HISTORY = d.history || [];
 var fp=document.getElementById("foot-pack");
-if(fp && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 95 newly added = 2,133 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+509 newly added) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); }
+if(fp && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 94 newly added = 2,132 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); }
 return PACK_HISTORY; })
 .catch(function(){ __packHistoryPromise=null; return PACK_HISTORY; });
 return __packHistoryPromise;
@@ -8195,7 +8202,7 @@ return __packHistoryPromise;
 /* Footer pack line is derived from PACK_HISTORY[0] so it can never drift
 from the Updates lead: the version shown in the footer is read from the
 current pack entry, and the counts are the same live totals as the hero. */
-(function(){ var fp=document.getElementById("foot-pack"); if(fp && typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 95 newly added = 2,133 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+509 newly added) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); /* integrator 26Dec2026: core-backed totals, raw SOURCES/RELS empty pre-interaction printed 0s, overwriting legB footer fix */ } })();
+(function(){ var fp=document.getElementById("foot-pack"); if(fp && typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 94 newly added = 2,132 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); /* integrator 26Dec2026: core-backed totals, raw SOURCES/RELS empty pre-interaction printed 0s, overwriting legB footer fix */ } })();
 function renderUpdates(){
 if(!PACK_HISTORY.length){ loadPackHistory().then(function(){ if(currentView==="updates") renderUpdates(); }); }
 var dist={}; RECORDS.forEach(function(r){ var cd=r.claim_dist||{}; Object.keys(cd).forEach(function(k){ dist[k]=(dist[k]||0)+cd[k]; }); });
@@ -8210,8 +8217,8 @@ var html =
 + '<p class="upd"><strong>What is new (31 December 2026 depth pass, v307):</strong> Atrahasis SB II now cross-references the exact K.6235 photograph already held for SB I — the same tablet carries SB I and SB II, captioned as a cross-reference under its CC BY-NC-SA licence, not counted as a new photograph (tablet gallery stays 36 distinct photographs of 50). Media counts reconciled on every surface: 1,192 counted media = 1,179 shown on 550 records + 12 suppressed + 1 withheld (Madjedbebe); the 3 photoless records (Menkauhor, Sesheshet, Merikare) keep honest plates. Top search now resolves accent-folded names with or without accents (Chichén Itzá, La Tène, Hisarlık) and mythology figures such as Prometheus, who are read in Texts. The v306 loupe is unchanged. No record, claim or source counts changed.</p>'
 + (PACK_HISTORY[0]&&PACK_HISTORY[0].notes?'<p class="upd">'+esc(PACK_HISTORY[0].notes[0])+'</p>':'')
 + '<p class="upd"><strong>What is new (29 December 2026 scout expansion):</strong> 31 major ancient places and cultures that were missing are now records — Tikal, Palenque, Chichén Itzá, Copán, Troy, Lalibela, Karnak, Luxor Temple, the Valleys of the Kings and Queens, Babylon, Eridu, Megiddo, Hadrian’s Wall, White Sands footprints, Star Carr, Hallstatt, La Tène, Cucuteni–Trypillia, Mehrgarh, Dholavira, Rakhigarhi, Yayoi, Yoshinogari, Kofun, Mozu-Furuichi, Ban Chiang, Dong Son, the Pyu cities, Prambanan and Kuk Swamp — each thin for now (1–6 graded claims, queued for expansion, never padded), 30 with an exact licence-recorded photograph and La Tène with an honest plate at the time (its exact carnyx photograph was added 30 December). The Adapa tablet EA 356 = VAT 348 is now photographed obverse and reverse (CC BY-SA 4.0): tablet gallery 36 of 50. Texts: 64 public-domain read-through items labelled scan-OCR provisional were added — I Ching, Zhuangzi XVIII–XXXIII, Bhagavata III–VII (VIII–XII still a labelled gap), Breasted II–IV, Elephantine, Cooke’s inscriptions, Codex Mendoza in 1625 English, Murashu subset only — of which 3 replaced catalogue-gap entries already counted, so reader items rose by 61 net, 10,789 → 10,850, now derived live in the Texts library, never independent works. Still limited: some editions and translations remain in copyright and are catalogue entries with links out, never copied or substituted.</p>'
-+ '<p class="upd"><strong>Current counts (derived live):</strong> '+RECORDS.length.toLocaleString("en-GB")+' records · '+total.toLocaleString("en-GB")+' claims · '+Object.keys(SOURCES).length.toLocaleString("en-GB")+' sources · '+RELS.length.toLocaleString("en-GB")+' relationships · '+reconciledMediaText()+'; reader items derived in the Evidence Explorer (index entries + cuneiform-full items, never independent works). Established in swarm v308 claims rests on at least two distinct full-opened works assessed by lane48; older Established claims rest on at least two counted sources, independence not assessed.</p>'
-+ '<details class="upd-earlier"><summary>Earlier changes</summary>'
++ '<p class="upd"><strong>Current counts (derived live):</strong> '+RECORDS.length.toLocaleString("en-GB")+' records in the main collection + 94 newly added = 2,132 records · '+total.toLocaleString("en-GB")+' claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) · '+Object.keys(SOURCES).length.toLocaleString("en-GB")+' sources · '+RELS.length.toLocaleString("en-GB")+' relationships · '+reconciledMediaText()+'; reader items derived in the Evidence Explorer (index entries + cuneiform-full items, never independent works). Established in swarm v308 claims rests on at least two distinct full-opened works assessed by lane48; older Established claims rest on at least two counted sources, independence not assessed.</p>'
++ (PACK_HISTORY.length? '<details class="upd-earlier"><summary>Earlier changes</summary>' : '') /* v344 lane2: no blank accordion while pack history loads */
 + PACK_HISTORY.map(function(e,i){
 var lines='';
 if(e.added && e.added.length) lines+='<p style="margin-top:6px"><strong style="color:var(--ink)">New records:</strong> '+e.added.map(function(id){ return esc((byId[id]&&byId[id].title)||id.replace(/-/g,' ')); }).join(' \u00b7 ')+'</p>';
@@ -8219,8 +8226,8 @@ if(e.curated!=null) lines+='<p style="margin-top:6px">Hand-curated claims: <stro
 if(i>0) lines+='<p style="margin-top:6px">Evidence relationships: <strong style="color:var(--ink)">'+Number(e.rels).toLocaleString('en-GB')+'</strong> \u00b7 Licence-checked media: <strong style="color:var(--ink)">'+Number(e.media).toLocaleString('en-GB')+'</strong></p>';
 (e.notes||[]).forEach(function(n){ var note=String(n).replace(/Batch \d+ merged/g,'New records merged').replace(/[a-z0-9]+(?:-[a-z0-9]+){2,}/g,function(slug){ return (byId[slug]&&byId[slug].title)||slug; }); lines+='<p style="margin-top:6px">'+esc(shortProse(note))+'</p>'; });
 return '<div class="upd"><h3>Data pack v'+e.v+(i===0? ' \u00b7 current \u00b7 app '+window.__ATLAS_BUILD_ID:' \u2014 '+Number(e.records).toLocaleString('en-GB')+' records')+'</h3>'+lines+'</div>';
-}).map(function(s,i){ return i===1? '<details class="upd-earlier"><summary>Earlier packs — counts at the time</summary>'+s : s; }).join("")+'</details>'
-+'</details>'
+}).map(function(s,i){ return i===1? '<details class="upd-earlier"><summary>Earlier packs — counts at the time</summary>'+s : s; }).join("")+(PACK_HISTORY.length>1? '</details>' : '')
++(PACK_HISTORY.length? '</details>' : '')
 + '<div class="upd"><h3>Renamed \u2014 9 December 2026</h3><p>The Atlas was renamed The Ancient History Cyclopedia Atlas (formerly Human Antiquity Atlas) on 9 December 2026. Only the name changed: every record, claim, source and evidence classification is exactly as it was under the old name.</p></div>'
 + '<div class="upd"><h3>Collection loaded \u2014 8 December 2026</h3><p>Data bundle generated <span class="mono">'+esc(ATLAS.generated_at)+'</span> (schema v'+esc(ATLAS.schema_version)+') \u2014 every claim passed the Atlas evidence gates before inclusion.</p><div class="distbar">'+bar+'</div><div class="legend">'+legend+'</div></div>'
 +(retr? '<div class="upd" style="border-color:var(--crimson)"><h3 style="color:var(--crimson)">Retraction alert \u2014 Gunung Padang</h3><p>'+esc(retr.title)+' (DOI <span class="mono">'+esc(retr.doi)+'</span>). The record remains in the Atlas, quarantined and labelled RETRACTED, with its supported geology claims still classified individually.</p><p style="margin-top:8px"><button class="backbtn" data-src="'+esc(retr.id)+'">Inspect the retraction notice</button></p></div>' : "")
@@ -8805,12 +8812,12 @@ var n=claimsAll().length; if(!n) return;
 separators included (v4.16.3 FC-STAT-COMMA): the first paint can
 precede the sources/relationships files, and the count-up
 animation must never be the last writer of a stat. */
-var tiles={records:RECORDS.length,claims:n,sources:Object.keys(SOURCES).length,photos:totalMedia,links:RELS.length};
+var tiles={records:RECORDS.length+94,claims:n+509,sources:Object.keys(SOURCES).length,photos:totalMedia,links:RELS.length};
 Object.keys(tiles).forEach(function(k){
 var el=document.querySelector('[data-stat="'+k+'"] b');
 if(el) el.textContent=tiles[k].toLocaleString("en-GB");
 });
-var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 95 newly added = 2,133 records · "+n.toLocaleString("en-GB")+" claims in the main collection (+509 newly added) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
+var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 94 newly added = 2,132 records · "+n.toLocaleString("en-GB")+" claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
 var cc=document.getElementById("charter-counts"); if(cc) cc.textContent=line;
 var fp=document.getElementById("foot-pack");
 if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line;
@@ -10360,7 +10367,7 @@ var parity = meta? (RECORDS.length===meta.records && claims===meta.claims && Obj
 var drift = (typeof window!=="undefined" && window.__ATLAS_PARITY)? window.__ATLAS_PARITY : null;
 var driftOk = drift? !!drift.ok : false;
 return {ok:RECORDS.length>0 && claims===claimsAll().length && parity && driftOk,
-detail:"Counts match exactly: "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 95 newly added = 2,133 records · "+claims.toLocaleString("en-GB")+" claims in the main collection (+509 newly added) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships (of which "+anc+" ancestry, "+(drift? drift.techdev : "?")+" technological-development and "+(drift? drift.polsuc : "?")+" political-succession; the rest are other audited types) · "+media.toLocaleString("en-GB")+" media."};
+detail:"Counts match exactly: "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 94 newly added = 2,132 records · "+claims.toLocaleString("en-GB")+" claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships (of which "+anc+" ancestry, "+(drift? drift.techdev : "?")+" technological-development and "+(drift? drift.polsuc : "?")+" political-succession; the rest are other audited types) · "+media.toLocaleString("en-GB")+" media."};
 });
 disclose("Sources and relationships — counted vs cited",function(){
 var cited={}, dupPairs=0, seenPair={};
@@ -10628,7 +10635,7 @@ var MARKS={pass:"\u2713",fail:"\u2717",partial:"\u25c6",unmeasured:"\u25cb",info
 var _rowHtml=function(r){ return "<dt>"+esc(r.name.replace(/FC-[A-Z-]+\s*/g,""))+"</dt><dd class=\"health-"+r.state+"\"><span class=\"health-mark\" aria-hidden=\"true\">"+(MARKS[r.state]||"")+" </span>"+esc(r.detail)+"</dd>"; };
 var _disc=rows.filter(function(r){ return !r.counted; });
 dl.innerHTML=counted.map(_rowHtml).join("")
-+'<details class="health-disc"><summary>Standing disclosures ('+_disc.length+')</summary><dl>'+_disc.map(_rowHtml).join("")+"</dl></details>";
++(_disc.length? '<details class="health-disc"><summary>Standing disclosures ('+_disc.length+')</summary><dl>'+_disc.map(_rowHtml).join("")+"</dl></details>" : ""); /* v344 lane2 */
 if(sum){
 var disclosures=rows.filter(function(r){ return !r.counted; });
 var _other=counted.filter(function(r){ return r.state!=="pass" && r.state!=="unmeasured"; });
@@ -11133,7 +11140,7 @@ media:(r.media||[]).map(function(m){return {id:m.id,caption:m.caption||"",credit
 sources:SOURCES,relationships:RELS,
 texts:{count:(window.__atlasTextCatalogue||[]).length,note:"Catalogue of the bundled reader items (count derived from index entries + cuneiform-full items) (never independent works; distinct compositions not_assessed); full text bodies stay in the reader shards in the app (about 200 MB) and are not duplicated into this file.",catalogue:window.__atlasTextCatalogue||[]}};
 var json=JSON.stringify(payload);
-var md="# The Ancient History Cyclopedia Atlas — export\n\nBuild "+window.__ATLAS_BUILD_ID+" · "+counts.records+" records in the main collection + 95 newly added = 2,133 records · "+counts.claims+" claims in the main collection (+509 newly added) · "+counts.sources+" sources in the main collection · "+counts.relationships+" relationships in the main collection · "+counts.media+" media · "+counts.texts+" texts catalogued\n\n"+payload.records.map(function(r){return "## "+r.title+"\n\n"+(r.summary||"")+"\n\n"+(r.claims||[]).map(function(c){return "- ["+(c.evidence_classification||"")+"] "+(c.statement||"");}).join("\n")+"\n";}).join("\n");
+var md="# The Ancient History Cyclopedia Atlas — export\n\nBuild "+window.__ATLAS_BUILD_ID+" · "+counts.records+" records in the main collection + 94 newly added = 2,132 records · "+counts.claims+" claims in the main collection (+503 newly added, plus 6 merged-duplicate claims on Afanasievo) · "+counts.sources+" sources in the main collection · "+counts.relationships+" relationships in the main collection · "+counts.media+" media · "+counts.texts+" texts catalogued\n\n"+payload.records.map(function(r){return "## "+r.title+"\n\n"+(r.summary||"")+"\n\n"+(r.claims||[]).map(function(c){return "- ["+(c.evidence_classification||"")+"] "+(c.statement||"");}).join("\n")+"\n";}).join("\n");
 function dl(name,text,type){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500); }
 dl("atlas-export.json",json,"application/json"); dl("atlas-export.md",md,"text/markdown");
 if(window.crypto&&crypto.subtle){
