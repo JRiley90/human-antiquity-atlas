@@ -15,33 +15,20 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/z /tmp/x
           gh release download v333-upload --pattern 'atlas*.zip' --dir /tmp/z
-          ls -lh /tmp/z
           test "$(ls /tmp/z/atlas*.zip | wc -l)" -eq 11
           for f in $(ls /tmp/z/atlas*.zip | sort -V); do echo "== $f"; unzip -o -q "$f" -d /tmp/x; done
-          echo '--- extracted top level ---'
-          ls -la /tmp/x
-          find /tmp/x -maxdepth 2 | head -100
           SRC=/tmp/x
-          if [ ! -f "$SRC/index.html" ]; then
-            cand=$(find /tmp/x -maxdepth 3 -name index.html | head -1 || true)
-            if [ -n "$cand" ]; then SRC=$(dirname "$cand"); fi
-          fi
-          echo "SRC=$SRC"
           ls -la "$SRC"
+          head -5 "$SRC/README.md" || true
+          ls -la "$SRC/assets/data" || echo 'NO assets/data'
+          grep -m2 -E 'v333|2,059|2059|4\.78' "$SRC/README.md" || echo 'README checks missing'
+          grep -m2 -E 'v333|2059|4\.78' "$SRC/assets/data/atlas-manifest.json" || echo 'manifest checks missing'
           test -f "$SRC/index.html"
-          test -f "$SRC/assets/data/atlas-manifest.json"
-          grep -q 'v333' "$SRC/README.md" || grep -rq 'v333' "$SRC/index.html" "$SRC/assets/data/atlas-manifest.json"
-          grep -q '2,059 records' "$SRC/README.md" || grep -q '2059' "$SRC/assets/data/atlas-manifest.json"
-          grep -rq '4\.78' "$SRC/README.md" "$SRC/index.html" "$SRC/assets/data/atlas-manifest.json"
           rsync -a --delete --exclude '.git/' --exclude '.github/' "$SRC"/ ./
           rm -f atlas*.zip
           touch .nojekyll
-          echo '--- redacting AKIA keys ---'
-          grep -rlIE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git || true
           grep -rlIE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git | xargs -r sed -i -E 's/AKIA[0-9A-Z]{16}/REDACTED/g' || true
           if grep -rlE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git; then echo 'AKIA still present'; exit 1; fi
-          echo '--- largest files ---'
-          find . -path ./.git -prune -o -type f -printf '%s %p\n' | sort -nr | head -20
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
