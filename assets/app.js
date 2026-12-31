@@ -1469,7 +1469,7 @@ var cc=document.getElementById("charter-counts"); if(cc) cc.textContent=line;
 var fp=document.getElementById("foot-pack");
 if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line;
 var note=document.querySelector(".hcar-count-note");
-if(note) note.innerHTML="<b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds "+f(RECORDS.length)+" records and "+f(totalMedia)+" counted media, of which "+f(__shownStats.shown)+" are shown on "+f(__shownStats.records)+" record pages, each picture once; "+f(__shownStats.suppressed)+" counted entries are second copies or wrong-object pictures that are never displayed, and "+f(__shownStats.withheld)+" regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured). This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.";
+if(note) note.innerHTML="<b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds "+f(RECORDS.length)+" records and "+f(totalMedia)+" counted media, of which "+f(__shownStats.shown)+" are shown on "+f(__shownStats.records)+" record pages, each picture once; "+f(__shownStats.suppressed)+" counted entries are second copies or wrong-object pictures that are never displayed, and "+f(__shownStats.withheld)+" regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.";
 }
 document.getElementById("hero-stats").innerHTML =
 '<button class="stat" data-stat="records" aria-label="Records — open Explore"><b>'+RECORDS.length.toLocaleString("en-GB")+'</b><span>Records</span><span class="go" aria-hidden="true">›</span><span class="tap">Tap to explore all records</span></button>'
@@ -1690,7 +1690,7 @@ el.innerHTML=
 +'<div class="hcar-progress" id="hero-indicators" role="img" aria-label="Photograph 1 of '+N.toLocaleString("en-GB")+'"><span class="hcar-track"><span class="hcar-fill" id="hcar-fill"></span></span><span class="hcar-count" id="hcar-count">001 / '+N.toLocaleString("en-GB")+'</span></div>'
 +'<button class="hcar-btn" id="hcar-shuffle" aria-label="Shuffle the full gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>'
 +'<button class="hcar-btn" id="hcar-next" data-testid="hero-next-btn" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>'
-+'<p class="hcar-count-note"><b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds '+RECORDS.length.toLocaleString("en-GB")+' records and '+totalMedia.toLocaleString("en-GB")+' counted media, of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured). This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.</p>';
++'<p class="hcar-count-note"><b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds '+RECORDS.length.toLocaleString("en-GB")+' records and '+totalMedia.toLocaleString("en-GB")+' counted media, of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.</p>';
 var stage=document.getElementById("hcar-stage"), track=document.getElementById("hcar-track");
 var cur=0, radius=0, animating=false; /* radius 0: slide 0 only until idle */
 function pad(n){ return (n<10?"00":n<100?"0":"")+n; }
@@ -4634,7 +4634,7 @@ lngLatToScreenInto(o.x,o.y,_projA);
 if(_projA[2]<=0) continue;
 var lx=_projA[0], ly=_projA[1];
 if(lx<-50||ly<-24||lx>mW+50||ly>mH+24) continue;
-if(o.kind==="ocean"){ ctx.font="italic 600 15px Georgia,serif"; ctx.fillStyle="rgba(150,175,185,.6)"; }
+if(o.kind==="ocean"){ ctx.font="italic 600 15px Georgia,serif"; ctx.fillStyle="rgba(168,154,134,.65)"; }
 else { ctx.font="700 10px system-ui,sans-serif"; ctx.fillStyle="rgba(237,231,216,.45)"; }
 var w;
 if(o.w>=0 && fontsReady) w=o.w;
@@ -9512,11 +9512,18 @@ if(!natW || !natH || !fitW || !fitH) return 1;
 return Math.max(0.1,Math.min(natW/(fitW*dpr),natH/(fitH*dpr)));
 }
 function inspHonestMax(natW,natH,fitW,fitH,dpr){
-/* Image-zoom ceiling from the source pixels: at least 6x so small
-plates can still be inspected, up to 16x on large originals.
-Beyond the crisp point the readout and loupe badge say so. */
+/* v329 (Jake phone): zoom capped at the crisp limit of the bitmap
+actually loaded — no blurry past-source-pixels zoom. When the
+original full-resolution file lands, inspUpdateMax recomputes and
+the cap rises with the real pixels. */
 var crisp=inspCrispScale(natW,natH,fitW,fitH,dpr);
-return Math.max(6,Math.min(16,crisp*1.6));
+return Math.max(1,Math.min(16,crisp));
+}
+function inspTotalCap(){
+/* Total magnification (image zoom x loupe) cap: crisp limit of the
+loaded bitmap, with a 1.5x floor so the loupe still functions on
+small bundled plates (badge says past source pixels there). */
+return Math.max(1.5,Math.min(24,imgInsp.crispScale||1));
 }
 function inspBestNat(){
 /* The bitmap zoom actually samples: whichever loaded file is larger.
@@ -9533,18 +9540,9 @@ function inspUpdateMax(){
 var dpr=inspDpr(), best=inspBestNat(), natW=best.w, natH=best.h, basis=best.basis;
 imgInsp.maxScale=natW? inspHonestMax(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr) : 6;
 imgInsp.crispScale=natW? inspCrispScale(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr) : 1;
-if(imgInsp.hiresStatus==="loading"){
-/* v306: pinch/buttons zoom straight away while the ORIGINAL file
-loads, capped provisionally by the full recorded native size (no
-3200px cap); when it lands or fails, the cap is reset from the
-exact loaded pixels and the view sharpens in place. */
-var it=imgInsp.items[imgInsp.idx], meta=it? mediaMeta(it.m) : null;
-if(meta && meta.native_width>natW){
-var prov=inspHonestMax(meta.native_width,meta.native_height,imgInsp.fitW,imgInsp.fitH,dpr);
-if(prov>imgInsp.maxScale){ imgInsp.maxScale=prov; basis="loading"; natW=meta.native_width; natH=meta.native_height;
-imgInsp.crispScale=inspCrispScale(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr); }
-}
-}
+if(imgInsp.hiresStatus==="loading"){ basis="loading"; }
+/* v329: cap stays at loaded-bitmap crisp while hi-res loads; it
+rises only when sharper pixels actually land. */
 imgInsp.maxBasis=basis;
 if(typeof window!=="undefined") window.__ATLAS_ZOOM__={
 mediaId:imgInsp.mediaId,basis:basis,natW:natW,natH:natH,
@@ -9666,7 +9664,7 @@ if(bp) inspPill(bp);
 else if(imgInsp.hiresW>imgInsp.bundledW){
 inspPill((stage.kind==="original"? "Original loaded " : "High-res loaded ")
 +imgInsp.hiresW.toLocaleString("en-GB")+"\u00d7"+imgInsp.hiresH.toLocaleString("en-GB")
-+" px \u2014 zoom to "+imgInsp.maxScale.toFixed(1)+"\u00d7, loupe to 12\u00d7 on top");
++" px \u2014 crisp zoom to "+imgInsp.maxScale.toFixed(1)+"\u00d7 total (loupe included)");
 setTimeout(function(){ if(!stale()) inspPill(inspBundledPill()); },3200);
 } else inspPill(null);
 };
@@ -9724,13 +9722,15 @@ paint(url); /* CORS/fetch refused: plain image load, same exact source */
 } else paint(url);
 }
 function inspLoupeFactor(){
-/* v306: loupe magnification is INDEPENDENT of image zoom — the
-user's own power, 2-12x on top of whatever the image zoom is.
-It no longer collapses to ~1.6x when the image is zoomed in. */
-return imgInsp.loupePower||4;
+/* v329 (Jake phone): loupe power capped so TOTAL magnification
+(image zoom x loupe) never exceeds the crisp limit of the loaded
+bitmap — no blurry 24x. Original landing raises the cap. */
+var cap=(typeof inspTotalCap==="function")? inspTotalCap() : 24;
+return Math.max(1,Math.min(imgInsp.loupePower||4,cap/Math.max(1,imgInsp.scale||1)));
 }
 function inspSetLoupePower(p){
-imgInsp.loupePower=Math.max(2,Math.min(12,p));
+var cap=(typeof inspTotalCap==="function")? inspTotalCap() : 24;
+imgInsp.loupePower=Math.max(1,Math.min(12,cap/Math.max(1,imgInsp.scale||1),p));
 if(imgInsp.loupe) inspMaybeLoadHiRes();
 inspPaint();
 if(imgInsp.loupe && imgInsp.loupePoint)

@@ -17,7 +17,7 @@ window.__atlasSentinel=false;
 window.__atlasPrevNameBooting=false;
 try{ window.__atlasPrevNameBooting = (window.__atlasBootMark==="ATLAS_BOOTING") || String(window.name||"").indexOf("ATLAS_SENTINEL:")===0; }catch(e){}
 
-window.__ATLAS_BUILD_ID="v4.71.0-v326";
+window.__ATLAS_BUILD_ID="v4.74.0-v329";
 
 window.__atlasPerf={bootStart:Date.now(),readyMs:null,lcpMs:null,cls:0,longTasks:0,longTaskMs:0,routes:{},searchMs:null,mapMountMs:null};
 try{
@@ -188,8 +188,8 @@ window.__atlasWatchdog=(function(){
 <!-- Clunky/slow fix: core index and app script download in parallel
      with first paint instead of sequentially after it. URLs must match
      the boot loader's ?v= build id exactly or the preload is wasted. -->
-<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.71.0-v326" crossorigin="anonymous" />
-<link rel="preload" as="script" href="assets/app.js?v=v4.71.0-v326" />
+<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.74.0-v329" crossorigin="anonymous" />
+<link rel="preload" as="script" href="assets/app.js?v=v4.74.0-v329" />
 <!-- review: no webfonts — system font stacks only. -->
 <!-- Leaflet stylesheets are NOT loaded here (review): render-blocking CSS in
      the head delays the boot splash's first paint, and the map is now lazy —
@@ -2755,7 +2755,7 @@ info-off in normal mode lets the stage take the whole height. */
             <p>Modern coastlines (Natural Earth, public domain) — ancient shorelines differed.</p>
             <p>The opening view centres on Afro-Eurasia with the Americas at the edges; drag to pan, and Reset returns to this opening view.</p>
             <p>The flat map is equirectangular (Plate Carrée): every continent at once, modern coastlines for spatial reference only.</p>
-            <p><span class="lg-cluster" aria-hidden="true">12</span> Numbered medallion — a cluster of crowded sites; tap to fly in. <span class="lg-pin" aria-hidden="true"></span> Single pin — one grounded record; its shape carries the most cautious primary-evidence claim grade. Cluster ring colour = best grade inside (teal = Established, amber = lower); outer ring = holds disputed/retracted. Dim rings are sites outside the active era and are still tappable.</p>
+            <p><span class="lg-cluster" aria-hidden="true">12</span> Numbered medallion — a cluster of crowded sites; tap to fly in. <span class="lg-pin" aria-hidden="true"></span> Single pin — one grounded record; its shape carries the most cautious primary-evidence claim grade. Cluster ring colour = best grade inside (gold ring = Established, amber = lower); outer ring = holds disputed/retracted. Dim rings are sites outside the active era and are still tappable.</p>
             <p>Drag to pan, pinch or double-tap to zoom, tap a pin for its card, drag the card handle down to close it. Era, Layers and Find live in the toolbar above the map.</p>
           </div>
           <div id="map-sheet" class="map-sheet" hidden></div>
@@ -3023,7 +3023,7 @@ info-off in normal mode lets the stage take the whole height. */
     <p class="foot-tag">The evidence is the authority — an evidence-based archaeological archive in which every claim carries its own evidence classification and a traceable source.</p>
     <p>An evidence-based atlas of the ancient world. This collection was checked against cited sources (whether each source was opened is not recorded); background references are labelled and never counted for any grade — background-only claims are quarantined with their confidence grade withdrawn, and Established requires at least two counted sources. Records carry claim-level evidence classifications; retracted material remains visible, clearly quarantined, so the correction is part of the record.</p>
     <p class="foot-meta"><span id="foot-pack">Data pack v4.36.0 · 2,038 records · 23,454 claims · 7,207 sources<br>2,277 relationships · 1,655 counted record media = 1,249 core media + 406 record photographs: 1,641 shown + 12 suppressed + 1 withheld (Madjedbebe) + 1 NonCommercial-licence record photograph not displayed here (Singa) = 1,655. Records: 1,012 with a shown photograph + 1,025 photoless honest plates + 1 withheld (Madjedbebe) = 2,038. A further 20 NonCommercial-licence tablet photographs are not displayed here either; every excluded photograph is an honest plate linking to its source page. Texts-wing photographs counted separately</span><br>
-    <span id="foot-build">Build v4.71.0-v326</span><br>
+    <span id="foot-build">Build v4.74.0-v329</span><br>
     Photographs are reproduced under the licences shown beside each image. Map coastlines and rivers drawn from Natural Earth (public domain); timeline periods from PeriodO (CC0). Ancient texts via Perseus, CDLI/ORACC/ePSD2 and the Bible translations named in the reader (including the World English Bible, WEB); the flat map is drawn with Leaflet. One generic picture credit remains — the Shanidar photograph, whose source names no author; every other incomplete credit is labelled incomplete beside its image.<br>
     Produced by The Ancient History Cyclopedia Atlas research programme — architecture, research operations and AI-assisted checking inside this project, not independently reviewed.</p>
   </div>
@@ -3084,7 +3084,7 @@ info-off in normal mode lets the stage take the whole height. */
     <section class="charter-tabpanel" id="cpanel-health" data-cpanel="health" role="tabpanel" aria-labelledby="ctab-health" hidden>
     <h4>System health</h4>
     <p style="color:var(--ink2)">On every visit the Atlas runs a self-test after it opens: it re-counts the data pack, checks that every claim links to a source ID in the pack (whether each source was opened is not recorded), that every relationship points at a real record, that undeciphered scripts stay locked, and that the map rendered cleanly. The results appear here — nothing is hidden.</p>
-    <p id="sys-health-build" style="color:var(--ink2)">Build v4.71.0-v326</p>
+    <p id="sys-health-build" style="color:var(--ink2)">Build v4.74.0-v329</p>
     <p id="sys-health-summary" style="color:var(--ink2)">Self-test runs a moment after the Atlas opens…</p>
     <dl class="charter-dl" id="sys-health"></dl><p style="color:var(--ink2)">Coverage &amp; quality metrics (derived live, denominators shown, poor numbers included) and the corrections ledger live in the academic layer — loaded on first tap, never at boot.</p><p><button class="backbtn" data-academic="health">Coverage &amp; quality</button> <button class="backbtn" data-academic="corrections">Corrections &amp; report an error</button></p>
     <p style="color:var(--ink2)">Seven plain-language checks are recomputed live on every visit; the evidence checks must read zero, and thin-record debt is shown as a live count, never hidden: no Established claim, dating or relationship resting on a background reference alone; no background-only claim carrying a confidence grade (1,589 quarantined, status retained where disputed/retracted/superseded); no single-source Established claim; records with fewer than twenty-five claims are counted live (swarm v308 thin records are labelled in their dossiers and queued for deepening, never padded); no record resting on a single cited source; no text without its catalogue details; and no picture with an incomplete licence or credit. The live counts are in the list above. Part of the library is counted in the totals but not yet cited by a claim — that is disclosed, not hidden, and the Sources library shows what each source is cited by.</p>
@@ -3807,7 +3807,8 @@ function mergeRecordDetail(stub, detail) {
   window.__atlasExpandedWatchdog=watchdog;
 })();
 </script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.71.0-v326"></script><script defer src="assets/verified313.js?v=v4.71.0-v326"></script><script defer src="assets/inspect-all.js?v=v4.71.0-v326"></script><script defer src="assets/best326.js?v=v4.71.0-v326"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-academic]");if(!b)return;var tab=b.getAttribute("data-academic");if(window.__atlasCloseSheets)window.__atlasCloseSheets();function go(){window.__atlasAcademic.open(tab);}if(window.__atlasAcademic){go();return;}var s=document.createElement("script");s.src="assets/academic.js?v="+window.__ATLAS_BUILD_ID;s.onload=go;document.head.appendChild(s);});</script><script defer src="assets/critic25.js?v=v4.74.0-v329"></script><script defer src="assets/verified313.js?v=v4.74.0-v329"></script><script defer src="assets/inspect-all.js?v=v4.74.0-v329"></script><script defer src="assets/best326.js?v=v4.74.0-v329"></script><script defer src="assets/lane5.js?v=v4.74.0-v329"></script><script defer src="assets/image-first-home.js?v=v4.74.0-v329"></script>
+<script defer src="assets/v329-fix.js?v=v4.74.0-v329"></script>
 <script>
 /* v318: home search door delegates to existing search; large-text toggle persists. */
 (function(){var d=document.getElementById("hero-search-door");if(d)d.addEventListener("click",function(){var t=document.getElementById("top-search")||document.getElementById("fb-search");if(t)t.click();});

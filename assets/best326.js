@@ -12,10 +12,10 @@ function loadCore(){if(core)return Promise.resolve(core);if(coreP)return coreP;
   var cols=d.columns;core={counts:d.counts,classes:d.classes,collections:d.collections,records:d.records.map(function(row){var o={};cols.forEach(function(c,i){o[c]=row[i];});o.gradeName=d.classes[o.grade];return o;})};
   core.byId={};core.records.forEach(function(r){core.byId[r.id]=r;});return core;});return coreP;}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
-function today(){return new Date().toISOString().slice(0,10);}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function ensureDlg(){if(dlg)return;var st=document.createElement("style");st.textContent=
  "#b326-card-home{margin:8px;padding:12px;border:1px solid rgba(200,170,90,.55);border-radius:14px;background:linear-gradient(160deg,#241c12,#171410);color:#f3ead8}"+
- "#b326-card-home h2{font-size:18px;margin:0 0 4px}.b326-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}"+
+ "#b326-card-home h2{font-size:18px;margin:0 0 4px}.b326-primary{width:100%;min-height:52px;font-size:1.05rem;font-weight:800;background:var(--accent-primary,#6E4E1B);color:var(--accent-on,#fff);border-color:var(--accent-primary,#6E4E1B)}.b326-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.b326-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}"+
  ".b326-btn{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid rgba(200,170,90,.65);background:#2a2115;color:#f3ead8;cursor:pointer;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}"+
  ".b326-btn:focus-visible{outline:3px solid #e8c877;outline-offset:2px}.b326-muted{opacity:.85;font-size:14px}"+
  "#b326-dlg{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.74);display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));box-sizing:border-box}"+
@@ -27,7 +27,7 @@ function ensureDlg(){if(dlg)return;var st=document.createElement("style");st.tex
  dlg.innerHTML='<div id="b326-card" role="dialog" aria-modal="true" aria-labelledby="b326-title"><button class="b326-btn" id="b326-close">Close</button><h2 id="b326-title"></h2><div id="b326-body"></div></div>';
  document.body.appendChild(dlg);bodyEl=dlg.querySelector("#b326-body");titleEl=dlg.querySelector("#b326-title");
  dlg.querySelector("#b326-close").addEventListener("click",closeDlg);
- dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg();});
+ dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg();var a=e.target.closest&&e.target.closest("a[href^='#/record/']");if(a)closeDlg();});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dlg.hidden)closeDlg();});}
 function openDlg(t,h){ensureDlg();lastFocus=document.activeElement;titleEl.textContent=t;bodyEl.innerHTML=h;dlg.hidden=false;dlg.querySelector("#b326-close").focus();}
 function closeDlg(){if(dlg)dlg.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
@@ -37,15 +37,15 @@ function streak(){var s=store("atlas-best326-streak")||{days:[]};return s;}
 function complete(id){var s=streak();if(s.days.indexOf(today())<0)s.days.push(today());store("atlas-best326-streak",s);
  var rev=store("atlas-best326-review")||{};if(!rev[id])rev[id]={due:Date.now()+864e5,step:0};store("atlas-best326-review",rev);return s.days.length;}
 function daily(){openDlg("Today in Deep Time","<p>Loading…</p>");loadCore().then(function(c){
- var pool=c.records.filter(function(r){return r.claim_count>=8&&r.source_count>=3;});
+ var pool=c.records.filter(function(r){return (r.gradeName==="ESTABLISHED"||r.gradeName==="STRONGLY_SUPPORTED")&&r.claim_count>=8&&r.source_count>=3;});
  var seed=0,t=today();for(var i=0;i<t.length;i++)seed=(seed*31+t.charCodeAt(i))>>>0;
  var r=pool[seed%pool.length];var done=(streak().days.indexOf(today())>-1);
  openDlg("Today in Deep Time",
   "<p class='b326-muted'>One discovery, one prediction, under a minute. Same for everyone today — no account, no guilt streak.</p>"+
   "<p><strong>"+esc(r.title)+"</strong><br><span class='b326-muted'>"+esc(span(r))+" · "+esc(r.modern_country||"place not securely known")+"</span></p>"+
-  "<p>Before you open it: what evidence label does it carry?</p><div class='b326-row'>"+
+  "<p class='b326-muted'>Evidence clue: "+r.claim_count+" claims from "+r.source_count+" sources — only Established or Strongly Supported records enter this daily pool.</p><p>Before you open it: what evidence label does it carry?</p><div class='b326-row'>"+
   c.classes.map(function(g){return '<button class="b326-btn" data-b326-predict="'+esc(g)+'">'+esc(g.replace(/_/g," "))+"</button>";}).join("")+
-  "</div><div id='b326-daily-out'>"+(done?"<p>✓ Today's discovery completed. Streak days: "+streak().days.length+"</p>":"")+"</div>");
+  "</div><div id='b326-daily-out'>"+(done?"<p>✓ Today's discovery completed. Discovery days: "+streak().days.length+"</p>":"")+"</div>");
  bodyEl.querySelectorAll("[data-b326-predict]").forEach(function(b){b.addEventListener("click",function(){
   var ok=b.getAttribute("data-b326-predict")===r.gradeName;var n=complete(r.id);
   document.getElementById("b326-daily-out").innerHTML="<p>"+(ok?"Correct.":"Not quite — and that gap is the lesson.")+" Label: <strong>"+esc(r.gradeName.replace(/_/g," "))+"</strong>. "+r.claim_count+" claims from "+r.source_count+" sources.</p><p>"+link(r)+"</p><p class='b326-muted'>✓ Completed · "+n+" discovery day"+(n===1?"":"s")+" · saved to Fading review for tomorrow.</p>";});});
@@ -105,9 +105,12 @@ function offline(){var https=location.protocol==="https:";
 function mount(){ensureDlg();var host=document.getElementById("view-explore");if(!host||document.getElementById("b326-card-home"))return;
  var card=document.createElement("section");card.id="b326-card-home";card.setAttribute("aria-label","Daily discovery and journeys");
  card.innerHTML="<h2>Today in Deep Time</h2><p class='b326-muted' style='margin:0'>One discovery a day, five-minute journeys, the whole world at one moment — evidence label first, always.</p>"+
-  "<div class='b326-row'><button class='b326-btn' data-b326='daily'>Today's discovery</button><button class='b326-btn' data-b326='journeys'>5-minute journeys</button>"+
-  "<button class='b326-btn' data-b326='meanwhile'>Meanwhile, elsewhere</button><button class='b326-btn' data-b326='near'>Near me</button>"+
-  "<button class='b326-btn' data-b326='review'>Fading review</button><button class='b326-btn' data-b326='offline'>Offline</button></div>";
+  "<div class='b326-row'><button class='b326-btn b326-primary' data-b326='daily'>Today's discovery →</button></div>"+
+  "<div class='b326-row'><button class='b326-btn' data-b326='journeys'>5-minute journeys</button>"+
+  "<button class='b326-btn' data-b326='meanwhile'>Meanwhile, elsewhere</button></div>"+
+  "<details class='b326-more'><summary>More ways in</summary><div class='b326-row'>"+
+  "<button class='b326-btn' data-b326='near'>Near me</button>"+
+  "<button class='b326-btn' data-b326='review'>Fading review</button><button class='b326-btn' data-b326='offline'>Offline</button></div></details>";
  var anchor=document.getElementById("filterbar");if(anchor&&anchor.parentNode===host)host.insertBefore(card,anchor);else host.appendChild(card);}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-b326]");if(!b)return;
  var a=b.getAttribute("data-b326");if(a==="daily")daily();else if(a==="journeys")journeys();else if(a==="meanwhile")meanwhile();

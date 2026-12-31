@@ -70,14 +70,14 @@ function mount(){
  card.className="v313-card";card.id="v313-card";
  card.setAttribute("aria-label","Atlas in ten seconds");
  card.innerHTML="<h2>The Atlas in 10 seconds</h2>"+
-  "<p>Ancient sites, texts and discoveries — every claim graded, every grade tied to named sources. "+
+  "<p>Ancient sites, texts and discoveries — graded claims, named sources. "+
   "Established means at least two distinct sources including a peer-reviewed or primary one, with a pinpoint. "+
   "Anything weaker says so, plainly.</p>"+
-  '<div class="v313-row">'+
+  '<details class="v313-more"><summary>Record of the day, compare, map list &amp; datasets</summary><div class="v313-row">'+
   '<button class="v313-btn" data-v313="daily">Record of the day</button>'+
   '<button class="v313-btn" data-v313="compare">Compare two records</button>'+
   '<button class="v313-btn" data-v313="maplist">Map as a list (accessible)</button>'+
-  '<button class="v313-btn" data-v313="datasets">New open datasets</button></div>'+
+  '<button class="v313-btn" data-v313="datasets">New open datasets</button></div></details>'+
   '<div class="v313-out" id="v313-out" aria-live="polite"></div>';
  var strip=document.getElementById("c25-strip");if(strip&&strip.parentNode===host)host.insertBefore(card,strip.nextSibling);else host.insertBefore(card,host.firstChild);
  card.addEventListener("click",function(e){
