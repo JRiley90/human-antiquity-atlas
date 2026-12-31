@@ -1511,7 +1511,7 @@ var b=tile.querySelector("b"); if(b) b.textContent=f(totalMedia);
 var tap=tile.querySelector(".tap"); if(tap) tap.textContent=f(__shownStats.shown)+" shown on "+f(__shownStats.records)+" records · tap for gallery";
 tile.setAttribute("aria-label","Counted media, "+f(__shownStats.shown)+" shown on "+f(__shownStats.records)+" records — open the Plate Room");
 }
-var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 61 newly added = 2,099 records · "+f(totalClaims)+" claims in the main collection (+333 newly added) · "+f(totalSources)+" sources in the main collection · "+f(totalRels)+" relationships in the main collection · "+reconciledMediaText();
+var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 78 newly added = 2,116 records · "+f(totalClaims)+" claims in the main collection (+414 newly added) · "+f(totalSources)+" sources in the main collection · "+f(totalRels)+" relationships in the main collection · "+reconciledMediaText();
 var cc=document.getElementById("charter-counts"); if(cc) cc.textContent=line;
 var fp=document.getElementById("foot-pack");
 if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line;
@@ -1532,13 +1532,13 @@ defect, so both are filled from the same live totals as the hero. */
 /* legB 26Dec2026: use core-count-backed totals (as hero does) — raw
 SOURCES/RELS are empty until lazy shards land and printed
 "0 sources · 0 relationships" in Charter crest + footer. */
-var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 61 newly added = 2,099 records · "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+333 newly added) · "+totalSources.toLocaleString("en-GB")+" sources in the main collection · "+totalRels.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
+var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 78 newly added = 2,116 records · "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+414 newly added) · "+totalSources.toLocaleString("en-GB")+" sources in the main collection · "+totalRels.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
 var fp=document.getElementById("foot-pack");
 if(fp) fp.textContent=line; /* version prefix is written from PACK_HISTORY[0] — the single source for the footer pack line */
 var cc=document.getElementById("charter-counts");
 if(cc) cc.textContent=line;
 var ca=document.getElementById("charter-attest");
-if(ca) ca.textContent="AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,099. Expert-reviewed: 0 of 2,099.";
+if(ca) ca.textContent="AI-audited, not peer-reviewed. Records independently reviewed: 0 of 2,116. Expert-reviewed: 0 of 2,116.";
 })();
 document.querySelectorAll("[data-stat]").forEach(function(b){ b.addEventListener("click",function(){
 var k=b.getAttribute("data-stat"); clearHash();
@@ -1738,7 +1738,7 @@ el.innerHTML=
 +'<div class="hcar-progress" id="hero-indicators" role="img" aria-label="Photograph 1 of '+N.toLocaleString("en-GB")+'"><span class="hcar-track"><span class="hcar-fill" id="hcar-fill"></span></span><span class="hcar-count" id="hcar-count">001 / '+N.toLocaleString("en-GB")+'</span></div>'
 +'<button class="hcar-btn" id="hcar-shuffle" aria-label="Shuffle the full gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>'
 +'<button class="hcar-btn" id="hcar-next" data-testid="hero-next-btn" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>'
-+'<p class="hcar-count-note"><b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds 2,099 records — '+RECORDS.length.toLocaleString("en-GB")+' in the main collection plus 61 newly added — and '+totalMedia.toLocaleString("en-GB")+' counted media in the main collection (6 further exact photographs sit on the newly added records), of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.</p>';
++'<p class="hcar-count-note"><b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds 2,116 records — '+RECORDS.length.toLocaleString("en-GB")+' in the main collection plus 78 newly added — and '+totalMedia.toLocaleString("en-GB")+' counted media in the main collection (6 further exact photographs sit on the newly added records), of which '+__shownStats.shown.toLocaleString("en-GB")+' are shown on '+__shownStats.records.toLocaleString("en-GB")+' record pages, each picture once; '+__shownStats.suppressed.toLocaleString("en-GB")+' counted entries are second copies or wrong-object pictures that are never displayed, and '+__shownStats.withheld.toLocaleString("en-GB")+' regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured), and 1 NonCommercial-licence photograph (Singa) is counted but not displayed here. This deck shows the pack photographs with no repeats; the exact record photographs are shown on their own record pages.</p>';
 var stage=document.getElementById("hcar-stage"), track=document.getElementById("hcar-track");
 var cur=0, radius=0, animating=false; /* radius 0: slide 0 only until idle */
 function pad(n){ return (n<10?"00":n<100?"0":"")+n; }
@@ -1907,7 +1907,7 @@ imagery — every wing fronts a photograph with a recorded licence of its own
 subject, never a chart, diagram or first-record accident. Fall back to
 the first-record rule only if a mapped asset is missing. */
 var WING_IMG={civilisation:"med_machu-picchu_01",humans:"med_chauvet-cave-paintings_01",discovery:"med_great-pyramid-of-khufu_01",technology:"med_oldowan-acheulean-lithic-industries_02",texts:"med_rosetta-stone_01",unresolved:"med_phaistos-disc_01"};
-var wingLegend='<p class="wing-legend" data-wing-legend>Evidence mix in each bar: '+CLASSES.map(function(k){ return '<span class="lg-item"><span class="lg-dot" style="background:'+(classColor(k)||"#8a7a52")+'"></span>'+esc(CLASS_LABEL[k]||k)+'</span>'; }).join(" ")+'<span>'+RECORDS.length.toLocaleString("en-GB")+' records in the six wings below; 61 newly added records are listed separately — 2,099 records in the Atlas in total.</span></p>';
+var wingLegend='<p class="wing-legend" data-wing-legend>Evidence mix in each bar: '+CLASSES.map(function(k){ return '<span class="lg-item"><span class="lg-dot" style="background:'+(classColor(k)||"#8a7a52")+'"></span>'+esc(CLASS_LABEL[k]||k)+'</span>'; }).join(" ")+'<span>'+RECORDS.length.toLocaleString("en-GB")+' records in the six wings below; 78 newly added records are listed separately — 2,116 records in the Atlas in total.</span></p>';
 box.innerHTML=wingLegend+COLLS.filter(function(c){ return c[0]!=="all"; }).map(function(c){
 var recs=RECORDS.filter(function(r){ return r.collection===c[0]; });
 var mappedId=WING_IMG[c[0]];
@@ -8431,7 +8431,7 @@ __packHistoryPromise = fetch("assets/data/atlas-pack-history.json?v="+window.__A
 .then(function(r){ if(!r.ok) throw new Error("pack history "+r.status); return r.json(); })
 .then(function(d){ PACK_HISTORY = d.history || [];
 var fp=document.getElementById("foot-pack");
-if(fp && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 61 newly added = 2,099 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+333 newly added) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); }
+if(fp && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 78 newly added = 2,116 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+414 newly added) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); }
 return PACK_HISTORY; })
 .catch(function(){ __packHistoryPromise=null; return PACK_HISTORY; });
 return __packHistoryPromise;
@@ -8440,7 +8440,7 @@ return __packHistoryPromise;
 /* Footer pack line is derived from PACK_HISTORY[0] so it can never drift
 from the Updates lead: the version shown in the footer is read from the
 current pack entry, and the counts are the same live totals as the hero. */
-(function(){ var fp=document.getElementById("foot-pack"); if(fp && typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 61 newly added = 2,099 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+333 newly added) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); /* integrator 26Dec2026: core-backed totals, raw SOURCES/RELS empty pre-interaction printed 0s, overwriting legB footer fix */ } })();
+(function(){ var fp=document.getElementById("foot-pack"); if(fp && typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 78 newly added = 2,116 records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims in the main collection (+414 newly added) \u00b7 "+totalSources.toLocaleString("en-GB")+" sources in the main collection \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships in the main collection \u00b7 "+reconciledMediaText(); /* integrator 26Dec2026: core-backed totals, raw SOURCES/RELS empty pre-interaction printed 0s, overwriting legB footer fix */ } })();
 function renderUpdates(){
 if(!PACK_HISTORY.length){ loadPackHistory().then(function(){ if(currentView==="updates") renderUpdates(); }); }
 var dist={}; RECORDS.forEach(function(r){ var cd=r.claim_dist||{}; Object.keys(cd).forEach(function(k){ dist[k]=(dist[k]||0)+cd[k]; }); });
@@ -9078,7 +9078,7 @@ Object.keys(tiles).forEach(function(k){
 var el=document.querySelector('[data-stat="'+k+'"] b');
 if(el) el.textContent=tiles[k].toLocaleString("en-GB");
 });
-var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 61 newly added = 2,099 records · "+n.toLocaleString("en-GB")+" claims in the main collection (+333 newly added) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
+var line=RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 78 newly added = 2,116 records · "+n.toLocaleString("en-GB")+" claims in the main collection (+414 newly added) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships in the main collection · "+reconciledMediaText();
 var cc=document.getElementById("charter-counts"); if(cc) cc.textContent=line;
 var fp=document.getElementById("foot-pack");
 if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line;
@@ -9778,6 +9778,18 @@ imgInsp.hiresPending=stageIdx;
 imgInsp.hiresStatus=(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW>0)? "loaded" : "idle";
 inspUpdateMax(); inspResBadge();
 inspPill(inspBundledPill() || "Original full-resolution file loads when you zoom or use the loupe");
+/* lane6-v337: intent-only originals get the same idle upgrade as the
+   rendition ladder (fast or unknown connection, never Data Saver). */
+try{ var _c0=navigator.connection;
+ if(!_c0 || (!_c0.saveData && _c0.effectiveType==="4g")){
+  var _mid0=mediaId, _st0=stageIdx;
+  inspClearHiResIdle();
+  imgInsp.hiresIdleTimer=setTimeout(function(){
+   imgInsp.hiresIdleTimer=null;
+   if(lbState.open && imgInsp.mediaId===_mid0 && imgInsp.hiresPending===_st0)
+     inspMaybeLoadHiRes();
+  },_c0?6000:10000);
+ } }catch(err){}
 return;
 }
 if(stageIdx===0 && imgInsp.mediaId===mediaId && (imgInsp.hiresStatus==="loaded"
@@ -9877,11 +9889,14 @@ inspAnnounce(dims+" rendition loaded. The original file loads when you zoom or u
 inspResBadge();
 try{
 var conn=navigator.connection;
-if(conn && !conn.saveData && conn.effectiveType==="4g"){
+/* lane6-v337: unknown connection (iPhone Safari has no
+   navigator.connection) is eligible after 10s idle on the plate;
+   known slow/Data Saver connections still wait for zoom intent. */
+if(!conn || (!conn.saveData && conn.effectiveType==="4g")){
 imgInsp.hiresIdleTimer=setTimeout(function(){
 imgInsp.hiresIdleTimer=null;
 if(!stale() && imgInsp.hiresPending!=null) inspMaybeLoadHiRes();
-},6000);
+},conn?6000:10000);
 }
 }catch(err){}
 setTimeout(function(){ if(!stale() && imgInsp.hiresPending!=null) inspPill(inspBundledPill()); },4200);
@@ -9914,7 +9929,7 @@ ladder steps down instead of downloading the same file via <img>. */
 var MAX_STAGE_BYTES=40*1024*1024;
 if(typeof fetch==="function" && typeof AbortController==="function"){
 var ctrl=new AbortController(); imgInsp.hiresAbort=ctrl;
-fetch(url,{signal:ctrl.signal,referrerPolicy:"no-referrer",credentials:"omit"}).then(function(res){
+fetch(url,{signal:ctrl.signal,referrerPolicy:"no-referrer",credentials:"omit",priority:"high"}).then(function(res){
 if(stale() || settled) return null;
 if(!res.ok) throw new Error("http "+res.status);
 var total=Number(res.headers.get("content-length"))||0;
@@ -10037,7 +10052,7 @@ has them. Resampling only — no enhancement. */
 var sw=src.w*L/(f*imgInsp.fitW*imgInsp.scale);
 var sh=src.h*L/(f*imgInsp.fitH*imgInsp.scale);
 ctx.imageSmoothingEnabled=true;
-try{ ctx.imageSmoothingQuality=(sw>bw*1.5)? "high" : "medium"; }catch(err){}
+try{ ctx.imageSmoothingQuality=(sw>bw)? "high" : "medium"; }catch(err){}
 var sx=u*src.w-sw/2, sy=v*src.h-sh/2;
 var ix0=Math.max(0,sx), iy0=Math.max(0,sy);
 var ix1=Math.min(src.w,sx+sw), iy1=Math.min(src.h,sy+sh);
@@ -10357,6 +10372,11 @@ lbState.idx=imgInsp.idx;
 var it=imgInsp.items[imgInsp.idx], m=it.m, castBadge=mediaBadge(m);
 e.count.textContent=(imgInsp.idx+1).toLocaleString("en-GB")+" / "+n.toLocaleString("en-GB");
 /* Pairing (FC-HD-STALE-BITMAP): bitmap/caption/credit keyed by media id; generation token cancels stale loads. */
+/* lane6-v337: a new plate never paints under an expanded plaque
+   (the fix-layer observer stays as backstop, not the mechanism). */
+if(imgInsp.mediaId!==m.id && e.plaque){ e.plaque.classList.remove("v330-expanded");
+ e.plaque.classList.add("v330-collapsed"); e.plaque.dataset.v331ExpandedFor="";
+ e.plaque.scrollTop=0; }
 imgInsp.token++; imgInsp.loupe=false; imgInsp.mediaId=m.id;
 inspAbortHiRes(); inspRevokeHiResUrl();
 if(lb._syncLoupeTools) lb._syncLoupeTools();
@@ -10428,7 +10448,7 @@ e.plaque.innerHTML=
 +(heroGradeReady(m)? '<div><dt>Grade</dt><dd>Hero-grade — credit, licence code and source recorded on this plate (licence checked '+esc(_mx.licence_checked? fmtDate(_mx.licence_checked) : "not recorded")+')</dd></div>' : "")
 +'<div><dt>Plate description</dt><dd>'+esc(getAccessibleAlt(m,it.r))+'</dd></div>'
 +'<div><dt>Also shown in</dt><dd>'+(shared.length? shared.map(function(x){ return '<button class="lb-shared-btn" data-shared-record="'+esc(x.r.id)+'" data-shared-media="'+esc(x.m.id)+'">'+esc(x.r.title)+' \u2192</button>'; }).join("<br>") : (_generic? "This surface" : "This dossier only"))+'</dd></div>'
-+'</dl></details>'
++'</dl></details><button type="button" class="lb-plaque-toggle" aria-expanded="false">Full plate details</button>'
 +'<div class="lb-row">'+(_generic && !(window.byId && byId[it.r.id])? (_mx.source_url? '<a class="cta-primary" id="lb-open" href="'+esc(_mx.source_url)+'" target="_blank" rel="noopener">Open source page \u2197</a>' : '<button class="cta-primary" id="lb-open">Close inspector</button>') : '<button class="cta-primary" id="lb-open">Open Full Dossier \u2192</button>')+'</div>';
 e.plaque.scrollTop=0;
 e.plaque.querySelectorAll("[data-shared-record]").forEach(function(b){
@@ -10469,6 +10489,11 @@ imgInsp.items=items;
 imgInsp.idx=(typeof idx==="number" && isFinite(idx))? idx : 0;
 imgInsp.loupe=false;
 imgInsp.info=true;
+/* lane6-v337: inspector opens photo-first — plaque collapsed on every
+   open, even when the same plate was left expanded last time. */
+var _pq=lb.querySelector("#lb-plaque");
+if(_pq){ _pq.classList.remove("v330-expanded"); _pq.classList.add("v330-collapsed");
+ _pq.dataset.v331ExpandedFor=""; _pq.scrollTop=0; }
 var loupeBtn=lb.querySelector("#lb-loupe-btn");
 if(loupeBtn) loupeBtn.setAttribute("aria-pressed","false");
 if(typeof fsExpandedKind!=="undefined" && fsExpandedKind==="inspector"
@@ -10513,7 +10538,14 @@ imgInsp.hiresIntent=false; imgInsp.desiredScale=1; imgInsp.hiresLoadedUrl=null;
 if(typeof _inspZoomAnnTimer!=="undefined" && _inspZoomAnnTimer){ clearTimeout(_inspZoomAnnTimer); _inspZoomAnnTimer=null; }
 lb.hidden=true; lbState.open=false;
 lockScroll(false);
-if(!skipFocus && lbState.returnFocus && lbState.returnFocus.focus){ try{ lbState.returnFocus.focus({preventScroll:true}); }catch(err){ try{ lbState.returnFocus.focus(); }catch(e2){} } }
+if(!skipFocus){ /* lane6-v337: return focus to the opener when it is
+   a real visible control, else to search — never silently to <body>. */
+ var _rf=lbState.returnFocus;
+ if(!_rf || _rf===document.body || !_rf.isConnected
+    || !(_rf.getClientRects && _rf.getClientRects().length))
+   _rf=document.getElementById("top-search");
+ if(_rf && _rf.focus){ try{ _rf.focus({preventScroll:true}); }
+   catch(err){ try{ _rf.focus(); }catch(e2){} } } }
 }
 window.__ATLAS_INSPECTOR__={
 open:function(items,idx){ return openInspector(items,idx); },
@@ -10611,7 +10643,7 @@ var parity = meta? (RECORDS.length===meta.records && claims===meta.claims && Obj
 var drift = (typeof window!=="undefined" && window.__ATLAS_PARITY)? window.__ATLAS_PARITY : null;
 var driftOk = drift? !!drift.ok : false;
 return {ok:RECORDS.length>0 && claims===claimsAll().length && parity && driftOk,
-detail:"Counts match exactly: "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 61 newly added = 2,099 records · "+claims.toLocaleString("en-GB")+" claims in the main collection (+333 newly added) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships (of which "+anc+" ancestry, "+(drift? drift.techdev : "?")+" technological-development and "+(drift? drift.polsuc : "?")+" political-succession; the rest are other audited types) · "+media.toLocaleString("en-GB")+" media."};
+detail:"Counts match exactly: "+RECORDS.length.toLocaleString("en-GB")+" records in the main collection + 78 newly added = 2,116 records · "+claims.toLocaleString("en-GB")+" claims in the main collection (+414 newly added) · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources in the main collection · "+RELS.length.toLocaleString("en-GB")+" relationships (of which "+anc+" ancestry, "+(drift? drift.techdev : "?")+" technological-development and "+(drift? drift.polsuc : "?")+" political-succession; the rest are other audited types) · "+media.toLocaleString("en-GB")+" media."};
 });
 disclose("Sources and relationships — counted vs cited",function(){
 var cited={}, dupPairs=0, seenPair={};
@@ -11425,7 +11457,7 @@ media:(r.media||[]).map(function(m){return {id:m.id,caption:m.caption||"",credit
 sources:SOURCES,relationships:RELS,
 texts:{count:(window.__atlasTextCatalogue||[]).length,note:"Catalogue of the bundled reader items (count derived from index entries + cuneiform-full items) (never independent works; distinct compositions not_assessed); full text bodies stay in the reader shards in the app (about 200 MB) and are not duplicated into this file.",catalogue:window.__atlasTextCatalogue||[]}};
 var json=JSON.stringify(payload);
-var md="# The Ancient History Cyclopedia Atlas — export\n\nBuild "+window.__ATLAS_BUILD_ID+" · "+counts.records+" records in the main collection + 61 newly added = 2,099 records · "+counts.claims+" claims in the main collection (+333 newly added) · "+counts.sources+" sources in the main collection · "+counts.relationships+" relationships in the main collection · "+counts.media+" media · "+counts.texts+" texts catalogued\n\n"+payload.records.map(function(r){return "## "+r.title+"\n\n"+(r.summary||"")+"\n\n"+(r.claims||[]).map(function(c){return "- ["+(c.evidence_classification||"")+"] "+(c.statement||"");}).join("\n")+"\n";}).join("\n");
+var md="# The Ancient History Cyclopedia Atlas — export\n\nBuild "+window.__ATLAS_BUILD_ID+" · "+counts.records+" records in the main collection + 78 newly added = 2,116 records · "+counts.claims+" claims in the main collection (+414 newly added) · "+counts.sources+" sources in the main collection · "+counts.relationships+" relationships in the main collection · "+counts.media+" media · "+counts.texts+" texts catalogued\n\n"+payload.records.map(function(r){return "## "+r.title+"\n\n"+(r.summary||"")+"\n\n"+(r.claims||[]).map(function(c){return "- ["+(c.evidence_classification||"")+"] "+(c.statement||"");}).join("\n")+"\n";}).join("\n");
 function dl(name,text,type){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500); }
 dl("atlas-export.json",json,"application/json"); dl("atlas-export.md",md,"text/markdown");
 if(window.crypto&&crypto.subtle){
