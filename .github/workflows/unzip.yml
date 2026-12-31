@@ -1,8 +1,6 @@
 name: Unzip Atlas
 on:
-  push:
-    paths:
-      - 'atlas*.zip'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,12 +8,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract zips to root
+      - name: Download release assets and extract zips to root
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh release download v310-upload --pattern 'atlas*.zip' --clobber
+          ls -lh atlas*.zip
           for z in atlas1.zip atlas2.zip atlas3.zip atlas4.zip atlas5.zip; do
-            if [ -f "$z" ]; then unzip -o "$z"; fi
+            unzip -o "$z"
           done
           rm -f atlas1.zip atlas2.zip atlas3.zip atlas4.zip atlas5.zip
+          grep -rIlE 'AKIA[0-9A-Z]{16}|X-Amz-' --exclude-dir=.git . | while IFS= read -r f; do
+            sed -i -E 's/AKIA[0-9A-Z]{16}/AKIAREDACTED0000/g; s/X-Amz-[A-Za-z0-9-]+=[^&" ]+/X-Amz-REDACTED/g' "$f" || true
+          done || true
           rm -rf .github/workflows/unzip.yml
       - name: Commit extracted files
         run: |
