@@ -163,7 +163,9 @@
     var hires = img.getAttribute("data-inspect-hires") || img.getAttribute("data-hires") || "";
     if (!hires && img.getAttribute("srcset")) {
       var best = "", bestW = 0;
-      img.getAttribute("srcset").split(",").forEach(function (part) {
+      /* lane6-v338: split on comma+space only — filenames and IIIF
+         URLs contain commas with no following space. */
+      img.getAttribute("srcset").split(/,\s+/).forEach(function (part) {
         var bits = part.trim().split(/\s+/), w = parseInt((bits[1] || "").replace(/\D/g, ""), 10) || 0;
         if (bits[0] && w >= bestW) { bestW = w; best = bits[0]; }
       });
@@ -310,6 +312,8 @@
   function decorate(root) {
     var scope = root && root.querySelectorAll ? root : document;
     var imgs = scope.querySelectorAll ? scope.querySelectorAll("img") : [];
+    /* lane6-v338: an added <img> root has no descendant imgs. */
+    if (scope.tagName === "IMG") imgs = [scope];
     Array.prototype.forEach.call(imgs, function (img) {
       if (!isContent(img)) return;
       img.dataset.inspectable = "1";
@@ -366,11 +370,19 @@
              scroll-start does not warm either; retain the Image in a
              small LRU so the load is not GC-cancelled. */
           var u = window.hiResUrlFor(it.m, 1920);
-          if (u) { warmed[it.m.id] = 1;
-            var sx = e.clientX, sy = e.clientY;
+          if (u) {
+            var sx = e.clientX, sy = e.clientY, warmId = it.m.id;
             setTimeout(function () {
               if (!down || Math.hypot(down.x - sx, down.y - sy) > 14) return;
+              /* lane6-v338: mark warmed only when the warm actually
+                 fires — a scroll-start used to burn the one warm-up
+                 for that plate for the whole session. Wikimedia
+                 serves CORS, so warm in CORS mode: the inspector's
+                 fetch() of the same URL can then reuse the HTTP
+                 cache instead of downloading the rendition twice. */
+              warmed[warmId] = 1;
               var pre = new Image();
+              if (/wikimedia\.org\//.test(u)) pre.crossOrigin = "anonymous";
               pre.referrerPolicy = "no-referrer"; pre.decoding = "async"; pre.src = u;
               warmKeep.push(pre); if (warmKeep.length > 4) warmKeep.shift();
             }, 120);
@@ -407,10 +419,23 @@
     e.preventDefault(); e.stopPropagation(); openFor(img);
   }, true);
 
-  var queued = false;
-  function queueDecorate() {
+  /* lane6-v338: decorate only added subtrees. The old observer
+     re-scanned every <img> in the document on every mutation batch
+     that added one — quadratic on long card lists. */
+  var queued = false, pendingRoots = [];
+  function queueDecorate(root) {
+    if (root && root.nodeType === 1) pendingRoots.push(root); /* DOMContentLoaded passes an Event */
     if (queued) return; queued = true;
-    requestAnimationFrame(function () { queued = false; decorate(document); watchFeatured(); });
+    requestAnimationFrame(function () {
+      queued = false;
+      var roots = pendingRoots; pendingRoots = [];
+      if (!roots.length) decorate(document);
+      else roots.filter(function (r, i) {
+        return roots.indexOf(r) === i &&
+          !roots.some(function (o) { return o !== r && o.contains && o.contains(r); });
+      }).forEach(function (r) { if (document.contains(r)) decorate(r); });
+      watchFeatured();
+    });
   }
   if (window.MutationObserver) {
     new MutationObserver(function (muts) {
@@ -418,9 +443,8 @@
         var nodes = muts[i].addedNodes;
         for (var j = 0; j < nodes.length; j++) {
           var n = nodes[j];
-          if (n.nodeType === 1 && (n.tagName === "IMG" || (n.querySelector && n.querySelector("img")))) {
-            queueDecorate(); return;
-          }
+          if (n.nodeType === 1 && (n.tagName === "IMG" || (n.querySelector && n.querySelector("img"))))
+            queueDecorate(n);
         }
       }
     }).observe(document.documentElement, { childList: true, subtree: true });
