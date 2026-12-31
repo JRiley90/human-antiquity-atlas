@@ -1,5 +1,5 @@
-# Ancient History Cyclopedia Atlas v314 (v4.60.0-v314, data pack v4.34.0)
+# Ancient History Cyclopedia Atlas v315 (v4.61.0-v315, data pack v4.35.0)
 
-1,683 records · 22,139 claims · 6,446 sources · 1,785 relationships · 1,615 counted record media (1,207 core + 408 record photographs; 1,602 shown on 973 records; 709 photoless).
+1,676 records · 22,139 claims · 6,446 sources · 1,779 relationships · 1,613 counted record media (1,600 shown on 971 records; 704 photoless).
 
-Counts source: `assets/data/atlas-manifest.json`. NC files excluded: see NC-SUPPRESSED.md.
+Counts: assets/data/atlas-manifest.json. NC excluded: NC-SUPPRESSED.md.
