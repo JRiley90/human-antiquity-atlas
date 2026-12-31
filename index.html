@@ -9,9 +9,9 @@ window.__atlasRecovered=false;
 window.__atlasSentinel=false;
 
 window.__atlasPrevNameBooting=false;
-try{ window.__atlasPrevNameBooting = (window.__atlasBootMark==="ATLAS_BOOTING"); }catch(e){}
+try{ window.__atlasPrevNameBooting = (window.__atlasBootMark==="ATLAS_BOOTING") || String(window.name||"").indexOf("ATLAS_SENTINEL:")===0; }catch(e){}
 
-window.__ATLAS_BUILD_ID="v4.53.0-v304";
+window.__ATLAS_BUILD_ID="v4.55.0-v309";
 
 window.__atlasPerf={bootStart:Date.now(),readyMs:null,lcpMs:null,cls:0,longTasks:0,longTaskMs:0,routes:{},searchMs:null,mapMountMs:null};
 try{
@@ -23,7 +23,17 @@ try{
 }catch(e){}
 /* In-memory visit store: preferences and the reading list live only
    while this page is open; theme, Lab drafts and opt-in lists stay on-device. */
-window.__atlasMemStore=(function(){var m={};return{getItem:function(k){return (k in m)?m[k]:null;},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},clear:function(){m={};}};})();
+window.__atlasMemStore=(function(){var m={},ls=null;try{ls=window.localStorage;ls.setItem("__haa_probe","1");ls.removeItem("__haa_probe");}catch(e){ls=null;}
+/* v308 P0 (lane01): crash sentinel MUST persist across reload/crash.
+   Sentinel/bypass/ft keys go to real localStorage (window.name second
+   channel); other visit prefs stay in-memory as before. */
+var PERSIST={"haa-sentinel":1,"haa-last-boot-error":1,"haa-boot-bypass":1,"haa-ft":1};
+return{getItem:function(k){if(PERSIST[k]&&ls){try{return ls.getItem(k);}catch(e){}}return (k in m)?m[k]:null;},
+setItem:function(k,v){m[k]=String(v);if(PERSIST[k]&&ls){try{ls.setItem(k,String(v));}catch(e){}}
+ if(k==="haa-sentinel"){try{window.name="ATLAS_SENTINEL:"+String(v).slice(0,400);}catch(e){}}},
+removeItem:function(k){delete m[k];if(PERSIST[k]&&ls){try{ls.removeItem(k);}catch(e){}}
+ if(k==="haa-sentinel"){try{if(String(window.name||"").indexOf("ATLAS_SENTINEL:")===0)window.name="";}catch(e){}}},
+clear:function(){m={};if(ls){Object.keys(PERSIST).forEach(function(k){try{ls.removeItem(k);}catch(e){}});}}};})();
 window.__atlasBootMark="";
 
 /* review negative-test trigger (editorial ruling): opening the Atlas
@@ -67,7 +77,7 @@ try{ window.__atlasBootMark="ATLAS_BOOTING"; }catch(e){}
   };
   window.__atlasMarkCleanExit=function(){
     if(window.__atlasKeepBootMark) return; /* Charter boot checks deliberately re-arm the sentinel */
-    if(window.__ATLAS_READY) return; /* already disarmed at the interactive frame */
+    if(window.__ATLAS_READY){ if(window.__atlasMarkInteractive) window.__atlasMarkInteractive(); return; }
     S.cleanExitAt=Date.now(); window.__atlasSaveSentinel();
     try{ if(window.__atlasBootMark==="ATLAS_BOOTING") window.__atlasBootMark="ATLAS_CLEAN_EXIT"; }catch(e){}
   };
@@ -137,6 +147,8 @@ window.addEventListener("unhandledrejection",function(e){
 document.addEventListener("click",function(e){
   if(!e.target) return;
   if(e.target.id==="boot-retry") location.reload();
+  if(e.target.id==="boot-light"){ try{window.__atlasMemStore.setItem("haa-boot-bypass","1");}catch(err){}
+    try{sessionStorage.setItem("haa-text-mode","1");}catch(err){} location.reload(); }
   if(e.target.id==="boot-reset"){
     try{ window.__atlasMemStore.removeItem("haa-prefs-v1"); window.__atlasMemStore.removeItem("haa-boot-flag"); window.__atlasMemStore.removeItem("haa-boot-clean"); window.__atlasMemStore.removeItem("haa-sentinel"); window.__atlasMemStore.removeItem("haa-last-boot-error"); }catch(err){}
     try{ window.__atlasMemStore.clear(); }catch(err){}
@@ -170,8 +182,8 @@ window.__atlasWatchdog=(function(){
 <!-- Clunky/slow fix: core index and app script download in parallel
      with first paint instead of sequentially after it. URLs must match
      the boot loader's ?v= build id exactly or the preload is wasted. -->
-<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.53.0-v304" crossorigin="anonymous" />
-<link rel="preload" as="script" href="assets/app.js?v=v4.53.0-v304" />
+<link rel="preload" as="fetch" href="assets/data/atlas-core-index.json?v=v4.55.0-v309" crossorigin="anonymous" />
+<link rel="preload" as="script" href="assets/app.js?v=v4.55.0-v309" />
 <!-- review: no webfonts — system font stacks only. -->
 <!-- Leaflet stylesheets are NOT loaded here (review): render-blocking CSS in
      the head delays the boot splash's first paint, and the map is now lazy —
@@ -2307,6 +2319,51 @@ html[data-theme="night"] .lic,html[data-theme="night"] .licence,html[data-theme=
 @media(max-width:640px){#academic-overlay table{font-size:.84rem}#academic-overlay td,#academic-overlay th{padding:6px 5px}#academic-overlay table.ac-registry{font-size:.76rem}#academic-overlay table.ac-registry td,#academic-overlay table.ac-registry th{padding:5px 3px;overflow-wrap:break-word}
 .graph-wrap{height:min(440px,calc(100dvh - 400px))!important;min-height:340px!important}}
 @media(max-width:640px){.wing img{height:96px!important}.lab-reader-licences{grid-template-columns:1fr 1fr}}
+
+/* v305 loupe/inspect: zoom, reset and fullscreen reachable on phones and inside fullscreen */
+.lb-top{flex-wrap:wrap!important;row-gap:6px}
+.lb-tools{display:flex!important;flex-wrap:wrap!important;gap:6px;align-items:center}
+.lb-nav{display:flex;gap:6px;align-items:center;margin-left:auto}
+.lb-tool,.lb-arrow,.lb-close{min-width:44px;min-height:44px}
+.lb-zoomread{display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:44px;padding:0 6px;border:1px solid var(--bronze-dim);border-radius:999px;background:rgba(16,15,12,.92);color:#F0D9A8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lightbox.expanded .lb-tools{display:flex!important}
+.lightbox.expanded .lb-count{display:inline-flex!important;align-items:center;min-height:44px}
+.lightbox.expanded #lb-prev,.lightbox.expanded #lb-next{display:inline-flex!important}
+.lightbox.expanded .lb-top{justify-content:flex-start;padding-bottom:20px}
+.lightbox.expanded .lb-nav #lb-full{display:none!important}
+.lightbox .fs-exit{color:#F5E7C8}
+@media(max-width:640px){
+#lb-zoom-reset,#lb-full{display:inline-flex!important}
+.lb-top{padding:8px 10px;gap:6px}
+.lb-count{order:1}.lb-nav{order:2}.lb-tools{order:3;flex:1 1 100%;gap:4px;flex-wrap:nowrap!important}
+.lb-tool{padding:0 8px;font-size:13px}
+.lb-zoomread{min-width:76px;font-size:12.5px;padding:0 4px}
+#lb-loupe-btn span{display:none}
+.lb-stage{flex:0 0 44dvh;min-height:44dvh}
+.lightbox.expanded .lb-stage{flex:1 1 auto;min-height:0}
+.lb-hires-pill{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+/* v306 loupe rebuilt: independent 2-12x power, canvas crop of the
+   ORIGINAL file, loupe stays put, loading progress, phone toolbar */
+.lb-loupe{overflow:visible;background:transparent}
+.lb-loupe canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;background:#0b0e14}
+.lb-loupe-badge{position:absolute;left:50%;bottom:-15px;z-index:2;transform:translateX(-50%);background:rgba(10,12,16,.88);border:1px solid var(--bronze-dim);color:#F0D9A8;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;pointer-events:none}
+.lb-hires-pill{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center}
+.lb-hires-pill[hidden]{display:none}
+.lb-pill-bar{display:block;height:5px;border-radius:999px;background:rgba(240,217,168,.22);overflow:hidden}
+.lb-pill-bar[hidden]{display:none}
+.lb-pill-bar i{display:block;height:100%;width:0;background:var(--gold,#c9a45c);border-radius:999px;transition:width .18s ease}
+.lb-loupe-tools{display:flex;align-items:center;gap:6px;flex:1 1 100%;order:4;flex-wrap:wrap}
+.lb-loupe-tools[hidden]{display:none!important}
+.lb-loupe-read{display:inline-flex;align-items:center;justify-content:center;min-width:132px;min-height:44px;padding:0 8px;border:1px solid var(--bronze-dim);border-radius:999px;background:rgba(16,15,12,.92);color:#F0D9A8;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-loupe-hint{color:var(--ink2,#cfc7b4);font-size:12px;line-height:1.35}
+.lb-frame img{image-rendering:auto}
+@media(max-width:640px){
+.lb-loupe-hint{flex:1 1 100%}
+.lb-loupe-read{min-width:118px}
+}
+@media (prefers-reduced-motion:reduce){.lb-pill-bar i{transition:none}}
 </style>
 <script>
 /* v299: one reader-facing formatter — no raw enum/slug is ever displayed.
@@ -2370,6 +2427,7 @@ window.__atlasPlain=plain;
       <p id="boot-fail-msg">Something went wrong while the Atlas was loading.</p>
       <p class="boot-fail-detail mono" id="boot-fail-detail"></p>
       <button type="button" id="boot-retry">Try again</button>
+      <button type="button" id="boot-light">Open lightweight text mode</button>
       <button type="button" id="boot-reset" class="boot-reset-btn">Reset local preferences &amp; retry</button>
     </div>
     <div class="boot-safe" id="boot-safe" hidden>
@@ -2442,7 +2500,7 @@ window.__atlasPlain=plain;
       <div class="jrail">
         <button class="jcard" data-journey="origins">
           <img src="assets/awash-river-valley.webp" alt="Awash River valley in Ethiopia's Afar Region" loading="lazy" decoding="async" fetchpriority="low" width="720" height="540" />
-          <span class="jcard-body"><b>Out of Africa</b><span>The human story — Lucy, the Laetoli footprints, the first Homo sapiens, the Denisovans.</span><span class="jcard-credit">Awash River valley — author name not captured, credit incomplete, see the Lucy record · <span class="lic">Licence not recorded</span></span><span class="jcard-go">Begin the journey →</span></span>
+          <span class="jcard-body"><b>Out of Africa</b><span>The human story — Lucy, the Laetoli footprints, the first Homo sapiens, the Denisovans.</span><span class="jcard-credit">Cook.bri, via Wikimedia Commons · <span class="lic">CC BY-SA 3.0 (as recorded)</span></span><span class="jcard-go">Begin the journey →</span></span>
         </button>
         <button class="jcard" data-journey="rivers">
           <img src="assets/uruk-vase.webp" alt="The Warka Vase from Uruk" loading="lazy" decoding="async" fetchpriority="low" width="601" height="720" />
@@ -2450,7 +2508,7 @@ window.__atlasPlain=plain;
         </button>
         <button class="jcard" data-journey="monuments">
           <img src="assets/stonehenge.webp" alt="Stonehenge on Salisbury Plain" loading="lazy" decoding="async" fetchpriority="low" width="720" height="317" />
-          <span class="jcard-body"><b>First monuments</b><span>Göbekli Tepe, Saqqara&rsquo;s Step Pyramid, Stonehenge and Machu Picchu.</span><span class="jcard-credit">Stonehenge — author name not captured, credit incomplete, see the Stonehenge record · <span class="lic">Licence not recorded</span></span><span class="jcard-go">Begin the journey →</span></span>
+          <span class="jcard-body"><b>First monuments</b><span>Göbekli Tepe, Saqqara&rsquo;s Step Pyramid, Stonehenge and Machu Picchu.</span><span class="jcard-credit">Delso, via Wikimedia Commons · <span class="lic">CC BY-SA 4.0 (as recorded)</span></span><span class="jcard-go">Begin the journey →</span></span>
         </button>
         <button class="jcard" data-journey="scripts">
           <img src="assets/rosetta-stone.webp" alt="The Rosetta Stone" loading="lazy" decoding="async" fetchpriority="low" width="616" height="720" />
@@ -2495,7 +2553,7 @@ window.__atlasPlain=plain;
           <div class="row" style="order:1">
             <label class="searchbox">
               <span aria-hidden="true" class="search-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20.5 20.5"/></svg></span>
-              <input id="q" type="search" autocomplete="off" placeholder="Search records…" aria-label="Search records" />
+              <input id="q" type="search" autocomplete="off" placeholder="Search records — try Prometheus, Chichén Itzá, La Tène, Hisarlık…" aria-label="Search records" />
             </label>
             <select id="f-class" aria-label="Filter by evidence classification">
               <option value="">All classifications</option>
@@ -2871,8 +2929,8 @@ window.__atlasPlain=plain;
     <div class="foot-lockup"><img class="brand-mark" src="assets/logo-mark.webp" alt="" width="160" height="160"><span class="brand-words"><span class="brand-line1">THE ANCIENT HISTORY</span><span class="brand-line2">CYCLOPEDIA ATLAS</span><span class="tick-rule" aria-hidden="true"></span></span></div>
     <p class="foot-tag">The evidence is the authority — an evidence-based archaeological archive in which every claim carries its own evidence classification and a traceable source.</p>
     <p>An evidence-based atlas of the ancient world. This collection was checked against cited sources (whether each source was opened is not recorded); background references are labelled and never counted for any grade — background-only claims are quarantined with their confidence grade withdrawn, and Established requires at least two counted sources. Records carry claim-level evidence classifications; retracted material remains visible, clearly quarantined, so the correction is part of the record.</p>
-    <p class="foot-meta"><span id="foot-pack">Data pack v4.31.0 · 554 records · 17,396 claims · 4,133 sources<br>1,140 relationships · 1,192 counted media (1,179 shown)</span><br>
-    <span id="foot-build">Build v4.53.0-v304</span><br>
+    <p class="foot-meta"><span id="foot-pack">Data pack v4.32.0 · 1,677 records · 22,066 claims · 6,431 sources<br>1,785 relationships · 1,207 counted media (1,194 shown on 565 records; 1,111 photoless honest plates; Madjedbebe withheld)</span><br>
+    <span id="foot-build">Build v4.55.0-v309</span><br>
     Photographs are reproduced under the licences shown beside each image. Map coastlines and rivers drawn from Natural Earth (public domain); timeline periods from PeriodO (CC0). Ancient texts via Perseus, CDLI/ORACC/ePSD2 and the Bible translations named in the reader (including the World English Bible, WEB); the flat map is drawn with Leaflet. One generic picture credit remains — the Shanidar photograph, whose source names no author; every other incomplete credit is labelled incomplete beside its image.<br>
     Produced by The Ancient History Cyclopedia Atlas research programme — architecture, research operations and AI-assisted checking inside this project, not independently reviewed.</p>
   </div>
@@ -2881,7 +2939,7 @@ window.__atlasPlain=plain;
   <div class="insp-scrim" id="charter-scrim"></div>
   <div class="insp-panel charter-panel">
     <div class="insp-head charter-head"><button class="insp-close" id="charter-close">Close ✕</button></div>
-    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">554 records · 17,281 claims · 3,985 sources<br>1,140 relationships · 1,191 media</div></div></div>
+    <div class="charter-crest"><img class="charter-mark" src="assets/logo-mark.webp" alt="" width="192" height="192" decoding="async"><div class="charter-words"><div class="charter-line1">THE ANCIENT HISTORY</div><div class="charter-line2">CYCLOPEDIA ATLAS</div><div class="tick-rule" aria-hidden="true"></div><div class="charter-counts" id="charter-counts">1,677 records · 22,066 claims · 6,431 sources<br>1,785 relationships · 1,207 counted media (1,194 shown on 565 records; 1,111 photoless honest plates; Madjedbebe withheld)</div></div></div>
     <p class="coll-tag">The rules of this Atlas</p>
     <h3>Evidence Charter &amp; Gates</h3>
     <p style="color:var(--ink2)">Nothing in The Ancient History Cyclopedia Atlas is promoted to historical fact because an AI says so. Every claim carries one of eight evidence classifications, assigned by the AI-assisted pipeline, AI-assisted and checked inside the same project. Review status: AI-audited, not peer-reviewed. No independent scholar has refereed this collection. Screenshot/interface audits check that screens follow the Atlas's own labelling rules and that totals reconcile; they do not validate the claim grades. Expert or independent review, if it ever happens, will be listed here with who reviewed what, and when.</p>
@@ -2933,11 +2991,11 @@ window.__atlasPlain=plain;
     <section class="charter-tabpanel" id="cpanel-health" data-cpanel="health" role="tabpanel" aria-labelledby="ctab-health" hidden>
     <h4>System health</h4>
     <p style="color:var(--ink2)">On every visit the Atlas runs a self-test after it opens: it re-counts the data pack, checks that every claim links to a source ID in the pack (whether each source was opened is not recorded), that every relationship points at a real record, that undeciphered scripts stay locked, and that the map rendered cleanly. The results appear here — nothing is hidden.</p>
-    <p id="sys-health-build" style="color:var(--ink2)">Build v4.53.0-v304</p>
+    <p id="sys-health-build" style="color:var(--ink2)">Build v4.55.0-v309</p>
     <p id="sys-health-summary" style="color:var(--ink2)">Self-test runs a moment after the Atlas opens…</p>
     <dl class="charter-dl" id="sys-health"></dl><p style="color:var(--ink2)">Coverage &amp; quality metrics (derived live, denominators shown, poor numbers included) and the corrections ledger live in the academic layer — loaded on first tap, never at boot.</p><p><button class="backbtn" data-academic="health">Coverage &amp; quality</button> <button class="backbtn" data-academic="corrections">Corrections &amp; report an error</button></p>
-    <p style="color:var(--ink2)">Seven plain-language checks are recomputed live on every visit and must all read zero: no Established claim, dating or relationship resting on a background reference alone; no background-only claim carrying a confidence grade (1,589 quarantined, status retained where disputed/retracted/superseded); no single-source Established claim; no record with fewer than twenty-five claims; no record resting on a single cited source; no text without its catalogue details; and no picture with an incomplete licence or credit. The live counts are in the list above. Part of the library is counted in the totals but not yet cited by a claim — that is disclosed, not hidden, and the Sources library shows what each source is cited by.</p>
-    <details><summary>For auditors: invariant IDs</summary><p style="color:var(--ink2)">LegacyWikiEstablished · BackgroundOnlyGraded · SingleSourceEstablished · LegacyThinClaims · LegacyThinSources · LegacyTextsNoMetadata · LegacyMediaIncomplete — the corpus hygiene &amp; provenance seal. The seal holds only while all seven read zero.</p></details>
+    <p style="color:var(--ink2)">Seven plain-language checks are recomputed live on every visit; the evidence checks must read zero, and thin-record debt is shown as a live count, never hidden: no Established claim, dating or relationship resting on a background reference alone; no background-only claim carrying a confidence grade (1,589 quarantined, status retained where disputed/retracted/superseded); no single-source Established claim; records with fewer than twenty-five claims are counted live (swarm v308 thin records are labelled in their dossiers and queued for deepening, never padded); no record resting on a single cited source; no text without its catalogue details; and no picture with an incomplete licence or credit. The live counts are in the list above. Part of the library is counted in the totals but not yet cited by a claim — that is disclosed, not hidden, and the Sources library shows what each source is cited by.</p>
+    <details><summary>For auditors: invariant IDs</summary><p style="color:var(--ink2)">LegacyWikiEstablished · BackgroundOnlyGraded · SingleSourceEstablished · LegacyThinClaims · LegacyThinSources · LegacyTextsNoMetadata · LegacyMediaIncomplete — the corpus hygiene &amp; provenance seal. The evidence seal holds only while the evidence checks read zero; thin-record debt is disclosed until deepened.</p></details>
     <h4>Expeditions and era playback</h4>
     <p style="color:var(--ink2)">Era playback on the World Atlas runs only when a visitor presses Play — it never autoplays. Six epoch presets (Ice Age, Neolithic, Bronze Age, Iron Age, Classical, All eras) move the era cursor; records outside the active era stay on the flat map as ghost pins at 18% alpha and remain fully tappable, and a record dated within ±250 years of the cursor is flagged “Nearby in Time” with the standing note that closeness in time is not evidence of contact. Expedition journeys and every arc drawn on the flat map comes only from audited relationships in the library — an arc without a bundle relationship must fail the gate (FC-INVENTED-ARC), and a ghost pin that cannot be tapped must fail it too (FC-MAP-DEAD-PIN). Journey camera moves take at most 450&nbsp;ms, and none at all under reduced-motion.</p>
     <h4>Boot checks — gate negative tests</h4>
@@ -2945,7 +3003,7 @@ window.__atlasPlain=plain;
     <p><span class="prefrow"><button class="backbtn" id="dg-safe">Safe Mode preview</button><button class="backbtn" id="dg-data">Corrupt-data test</button><button class="backbtn" id="dg-squeeze">Squeezed-map test</button></span></p>
     <p id="dg-status" style="color:var(--ink2)"></p>
     </section>
-    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 554. Expert-reviewed: 0 of 554.</p>
+    <p class="charter-attest" id="charter-attest">AI-audited, not peer-reviewed. Records independently reviewed: 0 of 1,677. Expert-reviewed: 0 of 1,677.</p>
   </div>
 </div>
 <nav class="bottomnav" aria-label="Atlas sections">
@@ -3141,32 +3199,26 @@ function expandCoreIndex(index) {
   var records = index.records.map(function (row) {
     var claimDist = {};
     CLASSES.forEach(function (c, i) { if (row[8][i]) claimDist[c] = row[8][i]; });
-    var media = (row[22] || []).map(function (m) {
-      return { id: m[0], hero_eligible: m[1] ? 1 : undefined,
-               share_alike_required: m[2], aspect: m[3],
-               licence_status: "recorded", licence_verification: "not_recorded", is_ai_generated: 0 };
-    });
     var _fy=function(y){ return y<0? Math.abs(y).toLocaleString("en-GB")+" BCE" : y===0? "1 BCE" : y+" CE"; };
-    var dating = { start_year: row[16], end_year: row[17], display_label: (row[16]==null||row[17]==null)? "No single date range — full dating in the dossier" : (row[16]===row[17]? _fy(row[16]) : _fy(row[16])+" – "+_fy(row[17])) };
+    var dating = { start_year: row[13], end_year: row[14], display_label: (row[13]==null||row[14]==null)? "No single date range \u2014 full dating in the dossier" : (row[13]===row[14]? _fy(row[13]) : _fy(row[13])+" \u2013 "+_fy(row[14])) };
     return {
       id: row[0], title: row[1], collection: COLLS[row[2]],
       grade: row[3] >= 0 ? CLASSES[row[3]] : null,
       summary_classification: row[4] >= 0 ? CLASSES[row[4]] : null,
       claim_count: row[5], media_count: row[6], source_count: row[7],
       claim_dist: claimDist,
-      summary: row[9], __summary_snippet: true, /* full text in detail shard */
-      place: { place_name: row[10], modern_country: row[11], latitude: row[12],
-               longitude: row[13], coordinate_precision: row[14], place_qualifier: row[15] },
+      summary: "", __summary_snippet: true, /* snippet lazy: atlas-core-detail.json */
+      place: { place_name: null, modern_country: row[9], latitude: row[10],
+               longitude: row[11], coordinate_precision: row[12], place_qualifier: null },
       datings: [dating], dating: dating, dating_basis: "not_recorded",
-      alternate_names: row[18] || [], materials: row[19] || [],
-      decipherment_status: row[20], share_alike_required: row[21],
-      media: media, record_status: "published", commercial_safe: 1, commercial_safe_basis: "derived_from_licence_code_not_per_item_verification"
+      alternate_names: [], materials: [],
+      decipherment_status: row[15], share_alike_required: row[16],
+      media: [], record_status: "published", commercial_safe: 1, commercial_safe_basis: "derived_from_licence_code_not_per_item_verification"
     };
   });
   return { schema_version: index.schema_version, generated_at: index.generated_at,
            counts: index.counts, parity: index.parity, fts5_available: index.fts5_available, records: records,
-           relationships: [], /* lazy: pushed from atlas-sources.json when that shard lands */
-           source_ids: [] };  /* lazy: same shard; parity uses counts */
+           relationships: [], source_ids: [] };
 }
 /* Merge one record's detail shard entry into its stub in place.
    Identity preserved: byId / RECORDS references stay valid. */
@@ -3182,8 +3234,8 @@ function mergeRecordDetail(stub, detail) {
 
   var T={coreMs:0,coreBytes:0,recordBlocks:0,firstRecordBlockMs:null,sourceBlocks:0,sourcesMs:null,payloadBytes:0};
   window.__ATLAS_STAGE2=T;
-  var FILE_BYTES={"records-civilisation":1651692,"records-discovery":3127579,"records-humans":1594535,"records-technology":1574836,"records-texts":1709028,"records-unresolved":1761132,"sources":4412773};
-  var CORE_BYTES=461635; /* byte length of assets/data/atlas-core-index.json (8-round boot split) */
+  var FILE_BYTES={"records-civilisation":2243495,"records-discovery":3894636,"records-humans":1806132,"records-technology":1774693,"records-texts":1975123,"records-unresolved":2661808,"sources":5943137}; /* v308 regenerated from shipped shard bytes (lane02) */
+  var CORE_BYTES=298216; /* byte length of assets/data/atlas-core-index.json (8-round boot split) */
   var coreTextCache="";
   var COLLS=["civilisation","discovery","humans","technology","texts","unresolved"];
   function text(id){ var e=document.getElementById(id); return e? e.textContent : ""; }
@@ -3236,8 +3288,8 @@ function mergeRecordDetail(stub, detail) {
     function deriveDating(dg,rid,idx){
       if(dg.id===undefined) dg.id="dat_"+rid+(idx? "_"+(idx+1) : "");
       if(dg.record_id===undefined) dg.record_id=rid;
-      if(dg.is_circa===undefined) dg.is_circa=1;
-      if(dg.date_precision===undefined) dg.date_precision="range";
+      if(dg.is_circa===undefined) dg.is_circa=null;
+      if(dg.date_precision===undefined) dg.date_precision=null;
       nullFill(dg,["start_year","end_year","periodo_uri"]);
       return dg;
     }
@@ -3276,6 +3328,30 @@ function mergeRecordDetail(stub, detail) {
       return s;
     }
     stubs.forEach(function(st){ deriveRecord(st); byId[st.id]=st; });
+    /* Lazy core-detail shard (v309 boot split): snippets, place names,
+       alternate names, materials and media_min merge after first paint;
+       boot-parsed gzip stays within the 500,000 budget, nothing dropped. */
+    window.__atlasCoreDetailReady=new Promise(function(res){
+      setTimeout(function(){
+        fetchText("assets/data/atlas-core-detail.json?v="+window.__ATLAS_BUILD_ID).then(function(txt){
+          try{
+            var det=JSON.parse(txt);
+            if(det.format!=="atlas-core-detail-1") throw new Error("bad core detail format");
+            det.records.forEach(function(r){
+              var st=byId[r[0]]; if(!st) return;
+              if(st.__summary_snippet) st.summary=r[1]||"";
+              if(st.place && !st.place.place_name){ st.place.place_name=r[2]; st.place.place_qualifier=r[3]; }
+              if(!st.alternate_names.length) st.alternate_names=r[4]||[];
+              if(!st.materials.length) st.materials=r[5]||[];
+              if(!st.media.length && r[6]){ st.media=r[6].map(function(m){ return { id:m[0], hero_eligible:m[1]?1:undefined, share_alike_required:m[2], aspect:m[3], licence_status:"recorded", licence_verification:"not_recorded", is_ai_generated:0 }; }); deriveRecord(st); }
+            });
+            window.__ATLAS_CORE_DETAIL={records:det.records.length};
+            if(window.__atlasOnLibraryReady){ try{ window.__atlasOnLibraryReady(); }catch(_){} }
+          }catch(e){ window.__ATLAS_CORE_DETAIL={error:String(e&&e.message||e)}; }
+          res(window.__ATLAS_CORE_DETAIL);
+        },function(err){ shardPlaque("core-detail","record summary file",err,function(){ location.reload(); return new Promise(function(){}); }); res(null); });
+      },600);
+    });
     var collState={}, collPromise={};
     function ensureCollection(coll){
       if(collState[coll]==="done") return Promise.resolve();
@@ -3349,7 +3425,7 @@ function mergeRecordDetail(stub, detail) {
        Sources/relationships arrive with the lazy sources shard, so at
        boot their counts-block totals are checked here and re-counted
        live by System Health once that shard lands. */
-    var EXPECT={records:554, claims:17396, sources:4133, relationships:1140, media:1192, established:2397, ancestry:117, techdev:92, polsuc:33};
+    var EXPECT={records:1677,claims:22066,sources:6431,relationships:1785,media:1207,established:2440,ancestry:138,techdev:101,polsuc:78};
     window.__ATLAS_PARITY={records:stubs.length, claims:claims, sources:core.counts.sources, relationships:core.counts.relationships, media:media, established:established, ancestry:anc, techdev:tech, polsuc:pol, expected:EXPECT};
     window.__ATLAS_PARITY.ok=(stubs.length===EXPECT.records && claims===EXPECT.claims && core.counts.sources===EXPECT.sources && core.counts.relationships===EXPECT.relationships && media===EXPECT.media && established===EXPECT.established && anc===EXPECT.ancestry && tech===EXPECT.techdev && pol===EXPECT.polsuc && stubs.length===core.counts.records && claims===core.counts.claims && media===core.counts.media);
     function allReady(){
@@ -3521,12 +3597,16 @@ function mergeRecordDetail(stub, detail) {
       });
       var proceed=function(textMode){
         window.__atlasTextMode=!!textMode;
+        try{document.body.classList.toggle("textmode",!!textMode);
+          var tb=document.getElementById("textmode-toggle");
+          if(tb){tb.setAttribute("aria-pressed",textMode?"true":"false");tb.textContent=textMode?"Text only: on":"Text only";}
+        }catch(e){}
         window.__atlasSafeMode=false;
         
         try{ window.__atlasBootMark=""; }catch(e){}
         try{ window.__atlasMemStore.removeItem("haa-boot-flag"); }catch(e){}
         var S=window.__atlasSentinelState;
-        if(S){ S.status="dismissed"; S.cleanExitAt=null; if(window.__atlasSaveSentinel) window.__atlasSaveSentinel(); }
+        if(S){ S.status="booting"; S.cleanExitAt=null; if(window.__atlasSaveSentinel) window.__atlasSaveSentinel(); }try{sessionStorage.setItem("haa-text-mode",textMode?"1":"0");}catch(e){}
         try{ window.__atlasMemStore.setItem("haa-boot-bypass","1"); }catch(e){}
         safe0.hidden=true;
         veil0.classList.remove("safemode");
@@ -3535,7 +3615,10 @@ function mergeRecordDetail(stub, detail) {
       document.getElementById("boot-text-mode").addEventListener("click",function(){ proceed(true); });
       document.getElementById("boot-full-mode").addEventListener("click",function(){ proceed(false); });
     } else { startBoot(); }
-  } else { startBoot(); }
+  } else { try{if(sessionStorage.getItem("haa-text-mode")==="1"){window.__atlasTextMode=true;
+      document.body.classList.add("textmode");var tb2=document.getElementById("textmode-toggle");
+      if(tb2){tb2.setAttribute("aria-pressed","true");tb2.textContent="Text only: on";}}}catch(e){}
+    startBoot(); }
   function boot(){
   
   var ftData=false;

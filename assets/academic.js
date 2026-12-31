@@ -283,8 +283,34 @@ function renderExplorer(focusClaim){var clsOpts=[""].concat(Array.from(new Set(D
    sources:p.links.map(function(s){return{id:s.id,title:s.title||"not_recorded",publisher:s.institution_or_publisher||"not_recorded",doi:s.doi||"not_recorded",tier_label:tierLabel(s.source_tier)};})};})},null,2));};
  el.querySelector("#ac-filters").onsubmit=function(e){e.preventDefault();var f=e.target;filters={cls:f.cls.value,type:f.type.value,coll:f.coll.value,q:f.q.value,single:f.single.checked,bg:f.bg.checked,tier:f.tier.value,sort:f.sort.value};queue=null;page=0;if(lens==="investigate")lens="explore";renderExplorer();};
  bindClaimButtons(el);}
+
+/* v308 Coverage Ledger (lane10): denominators and blanks, Charter/academic
+   layer only, lazy shard, no score, no percentage-complete for world history. */
+function coverageLedgerHtml(){
+ var L=D.structural&&D.structural.coverage_ledger; if(!L) return "";
+ var colls=["civilisation","discovery","humans","technology","texts","unresolved"];
+ var h='<div class="ac-card" id="coverage-ledger"><h3>Coverage Ledger</h3>'
+ +'<p>'+esc(L.principle)+' Build '+esc(L.build)+' · '+n(L.records)+' records · '+n(L.claims)+' claims · '+n(L.sources)+' sources · '+n(L.relationships)+' relationships · '+n(L.media)+' counted media.</p>'
+ +'<h4>Region × collection (ADMITTED records; multi-region/unlocated is its own row)</h4>'
+ +'<div style="overflow-x:auto"><table><tr><th>Region</th>'+colls.map(function(c){return '<th>'+c+'</th>';}).join("")+'<th>Total</th></tr>';
+ Object.keys(L.region_collection_matrix).forEach(function(reg){
+   var row=L.region_collection_matrix[reg],tot=0;
+   h+='<tr><th style="text-align:left">'+esc(reg)+'</th>'+colls.map(function(c){tot+=row[c]||0;return '<td>'+n(row[c]||0)+'</td>';}).join("")+'<td><strong>'+n(tot)+'</strong></td></tr>';
+ });
+ h+='</table></div><h4>Periods by dating start (no-date is debt, not absence)</h4><ul>'
+   +Object.keys(L.periods).map(function(k){return '<li>'+esc(k)+': '+n(L.periods[k])+' of '+n(L.records)+'</li>';}).join("")+'</ul>'
+   +'<h4>Source ledger</h4><p>Tier mix: '+Object.keys(L.source_tiers).map(function(k){return esc(k)+' '+n(L.source_tiers[k])+' of '+n(L.sources);}).join(' · ')+'.</p>'
+   +'<h4>Debt ledger</h4><p>Unlocated records: '+n(L.unlocated)+' of '+n(L.records)+' · photoless honest plates: '+n(L.photoless)+' · thin records (≤12 claims): '+n(L.thin_le12.length)+'.</p>'
+   +'<p>Top countries: '+L.top_countries.map(function(x){return esc(x[0])+' '+n(x[1]);}).join(' · ')+'.</p>'
+   +'<h4>Lane board</h4><p>'+L.lane_board.map(function(x){return 'Lane '+x.lane+' '+x.state;}).join(' · ')+'.</p>'
+   +'<p>Swarm v308: '+n(L.swarm_v309.ready_integrated)+' ready records integrated · '+n(L.swarm_v309.held)+' held · '
+   +n(L.swarm_v309.enrichment_claims)+' enrichment claims · '+n(L.swarm_v309.relationships_added)+' relationships added · '
+   +'Established claims surviving lane48 caps: '+n(L.swarm_v309.established_claims_surviving_caps_total_lane48)+'.</p></div>';
+ return h;
+}
+
 function renderHealth(){var rows=metrics();var ST=D.structural;var bundleSources=Object.keys(D.sources).length;
- shell("health","<h3>Coverage &amp; quality — derived live, poor numbers shown</h3><p>Every metric carries its denominator, definition and layer. Audit-state rows were checked inside the AI-assisted pipeline, not independent peer review. No composite score, no independence percentage, no consensus percentage, no civilisation ranking is shown — ever.</p><table><tr><th>Metric</th><th>Value (with denominator)</th><th>Definition / layer</th></tr>"+rows.map(function(r){return "<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td></tr>";}).join("")+"</table><p>Seed↔bundle source reconciliation: seed "+n(ST.seed_bundle_reconciliation.seed_sources_as_recorded_in_audit)+" vs bundle "+n(bundleSources)+" shipped (difference "+n(bundleSources-ST.seed_bundle_reconciliation.seed_sources_as_recorded_in_audit)+", bundle counted live) — "+esc(ST.seed_bundle_reconciliation.status)+". Records independently reviewed: "+frac(ST.review_status.independently_reviewed,D.order.length)+". Expert-reviewed: "+frac(ST.review_status.expert_reviewed,D.order.length)+".</p>");}
+ shell("health","<h3>Coverage &amp; quality — derived live, poor numbers shown</h3><p>Every metric carries its denominator, definition and layer. Audit-state rows were checked inside the AI-assisted pipeline, not independent peer review. No composite score, no independence percentage, no consensus percentage, no civilisation ranking is shown — ever.</p><table><tr><th>Metric</th><th>Value (with denominator)</th><th>Definition / layer</th></tr>"+rows.map(function(r){return "<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td></tr>";}).join("")+"</table>"+coverageLedgerHtml()+"<p>Seed↔bundle source reconciliation: retired in v308 (stale snapshot, lane02) — bundle "+n(bundleSources)+" sources counted live. Records independently reviewed: "+frac(ST.review_status.independently_reviewed,D.order.length)+". Expert-reviewed: "+frac(ST.review_status.expert_reviewed,D.order.length)+".</p>");}
 function genealogy(){var S=Object.keys(D.sources).map(function(k){return D.sources[k];});
  function groups(keyFn){var g={};S.forEach(function(s){var k=keyFn(s);if(!k)return;(g[k]=g[k]||[]).push(s);});return Object.keys(g).filter(function(k){return g[k].length>1;}).map(function(k){return[k,g[k]];});}
  return{sameDoi:groups(function(s){return s.doi?"doi:"+s.doi.toLowerCase():"";}),

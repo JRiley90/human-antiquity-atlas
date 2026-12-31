@@ -18,7 +18,7 @@ var GROUPS = [
 ["uncertainty","Uncertainties","What the evidence does not establish."],
 ["dispute","Disputes","Where qualified researchers disagree, or a claim has been formally corrected."]
 ];
-var REL_LABEL = {material_source:"Material source",geographic_proximity:"Geographic proximity",same_project:"Same project",textual_reference:"Textual reference",textual_parallel:"Textual parallel",contemporary_with:"Contemporary with",rebuts_or_disputes:"Rebuts or disputes",trade_link:"Trade link",phylogenetic_or_ancestry_link:"Ancestry / lineage link",technological_development_from:"Technological development",political_succession:"Political succession"};
+var REL_LABEL = {material_source:"Material source",geographic_proximity:"Geographic proximity",same_project:"Same project",textual_reference:"Textual reference",attributed_to:"Attributed to",found_at:"Found at",part_of:"Part of",textual_parallel:"Textual parallel",contemporary_with:"Contemporary with",rebuts_or_disputes:"Rebuts or disputes",trade_link:"Trade link",phylogenetic_or_ancestry_link:"Ancestry / lineage link",technological_development_from:"Technological development",political_succession:"Political succession"};
 
 /* ===== haa-dictpack-3.2 reader (review F4; data pack v4.16.1) =====
 The shipped payload is plain minified JSON, but the canonical pack is
@@ -143,8 +143,8 @@ return {unpack:unpack,selfTest:selfTest};
 })();
 if(typeof window!=="undefined") window.__ATLAS_DICTPACK__=DICTPACK32;
 
-var MEDIA_FILES={"med_machu-picchu_01":"assets/machu-picchu.webp","med_minoan-crete-knossos_01":"assets/knossos.webp","med_great-zimbabwe_01":"assets/great-zimbabwe.webp","med_the-wheel-earliest-evidence_02":"assets/rm-0e83f36f8246.webp","med_phaistos-disc_01":"assets/phaistos-disc.webp","med_varna-necropolis-gold_01":"assets/varna-gold.webp","med_kingdom-of-kush-nubia_02":"assets/jebel-barkal.webp","med_homo-floresiensis-liang-bua_01":"assets/homo-floresiensis-cave.webp","med_dujiangyan-irrigation-system_01":"assets/dujiangyan-fish-mouth.webp","med_nazca-lines-geoglyphs_01":"assets/nazca-hummingbird.webp","med_skara-brae_01":"assets/skara-brae.webp","med_baalbek-heliopolis_01":"assets/baalbek-trilithon.webp","med_derinkuyu-underground-city_01":"assets/derinkuyu-passage.webp","med_mycenaean-greece_01":"assets/mycenae-lion-gate.webp","med_achaemenid-persia_01":"assets/pasargadae-tomb.webp","med_great-wall-of-china_02":"assets/great-wall-2.webp","med_sanxingdui-bronze-age-site_01":"assets/sanxingdui-mask.webp","med_hittites-hattusa_01":"assets/hattusa-lion-gate.webp","med_atapuerca-sima-de-los-huesos_01":"assets/atapuerca-trench.webp","med_samaritan-pentateuch-mount-gerizim_01":"assets/samaritan-pentateuch.webp","med_chan-chan_01":"assets/chan-chan.webp","med_homo-antecessor-gran-dolina_01":"assets/gran-dolina-excavation.webp","med_kostenki-borshchyovo_01":"assets/kostenki-mammoth-bones.webp","med_assyrian-empire-nineveh_02":"assets/rm-3b7957ba31fa.webp","med_pantheon-rome-dome_01":"assets/pantheon-rome-dome-01.webp","med_saqqara-bird_01":"assets/saqqara-bird.webp","med_oxyrhynchus-papyri_01":"assets/oxyrhynchus-papyri-01.webp","med_marsala-punic-ship_01":"assets/marsala-punic-ship-01.webp","med_cyrus-cylinder_01":"assets/cyrus-cylinder.webp","med_guodian-shuihudi-bamboo-slips_02":"assets/shuihudi-qin-laws.webp","med_zapotec-monte-alban_01":"assets/zapotec-monte-alban-01.webp","med_klasies-river-caves_01":"assets/klasies-river-cave.webp","med_qafzeh-skhul-burials_01":"assets/skhul-cave.webp","med_proto-elamite-script_01":"assets/proto-elamite-louvre-tablet.webp","med_han-cast-iron-blast-furnaces_01":"assets/han-iron-halberd.webp","med_mesopotamian-sexagesimal-metrology_02":"assets/mesopotamian-sexagesimal-metrology-02.webp","med_nabataean-kingdom_01":"assets/nabataean-kingdom-01.webp","med_parthian-empire_01":"assets/parthian-empire-01.webp","med_oak-island-money-pit_01":"assets/oak-island-money-pit-01.webp","med_i-ching-yijing_01":"assets/i-ching-yijing-01.webp","med_maurya-empire_02":"assets/rm-5dbf329bd68b.webp","med_avebury-stone-circle_01":"assets/avebury-stones.webp","med_poverty-point-earthworks_01":"assets/poverty-point-ridges.webp","med_avesta_01":"assets/avesta-videvdad-sadah.webp","med_mawangdui-silk-manuscripts_01":"assets/rm-8160de0ba93a.webp","med_abydos-dendera-ancient-technology-claims_01":"assets/abydos-hieroglyphs.webp","med_kingdom-of-ebla_01":"assets/ebla-palace-g.webp","med_tomb-of-alexander-the-great_01":"assets/alexander-sarcophagus.webp","med_sima-del-elefante_01":"assets/sima-elefante-section.webp","med_border-cave_01":"assets/border-cave.webp","med_sasanian-empire_02":"assets/rm-b905ade611ab.webp","med_pyrgi-gold-tablets_01":"assets/pyrgi-tablets.webp","med_dolmen-of-menga-antequera_01":"assets/dolmen-menga.webp","med_dolmen-of-menga-antequera_02":"assets/rm-4bbfbf879eea.webp","med_zhoukoudian-locality-1_01":"assets/zhoukoudian-cave-mouth.webp","med_orkhon-inscriptions_01":"assets/orkhon-stele.webp","med_mari-royal-archives_01":"assets/mari-tablets.webp","med_funan-oc-eo_02":"assets/funan-iron-weapons.webp","med_gibraltar-neanderthals_01":"assets/gorhams-cave.webp","med_grotte-mandrin_01":"assets/grotte-mandrin.webp","med_lepcis-magna_01":"assets/lepcis-theatre.webp","med_ceramic-kilns_01":"assets/ceramic-kilns-pottery.webp","med_roman-inverted-siphons_01":"assets/aspendos-siphon.webp","med_karatepe-bilingual_01":"assets/karatepe-north.webp","med_palmyra-tadmor_02":"assets/palmyra-bel-frieze.webp","med_chinese-piece-mold-casting_01":"assets/shang-piece-mould.webp","med_hierapolis-sawmill_01":"assets/hierapolis-sawmill-01.jpg","med_swanscombe-skull_01":"assets/swanscombe-01.webp","med_ani-armenian-capital_02":"assets/rm-8097ccc2e520.webp","med_nemrut-dagi_01":"assets/nemrut-dagi.webp","med_volubilis-walili_02":"assets/rm-7cc07f4ff6c6.webp","med_potters-wheel-mesopotamia_01":"assets/potters-wheel-mesopotamia-01.webp","med_dolaucothi-waterwheels_01":"assets/dolaucothi-waterwheels-01.jpg","med_chachapoya-kuelap_01":"assets/chachapoya-kuelap-01.jpg","med_la-ferrassie-burials_01":"assets/la-ferrassie-slab.webp","med_aztec-ruins-great-house_02":"assets/rm-7d730cbaeb56.webp","med_katumuwa-stele_01":"assets/katumuwa-stele-01.jpg","med_palmyrene-empire-zenobia_01":"assets/zenobia-halabiye.webp","med_palmyrene-empire-zenobia_02":"assets/rm-6750f90ec663.webp","med_tabun-c1-neanderthal_01":"assets/tabun-c1-neanderthal-01.jpg","med_xanthos-letoon_01":"assets/xanthos-ruins.jpg","med_dura-europos-military-rosters_01":"assets/dura-europos-military-rosters-01.webp","med_pyramids-of-egypt-catalogue_01":"assets/pyramids-of-egypt-catalogue-01.jpg","med_meidum-pyramid-sneferu_02":"assets/rm-2cd41f903876.webp","med_fuente-magna-bowl_01":"assets/fuente-magna-bowl-01.webp","med_malta-cart-ruts_01":"assets/malta-cart-ruts-01.jpg","med_calico-early-man-site_01":"assets/calico-early-man-site-01.jpg","med_persian-windmill_01":"assets/persian-windmill-01.jpg","med_diamond-sutra_01":"assets/diamond-sutra-01.jpg","med_los-lunas-decalogue-stone_01":"assets/los-lunas-decalogue-stone-01.jpg","med_serapeum-saqqara-granite-boxes_01":"assets/serapeum-saqqara-granite-boxes-01.jpg","med_xiongnu-confederation_01":"assets/xiongnu-bronze-pot.webp","med_roman-hypocaust_01":"assets/chesters-hypocaust.webp","med_roman-hypocaust_02":"assets/rm-9386d020ab16.webp","med_thera-eruption-minoan_02":"assets/rm-68a887f64976.webp","med_silver-scrolls-ketef-hinnom_01":"assets/silver-scrolls-ketef-hinnom.webp","med_teotihuacan-feathered-serpent-tunnel_01":"assets/teotihuacan-feathered-serpent-tunnel.webp","med_acambaro-figurines_01":"assets/acambaro-figurines.webp","med_jebel-faya-arabian-dispersal_01":"assets/jebel-faya-arabian-dispersal.webp","med_meroe-north-cemetery-pyramids_02":"assets/rm-db9807d87aa4.webp","med_bog-bodies-iron-age-european-preservation-and-ritual-debates_01":"assets/mecklenbruch-raised-bog.webp","med_llanos-de-mojos-amazonian-hydraulic-earthworks_01":"assets/rm-49aa5efcad0e.webp","med_mississippian-moundville-chiefdom-alabama_01":"assets/rm-80ae372115d8.webp","med_andean-puquios-nasca-subterranean-aqueducts_01":"assets/rm-6ed616f7f832.webp","med_andean-puquios-nasca-subterranean-aqueducts_02":"assets/rm-ae6641ac0b1a.webp","med_davenport-tablets-1877-mound-builder-hoax_01":"assets/rm-7455e159af0c.webp","med_novgorod-birch-bark-manuscripts_01":"assets/rm-ba3ac3599a37.webp","med_chola-dynasty-maritime-and-temple-architecture_01":"assets/rm-bc01f0048c9f.webp","med_kyrenia-hellenistic-merchant-shipwreck_01":"assets/kyrenia-ship-hull-detail.jpg","med_mesopotamian-glaze-and-blue-frit-kilns_01":"assets/rm-a188d686c164.webp","med_lycian-league-federal-cities_01":"assets/rm-2bdf17b9f775.webp","med_mali-empire-niani-timbuktu_01":"assets/rm-e0e55f2bd4e5.webp","med_calakmul-kanuul-maya-dynasty_01":"assets/calakmul-structure2.jpg","med_votive-lead-curse-tablets-bath-sulis-minerva_01":"assets/rm-436a24f51888.webp"};
-var MEDIA_ALT={"med_machu-picchu_01":"Machu Picchu: the stone houses and agricultural terraces of the Inca citadel along its mountain ridge","med_minoan-crete-knossos_01":"Minoan pavements and low stone walls at Knossos, Crete: surviving Bronze Age palace fabric","med_great-zimbabwe_01":"The Great Enclosure at Great Zimbabwe: towering mortarless cut-granite walls of the 14th-century royal enclosure","med_the-wheel-earliest-evidence_02":"The War side of the Standard of Ur: three inlaid registers, with four-wheeled wagons drawn by equid teams in the bottom register","med_phaistos-disc_01":"Side B of the Phaistos Disc: stamped pictographic signs arranged in a spiral divided by incised lines \u2014 an undeciphered inscription","med_varna-necropolis-gold_01":"Gold jewellery from the Varna necropolis (second half of the 5th millennium BCE) at the Varna Archaeological Museum \u2014 part of the world's earliest large-scale gold assemblage","med_kingdom-of-kush-nubia_02":"The Temple of Amun at the foot of Jebel Barkal, Karima, Sudan \u2014 the sacred mountain of Napatan Kush","med_dujiangyan-irrigation-system_01":"The Fish Mouth (Yuzui) at Dujiangyan \u2014 the maintained diversion dike dividing the Minjiang into inner and outer channels, photographed in 2012","med_nazca-lines-geoglyphs_01":"Aerial view of the Hummingbird geoglyph, a pale bird figure drawn across the dark Nazca desert pampa","med_skara-brae_01":"Stone-built Neolithic houses of Skara Brae on the Bay of Skaill, Mainland Orkney","med_baalbek-heliopolis_01":"The western podium wall of the Temple of Jupiter at Baalbek, showing the Trilithon course of three very large limestone blocks, photographed in 2019","med_derinkuyu-underground-city_01":"A passage carved into the tuff inside the Derinkuyu underground city, Cappadocia, photographed in 2014","med_mycenaean-greece_01":"The Lion Gate at Mycenae, entrance to the Mycenaean citadel, photographed in 2004 with a visitor in the gateway for scale.","med_achaemenid-persia_01":"The Mausoleum of Cyrus the Great at Pasargadae, Fars, Iran (photograph 2010): the white limestone gabled chamber on six receding tiers, built about 540-530 BCE in Cyrus's","med_great-wall-of-china_02":"Detail of the Great Wall of China at Mutianyu, photographed 14 August 2013.","med_hittites-hattusa_01":"The Lion Gate at Hattusa, Turkey, a city gate of the Hittite capital flanked by carved stone lions; the outer-left lion's head is a modern restoration (in place by 2012).","med_atapuerca-sima-de-los-huesos_01":"The Atapuerca railway cutting viewed from its entrance.","med_samaritan-pentateuch-mount-gerizim_01":"Detail of the oldest Samaritan Pentateuch scroll held at Nablus, photographed about 1900\u20131920","med_chan-chan_01":"Earthen adobe walls of Chan Chan, the Chim\u00fa capital near Trujillo, Peru, photographed in the archaeological zone in 2019","med_homo-antecessor-gran-dolina_01":"The scaffolded excavation face of Gran Dolina in the Atapuerca railway cutting.","med_kostenki-borshchyovo_01":"Mammoth bones forming the foundation of a dwelling at Kostenki, exhibited in situ at the State Archaeological Museum-Reserve Kostenki","med_saqqara-bird_01":"Front view of the Saqqara Bird in the Egyptian Museum, Cairo, showing the straight outstretched wings, painted eye and upright vertical tail.","med_cyrus-cylinder_01":"The Cyrus Cylinder in the British Museum: the baked-clay barrel face-on on its stand, its lines of Babylonian cuneiform visible","med_guodian-shuihudi-bamboo-slips_02":"The Eighteen Laws of Qin on bamboo slips from Shuihudi, displayed at the Hubei Provincial Museum: rows of inscribed slips","med_klasies-river-caves_01":"Entrance of the Klasies River Mouth Cave in the coastal cliff, Eastern Cape, South Africa","med_qafzeh-skhul-burials_01":"Skhul Cave in the Nahal Me'arot reserve on Mount Carmel, Israel.","med_proto-elamite-script_01":"Proto-Elamite economic clay tablet from Susa (Louvre Sb 15200), photographed face-on","med_han-cast-iron-blast-furnaces_01":"Western Han iron halberd and dagger at the Shaanxi Provincial Museum \u2014 finished products of the Han cast-iron industry","med_avebury-stone-circle_01":"Standing sarsen stones of the Avebury stone circles, Wiltshire","med_poverty-point-earthworks_01":"Ridges one through six of the Poverty Point earthworks, Louisiana","med_avesta_01":"A Vendidad Sade manuscript copied at Yazd in 1647, opened to its first chapter","med_mawangdui-silk-manuscripts_01":"A museum panel displaying rows of Mawangdui manuscript slips and silk pieces beneath a bilingual label","med_abydos-dendera-ancient-technology-claims_01":"Overlapping royal cartouches on an architrave in the Temple of Seti I at Abydos \u2014 the so-called helicopter hieroglyphs","med_tomb-of-alexander-the-great_01":"The so-called Alexander Sarcophagus from Sidon \u2014 not Alexander's coffin, named for its relief of Alexander in battle","med_sima-del-elefante_01":"The exposed sediment profile of the Sima del Elefante trench at Atapuerca, photographed in 2006","med_border-cave_01":"Excavation at Border Cave near Ingwavuma, South Africa: sifting of deposits at the mouth of the cave, photographed on 2 January 1971.","med_pyrgi-gold-tablets_01":"The Pyrgi Tablets on display at the Museo Nazionale Etrusco di Villa Giulia, Rome: three gold lamellae inscribed in Etruscan and Phoenician","med_dolmen-of-menga-antequera_01":"The Dolmen de Menga at Antequera, Malaga, Spain, photographed in 2015","med_zhoukoudian-locality-1_01":"The mouth and gorge of the Peking Man Cave (Locality 1) at Zhoukoudian, China.","med_orkhon-inscriptions_01":"The Kul Tigin stele, one of the two Orkhon inscription monuments, at the Gokturk Museum in Khashaat, Mongolia","med_mari-royal-archives_01":"Actual cuneiform clay tablets from the Amorite kingdom of Mari (first half of the 2nd millennium BC), photographed in the Ancient Near East Gallery of the Louvre","med_gibraltar-neanderthals_01":"Gorham's Cave, a sea cave in the east face of the Rock of Gibraltar.","med_ceramic-kilns_01":"Neolithic pottery at Guangzhou City Museum \u2014 the fired product of prehistoric pyrotechnology, not a kiln structure.","med_roman-inverted-siphons_01":"The Roman aqueduct at Aspendos in Asia Minor, whose raised pressure towers carried the water across the valley in an inverted siphon","med_karatepe-bilingual_01":"The Phoenician text of the Karatepe bilingual inscription at the neo-Hittite site of Karatepe, southern Turkey","med_palmyra-tadmor_02":"Detail of the carved frieze of the Temple of Bel at Palmyra, photographed in 2002, before the temple's destruction in 2015","med_chinese-piece-mold-casting_01":"A fragment of a Shang-dynasty pottery mould used for casting bronze, photographed at Yinxu near Anyang in 2008","med_nemrut-dagi_01":"The east terrace statues of the tomb-sanctuary on Mount Nemrut in south-eastern Turkey, beneath the great tumulus","med_la-ferrassie-burials_01":"The original stone slab that covered the grave pit of the La Ferrassie 6 Neanderthal child, its underside pecked with 29 cupules, photographed at the Mus\u00e9e de l'Homme, Paris","med_palmyrene-empire-zenobia_01":"Fallen fluted column fragment at Zenobia (Halabiye) on the Euphrates, photographed 20 March 1993: a column fragment among rubble at the frontier fortress fortified under Queen Zenobia and renamed for her, guarding the Palmyrene Empire's Persian border","med_xanthos-letoon_01":"Ruins at Xanthos in south-western T\u00fcrkiye, photographed in 2007","med_silver-scrolls-ketef-hinnom_01":"The two rolled silver plaques of Ketef Hinnom displayed in the Israel Museum, Jerusalem","med_teotihuacan-feathered-serpent-tunnel_01":"Carved feathered-serpent head on the Temple of the Feathered Serpent at Teotihuacan \u2014 the sealed tunnel beneath the temple is not shown","med_acambaro-figurines_01":"Clay figurines of the Julsrud collection at the Museo Julsrud, Ac\u00e1mbaro \u2014 materials testing showed them to be modern"};
+var MEDIA_FILES={"med_apollo-11-cave-painted-plaques_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Apollo-11-cave-therianthrope.jpg?width=960","med_dhar-tichitt-agropastoral-settlements_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Dhar%20Tichitt%20and%20Town.jpg?width=960","med_diepkloof-rock-shelter-engraved-eggshell_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Diepkloof-general-view.JPG?width=960","med_dikika-selam-australopithecus-afarensis_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Selam%20%28Australopithecus%20afarensis%29%20model%20at%20California%20Academy%20of%20Sciences.jpg?width=960","med_gobero-cemeteries_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Gobero.jpg?width=960","med_sibudu-cave-plant-bedding_01":"https://commons.wikimedia.org/wiki/Special:FilePath/10.1371.journal.pone.0098359.g002.jpg?width=960","med_stone-circles-of-senegambia_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Wassu%20monolithes.jpg?width=960","med_tsodilo-hills-rock-art_01":"https://commons.wikimedia.org/wiki/Special:FilePath/Tsodilo%20Hills%20rock%20paintings5.jpg?width=960","med_machu-picchu_01":"assets/machu-picchu.webp","med_minoan-crete-knossos_01":"assets/knossos.webp","med_great-zimbabwe_01":"assets/great-zimbabwe.webp","med_the-wheel-earliest-evidence_02":"assets/rm-0e83f36f8246.webp","med_phaistos-disc_01":"assets/phaistos-disc.webp","med_varna-necropolis-gold_01":"assets/varna-gold.webp","med_kingdom-of-kush-nubia_02":"assets/jebel-barkal.webp","med_homo-floresiensis-liang-bua_01":"assets/homo-floresiensis-cave.webp","med_dujiangyan-irrigation-system_01":"assets/dujiangyan-fish-mouth.webp","med_nazca-lines-geoglyphs_01":"assets/nazca-hummingbird.webp","med_skara-brae_01":"assets/skara-brae.webp","med_baalbek-heliopolis_01":"assets/baalbek-trilithon.webp","med_derinkuyu-underground-city_01":"assets/derinkuyu-passage.webp","med_mycenaean-greece_01":"assets/mycenae-lion-gate.webp","med_achaemenid-persia_01":"assets/pasargadae-tomb.webp","med_great-wall-of-china_02":"assets/great-wall-2.webp","med_sanxingdui-bronze-age-site_01":"assets/sanxingdui-mask.webp","med_hittites-hattusa_01":"assets/hattusa-lion-gate.webp","med_atapuerca-sima-de-los-huesos_01":"assets/atapuerca-trench.webp","med_samaritan-pentateuch-mount-gerizim_01":"assets/samaritan-pentateuch.webp","med_chan-chan_01":"assets/chan-chan.webp","med_homo-antecessor-gran-dolina_01":"assets/gran-dolina-excavation.webp","med_kostenki-borshchyovo_01":"assets/kostenki-mammoth-bones.webp","med_assyrian-empire-nineveh_02":"assets/rm-3b7957ba31fa.webp","med_pantheon-rome-dome_01":"assets/pantheon-rome-dome-01.webp","med_saqqara-bird_01":"assets/saqqara-bird.webp","med_oxyrhynchus-papyri_01":"assets/oxyrhynchus-papyri-01.webp","med_marsala-punic-ship_01":"assets/marsala-punic-ship-01.webp","med_cyrus-cylinder_01":"assets/cyrus-cylinder.webp","med_guodian-shuihudi-bamboo-slips_02":"assets/shuihudi-qin-laws.webp","med_zapotec-monte-alban_01":"assets/zapotec-monte-alban-01.webp","med_klasies-river-caves_01":"assets/klasies-river-cave.webp","med_qafzeh-skhul-burials_01":"assets/skhul-cave.webp","med_proto-elamite-script_01":"assets/proto-elamite-louvre-tablet.webp","med_han-cast-iron-blast-furnaces_01":"assets/han-iron-halberd.webp","med_mesopotamian-sexagesimal-metrology_02":"assets/mesopotamian-sexagesimal-metrology-02.webp","med_nabataean-kingdom_01":"assets/nabataean-kingdom-01.webp","med_parthian-empire_01":"assets/parthian-empire-01.webp","med_oak-island-money-pit_01":"assets/oak-island-money-pit-01.webp","med_i-ching-yijing_01":"assets/i-ching-yijing-01.webp","med_maurya-empire_02":"assets/rm-5dbf329bd68b.webp","med_avebury-stone-circle_01":"assets/avebury-stones.webp","med_poverty-point-earthworks_01":"assets/poverty-point-ridges.webp","med_avesta_01":"assets/avesta-videvdad-sadah.webp","med_mawangdui-silk-manuscripts_01":"assets/rm-8160de0ba93a.webp","med_abydos-dendera-ancient-technology-claims_01":"assets/abydos-hieroglyphs.webp","med_kingdom-of-ebla_01":"assets/ebla-palace-g.webp","med_tomb-of-alexander-the-great_01":"assets/alexander-sarcophagus.webp","med_sima-del-elefante_01":"assets/sima-elefante-section.webp","med_border-cave_01":"assets/border-cave.webp","med_sasanian-empire_02":"assets/rm-b905ade611ab.webp","med_pyrgi-gold-tablets_01":"assets/pyrgi-tablets.webp","med_dolmen-of-menga-antequera_01":"assets/dolmen-menga.webp","med_dolmen-of-menga-antequera_02":"assets/rm-4bbfbf879eea.webp","med_zhoukoudian-locality-1_01":"assets/zhoukoudian-cave-mouth.webp","med_orkhon-inscriptions_01":"assets/orkhon-stele.webp","med_mari-royal-archives_01":"assets/mari-tablets.webp","med_funan-oc-eo_02":"assets/funan-iron-weapons.webp","med_gibraltar-neanderthals_01":"assets/gorhams-cave.webp","med_grotte-mandrin_01":"assets/grotte-mandrin.webp","med_lepcis-magna_01":"assets/lepcis-theatre.webp","med_ceramic-kilns_01":"assets/ceramic-kilns-pottery.webp","med_roman-inverted-siphons_01":"assets/aspendos-siphon.webp","med_karatepe-bilingual_01":"assets/karatepe-north.webp","med_palmyra-tadmor_02":"assets/palmyra-bel-frieze.webp","med_chinese-piece-mold-casting_01":"assets/shang-piece-mould.webp","med_hierapolis-sawmill_01":"assets/hierapolis-sawmill-01.jpg","med_swanscombe-skull_01":"assets/swanscombe-01.webp","med_ani-armenian-capital_02":"assets/rm-8097ccc2e520.webp","med_nemrut-dagi_01":"assets/nemrut-dagi.webp","med_volubilis-walili_02":"assets/rm-7cc07f4ff6c6.webp","med_potters-wheel-mesopotamia_01":"assets/potters-wheel-mesopotamia-01.webp","med_dolaucothi-waterwheels_01":"assets/dolaucothi-waterwheels-01.jpg","med_chachapoya-kuelap_01":"assets/chachapoya-kuelap-01.jpg","med_la-ferrassie-burials_01":"assets/la-ferrassie-slab.webp","med_aztec-ruins-great-house_02":"assets/rm-7d730cbaeb56.webp","med_katumuwa-stele_01":"assets/katumuwa-stele-01.jpg","med_palmyrene-empire-zenobia_01":"assets/zenobia-halabiye.webp","med_palmyrene-empire-zenobia_02":"assets/rm-6750f90ec663.webp","med_tabun-c1-neanderthal_01":"assets/tabun-c1-neanderthal-01.jpg","med_xanthos-letoon_01":"assets/xanthos-ruins.jpg","med_dura-europos-military-rosters_01":"assets/dura-europos-military-rosters-01.webp","med_pyramids-of-egypt-catalogue_01":"assets/pyramids-of-egypt-catalogue-01.jpg","med_meidum-pyramid-sneferu_02":"assets/rm-2cd41f903876.webp","med_fuente-magna-bowl_01":"assets/fuente-magna-bowl-01.webp","med_malta-cart-ruts_01":"assets/malta-cart-ruts-01.jpg","med_calico-early-man-site_01":"assets/calico-early-man-site-01.jpg","med_persian-windmill_01":"assets/persian-windmill-01.jpg","med_diamond-sutra_01":"assets/diamond-sutra-01.jpg","med_los-lunas-decalogue-stone_01":"assets/los-lunas-decalogue-stone-01.jpg","med_serapeum-saqqara-granite-boxes_01":"assets/serapeum-saqqara-granite-boxes-01.jpg","med_xiongnu-confederation_01":"assets/xiongnu-bronze-pot.webp","med_roman-hypocaust_01":"assets/chesters-hypocaust.webp","med_roman-hypocaust_02":"assets/rm-9386d020ab16.webp","med_thera-eruption-minoan_02":"assets/rm-68a887f64976.webp","med_silver-scrolls-ketef-hinnom_01":"assets/silver-scrolls-ketef-hinnom.webp","med_teotihuacan-feathered-serpent-tunnel_01":"assets/teotihuacan-feathered-serpent-tunnel.webp","med_acambaro-figurines_01":"assets/acambaro-figurines.webp","med_jebel-faya-arabian-dispersal_01":"assets/jebel-faya-arabian-dispersal.webp","med_meroe-north-cemetery-pyramids_02":"assets/rm-db9807d87aa4.webp","med_bog-bodies-iron-age-european-preservation-and-ritual-debates_01":"assets/mecklenbruch-raised-bog.webp","med_llanos-de-mojos-amazonian-hydraulic-earthworks_01":"assets/rm-49aa5efcad0e.webp","med_mississippian-moundville-chiefdom-alabama_01":"assets/rm-80ae372115d8.webp","med_andean-puquios-nasca-subterranean-aqueducts_01":"assets/rm-6ed616f7f832.webp","med_andean-puquios-nasca-subterranean-aqueducts_02":"assets/rm-ae6641ac0b1a.webp","med_davenport-tablets-1877-mound-builder-hoax_01":"assets/rm-7455e159af0c.webp","med_novgorod-birch-bark-manuscripts_01":"assets/rm-ba3ac3599a37.webp","med_chola-dynasty-maritime-and-temple-architecture_01":"assets/rm-bc01f0048c9f.webp","med_kyrenia-hellenistic-merchant-shipwreck_01":"assets/kyrenia-ship-hull-detail.jpg","med_mesopotamian-glaze-and-blue-frit-kilns_01":"assets/rm-a188d686c164.webp","med_lycian-league-federal-cities_01":"assets/rm-2bdf17b9f775.webp","med_mali-empire-niani-timbuktu_01":"assets/rm-e0e55f2bd4e5.webp","med_calakmul-kanuul-maya-dynasty_01":"assets/calakmul-structure2.jpg","med_votive-lead-curse-tablets-bath-sulis-minerva_01":"assets/rm-436a24f51888.webp"};
+var MEDIA_ALT={"med_apollo-11-cave-painted-plaques_01":"Most famous Apollo 11 Cave mobile art stone; image slightly modified for clarity with the original inset (per file description). Caption must disclose the clarity modification and inset original. Do not use the Jose-Manuel Benito Alvarez artist's impression or the Thilo Parg replica photograph as the original artefact.","med_dhar-tichitt-agropastoral-settlements_01":"A view of the town of Tichitt, with the Dhar Tichitt escarpment in the background. Living town and escarpment, not the prehistoric compounds; the photograph alone does not date any walls.","med_diepkloof-rock-shelter-engraved-eggshell_01":"General view of Diepkloof Rock Shelter site, South Africa. Site general view, not the engraved eggshell. UNESCO nomination images carry NoDerivatives conditions in some listings - do not substitute them.","med_dikika-selam-australopithecus-afarensis_01":"Selam (DIK-1/1) model reconstruction at the California Academy of Sciences. Caption MUST state this is a model reconstruction, not the fossil itself.","med_gobero-cemeteries_01":"Aerial view of Gobero archaeological site in Niger from Holocene (Figure 2 of Sereno et al. 2008). Aerial view of the palaeodune site complex, not the burials. Do not use National Geographic press photographs without a verified licence.","med_sibudu-cave-plant-bedding_01":"The archaeological site of Sibudu, KwaZulu-Natal, South Africa. View on the excavation area within the rock shelter.. Excavation area within the shelter; not the bedding itself.","med_stone-circles-of-senegambia_01":"Two monoliths in Wassu, The Gambia. Wassu group only; do not caption as Sine Ngayene/Wanar/Kerbatch.","med_tsodilo-hills-rock-art_01":"Rock paintings in Tsodilo Hills, Botswana. Red rock paintings at Tsodilo; do not assign a specific panel date or artist group from the photograph.","med_machu-picchu_01":"Machu Picchu: the stone houses and agricultural terraces of the Inca citadel along its mountain ridge","med_minoan-crete-knossos_01":"Minoan pavements and low stone walls at Knossos, Crete: surviving Bronze Age palace fabric","med_great-zimbabwe_01":"The Great Enclosure at Great Zimbabwe: towering mortarless cut-granite walls of the 14th-century royal enclosure","med_the-wheel-earliest-evidence_02":"The War side of the Standard of Ur: three inlaid registers, with four-wheeled wagons drawn by equid teams in the bottom register","med_phaistos-disc_01":"Side B of the Phaistos Disc: stamped pictographic signs arranged in a spiral divided by incised lines \u2014 an undeciphered inscription","med_varna-necropolis-gold_01":"Gold jewellery from the Varna necropolis (second half of the 5th millennium BCE) at the Varna Archaeological Museum \u2014 part of the world's earliest large-scale gold assemblage","med_kingdom-of-kush-nubia_02":"The Temple of Amun at the foot of Jebel Barkal, Karima, Sudan \u2014 the sacred mountain of Napatan Kush","med_dujiangyan-irrigation-system_01":"The Fish Mouth (Yuzui) at Dujiangyan \u2014 the maintained diversion dike dividing the Minjiang into inner and outer channels, photographed in 2012","med_nazca-lines-geoglyphs_01":"Aerial view of the Hummingbird geoglyph, a pale bird figure drawn across the dark Nazca desert pampa","med_skara-brae_01":"Stone-built Neolithic houses of Skara Brae on the Bay of Skaill, Mainland Orkney","med_baalbek-heliopolis_01":"The western podium wall of the Temple of Jupiter at Baalbek, showing the Trilithon course of three very large limestone blocks, photographed in 2019","med_derinkuyu-underground-city_01":"A passage carved into the tuff inside the Derinkuyu underground city, Cappadocia, photographed in 2014","med_mycenaean-greece_01":"The Lion Gate at Mycenae, entrance to the Mycenaean citadel, photographed in 2004 with a visitor in the gateway for scale.","med_achaemenid-persia_01":"The Mausoleum of Cyrus the Great at Pasargadae, Fars, Iran (photograph 2010): the white limestone gabled chamber on six receding tiers, built about 540-530 BCE in Cyrus's","med_great-wall-of-china_02":"Detail of the Great Wall of China at Mutianyu, photographed 14 August 2013.","med_hittites-hattusa_01":"The Lion Gate at Hattusa, Turkey, a city gate of the Hittite capital flanked by carved stone lions; the outer-left lion's head is a modern restoration (in place by 2012).","med_atapuerca-sima-de-los-huesos_01":"The Atapuerca railway cutting viewed from its entrance.","med_samaritan-pentateuch-mount-gerizim_01":"Detail of the oldest Samaritan Pentateuch scroll held at Nablus, photographed about 1900\u20131920","med_chan-chan_01":"Earthen adobe walls of Chan Chan, the Chim\u00fa capital near Trujillo, Peru, photographed in the archaeological zone in 2019","med_homo-antecessor-gran-dolina_01":"The scaffolded excavation face of Gran Dolina in the Atapuerca railway cutting.","med_kostenki-borshchyovo_01":"Mammoth bones forming the foundation of a dwelling at Kostenki, exhibited in situ at the State Archaeological Museum-Reserve Kostenki","med_saqqara-bird_01":"Front view of the Saqqara Bird in the Egyptian Museum, Cairo, showing the straight outstretched wings, painted eye and upright vertical tail.","med_cyrus-cylinder_01":"The Cyrus Cylinder in the British Museum: the baked-clay barrel face-on on its stand, its lines of Babylonian cuneiform visible","med_guodian-shuihudi-bamboo-slips_02":"The Eighteen Laws of Qin on bamboo slips from Shuihudi, displayed at the Hubei Provincial Museum: rows of inscribed slips","med_klasies-river-caves_01":"Entrance of the Klasies River Mouth Cave in the coastal cliff, Eastern Cape, South Africa","med_qafzeh-skhul-burials_01":"Skhul Cave in the Nahal Me'arot reserve on Mount Carmel, Israel.","med_proto-elamite-script_01":"Proto-Elamite economic clay tablet from Susa (Louvre Sb 15200), photographed face-on","med_han-cast-iron-blast-furnaces_01":"Western Han iron halberd and dagger at the Shaanxi Provincial Museum \u2014 finished products of the Han cast-iron industry","med_avebury-stone-circle_01":"Standing sarsen stones of the Avebury stone circles, Wiltshire","med_poverty-point-earthworks_01":"Ridges one through six of the Poverty Point earthworks, Louisiana","med_avesta_01":"A Vendidad Sade manuscript copied at Yazd in 1647, opened to its first chapter","med_mawangdui-silk-manuscripts_01":"A museum panel displaying rows of Mawangdui manuscript slips and silk pieces beneath a bilingual label","med_abydos-dendera-ancient-technology-claims_01":"Overlapping royal cartouches on an architrave in the Temple of Seti I at Abydos \u2014 the so-called helicopter hieroglyphs","med_tomb-of-alexander-the-great_01":"The so-called Alexander Sarcophagus from Sidon \u2014 not Alexander's coffin, named for its relief of Alexander in battle","med_sima-del-elefante_01":"The exposed sediment profile of the Sima del Elefante trench at Atapuerca, photographed in 2006","med_border-cave_01":"Excavation at Border Cave near Ingwavuma, South Africa: sifting of deposits at the mouth of the cave, photographed on 2 January 1971.","med_pyrgi-gold-tablets_01":"The Pyrgi Tablets on display at the Museo Nazionale Etrusco di Villa Giulia, Rome: three gold lamellae inscribed in Etruscan and Phoenician","med_dolmen-of-menga-antequera_01":"The Dolmen de Menga at Antequera, Malaga, Spain, photographed in 2015","med_zhoukoudian-locality-1_01":"The mouth and gorge of the Peking Man Cave (Locality 1) at Zhoukoudian, China.","med_orkhon-inscriptions_01":"The Kul Tigin stele, one of the two Orkhon inscription monuments, at the Gokturk Museum in Khashaat, Mongolia","med_mari-royal-archives_01":"Actual cuneiform clay tablets from the Amorite kingdom of Mari (first half of the 2nd millennium BC), photographed in the Ancient Near East Gallery of the Louvre","med_gibraltar-neanderthals_01":"Gorham's Cave, a sea cave in the east face of the Rock of Gibraltar.","med_ceramic-kilns_01":"Neolithic pottery at Guangzhou City Museum \u2014 the fired product of prehistoric pyrotechnology, not a kiln structure.","med_roman-inverted-siphons_01":"The Roman aqueduct at Aspendos in Asia Minor, whose raised pressure towers carried the water across the valley in an inverted siphon","med_karatepe-bilingual_01":"The Phoenician text of the Karatepe bilingual inscription at the neo-Hittite site of Karatepe, southern Turkey","med_palmyra-tadmor_02":"Detail of the carved frieze of the Temple of Bel at Palmyra, photographed in 2002, before the temple's destruction in 2015","med_chinese-piece-mold-casting_01":"A fragment of a Shang-dynasty pottery mould used for casting bronze, photographed at Yinxu near Anyang in 2008","med_nemrut-dagi_01":"The east terrace statues of the tomb-sanctuary on Mount Nemrut in south-eastern Turkey, beneath the great tumulus","med_la-ferrassie-burials_01":"The original stone slab that covered the grave pit of the La Ferrassie 6 Neanderthal child, its underside pecked with 29 cupules, photographed at the Mus\u00e9e de l'Homme, Paris","med_palmyrene-empire-zenobia_01":"Fallen fluted column fragment at Zenobia (Halabiye) on the Euphrates, photographed 20 March 1993: a column fragment among rubble at the frontier fortress fortified under Queen Zenobia and renamed for her, guarding the Palmyrene Empire's Persian border","med_xanthos-letoon_01":"Ruins at Xanthos in south-western T\u00fcrkiye, photographed in 2007","med_silver-scrolls-ketef-hinnom_01":"The two rolled silver plaques of Ketef Hinnom displayed in the Israel Museum, Jerusalem","med_teotihuacan-feathered-serpent-tunnel_01":"Carved feathered-serpent head on the Temple of the Feathered Serpent at Teotihuacan \u2014 the sealed tunnel beneath the temple is not shown","med_acambaro-figurines_01":"Clay figurines of the Julsrud collection at the Museo Julsrud, Ac\u00e1mbaro \u2014 materials testing showed them to be modern"};
 /* FC-SHARD-BOOT-ISOLATION: full MEDIA_FILES/MEDIA_ALT live in the
 lazy atlas-media-lazy.json shard (107 data-URI images, ~5.0 MB gz).
 Boot carries only the hero-eligible non-data subset below.
@@ -188,7 +188,7 @@ The index is 175KB now and loads at idle; a card that needs it
 sooner asks via scanArchiveImages. */
 /* No idle boot fetch: the media shard loads on first need or first
 interaction, never competing with the first scroll or tap. */
-["pointerdown","keydown"].forEach(function(ev){ window.addEventListener(ev,function(){ ensureMediaFiles(); },{once:true,passive:true}); });
+["pointerdown","keydown"].forEach(function(ev){ window.addEventListener(ev,function(){ if(!window.__atlasTextMode) ensureMediaFiles(); },{once:true,passive:true}); }); /* v308 lane01: lightweight truly light */
 /* FC-FILE-BUDGET archive pack (leg A, 23 Dec 2026): the 72 smallest
 non-boot local image files are consolidated losslessly (exact original
 bytes, SHA-256 verified at build by gate_archive_media.py) into
@@ -447,7 +447,7 @@ function getAccessibleAlt(m,r){
 if(!m) return "";
 /* R52: a stored alt ending in an ellipsis is truncated — fall through to the full caption instead of shipping the cut-off text. */
 if(m.alt && !/\u2026\s*$/.test(m.alt)) return shortProse(m.alt); var a=MEDIA_ALT[m.id]; if(a && !/\u2026\s*$/.test(a)) return shortProse(a);
-var s=shortCaption(m.caption||"").replace(/\s+/g," ").trim();
+var s=shortCaption(m.caption||"Caption not recorded").replace(/\s+/g," ").trim();
 var b=(typeof mediaBadge==="function")? mediaBadge(m) : "";
 if(b && s.toLowerCase().indexOf(b.toLowerCase())!==0) s=b+": "+s;
 if(s.length>140){ s=s.slice(0,139); var i=s.lastIndexOf(" "); if(i>60) s=s.slice(0,i); s=s.replace(/[,;:]+$/,"")+"\u2026"; }
@@ -758,9 +758,12 @@ s=prefix+head+tail;
 var lead=s.match(/^([A-ZÀ-Þ][\wÀ-ÿ'’-]+), ([A-ZÀ-Þ][a-zà-ÿ]+), /);
 if(lead) s=shortOneName(lead[1]+", "+lead[2])+", "+s.slice(lead[0].length);
 }
-/* Round 50+51: a generic contributor credit is attribution in name
-only — label it incomplete until the author is backfilled from the
-source file page; never present it as a full credit. */
+/* v306 imagery audit: "Wikimedia Commons contributor <name>" DOES
+name the author (L joo, Madaki, Mgiganteus1, Doron, Kowloonese) —
+show the name plainly. Only a truly unnamed contributor credit is
+labelled incomplete; "Unknown author" on a public-domain plate is
+a recorded statement, not a gap. */
+s=s.replace(/^Wikimedia Commons contributor (?=[A-Za-z0-9])/,"");
 if(/^Wikimedia Commons contributor\b/.test(s)) s+=" (author name not captured — credit incomplete, see source page)";
 return s;
 }
@@ -809,7 +812,8 @@ return !!(m && m.hero_eligible && x.credit && x.licence_code && x.source_url
 /* Round 50+51: generic contributor credits labelled incomplete at render. */
 function creditLabel(m){
 var c=(mediaMeta(m).credit||"").replace(/\s+,/g,",").replace(/\s*\((?:CC0|CC [^)]*|Public domain|Open Access[^)]*)\)\s*$/,"");/*data-r61-licence-once*/
-if(/^(Wikimedia Commons contributor|Wikimedia Commons\b|Unknown\b|via\b)/.test(c)) c+=" (author name not captured — credit incomplete, see source page)";
+c=c.replace(/^Wikimedia Commons contributor (?=[A-Za-z0-9])/,"");
+if(/^(Wikimedia Commons contributor|Wikimedia Commons\b|via\b)/.test(c)) c+=" (author name not captured — credit incomplete, see source page)";
 return c;
 }
 function badge(cls){ if(!cls) return ""; return '<span class="badge b-'+esc(cls)+'">'+esc(CLASS_LABEL[cls]||cls)+'</span>'; }
@@ -1434,14 +1438,36 @@ publishing a false 0 on the hero tile. the library-views section additionally re
 the tile from the loaded claim objects once the library is complete. */
 if(!totalClaims && typeof ATLAS!=="undefined" && ATLAS.counts && ATLAS.counts.claims) totalClaims=ATLAS.counts.claims;
 var totalMedia = RECORDS.reduce(function(a,r){ return a+(r.media||[]).filter(function(m){return m.licence_status==="recorded";}).length; },0);
+/* v309 boot split: media objects arrive lazily in atlas-core-detail.json
+after first paint, so at boot r.media is empty and the sum above reads 0.
+Fall back to the core stub media_count sum (parity-asserted against the
+counts block), exactly as claims/sources do; recountMediaTotals below
+replaces it with the merged-media count once the detail shard lands. */
+if(!totalMedia) totalMedia = RECORDS.reduce(function(a,r){ return a+(r.media_count||0); },0)
+|| (typeof ATLAS!=="undefined" && ATLAS.counts && ATLAS.counts.media) || 0;
 /* Round 50+51: shown-media truth computed live — counted media minus the
 suppressed same/wrong pictures and the culturally withheld plate.
 Never hardcoded; every surface below reads this one computation. */
 function shownMediaStats(){
 var shown=0, recs=0, suppressed=0, withheld=0, noMedia=0;
+if(!RECORDS.some(function(r){ return (r.media||[]).length; })){
+/* Pre-merge (v309): derive from stub media_count so no surface prints a
+false 0; the post-merge recount recomputes from the media objects. */
+var stubTotal=0, withheldRecs=0;
+RECORDS.forEach(function(r){
+stubTotal+=(r.media_count||0);
+if(!(r.media_count||0)) noMedia++;
+else if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]){ withheld+=(r.media_count||0); withheldRecs++; }
+else recs++;
+});
+suppressed=Object.keys(PICTURE_SUPPRESS).length;
+shown=stubTotal-suppressed-withheld;
+return {shown:shown, records:recs, suppressed:suppressed, withheld:withheld,
+noMedia:noMedia, notShown:RECORDS.length-recs-noMedia, noShown:RECORDS.length-recs};
+}
 RECORDS.forEach(function(r){
 var n=0;
-if(!(r.media||[]).length) noMedia++; /* honest blank plate — La Tène among them */
+if(!(r.media||[]).length) noMedia++; /* photoless honest plate: Menkauhor, Sesheshet, Merikare */
 (r.media||[]).forEach(function(m){
 if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]){ withheld++; return; }
 if(PICTURE_SUPPRESS[m.id]){ suppressed++; return; }
@@ -1454,12 +1480,43 @@ shown-plate records + no-counted-media records + counted-but-not-shown. */
 return {shown:shown, records:recs, suppressed:suppressed, withheld:withheld,
 noMedia:noMedia, notShown:RECORDS.length-recs-noMedia, noShown:RECORDS.length-recs};
 }
+/* v307: one reconciled media line for every count surface —
+counted = shown + suppressed + withheld, and shown records +
+photoless honest plates + withheld record = all records. */
+function reconciledMediaText(){
+var s=shownMediaStats(), f=function(x){ return x.toLocaleString("en-GB"); };
+return f(totalMedia)+" counted media ("+f(s.shown)+" shown on "+f(s.records)+
+" records; "+f(s.noMedia)+" photoless honest plates; Madjedbebe withheld)";
+}
 var __shownStats = shownMediaStats();
 /* Sources/relationships files can still be in flight at first paint;
 the pack counts block (parity-asserted at boot) keeps the tiles
 truthful until refillClaimsTotals recounts the completed library. */
 var totalSources = Math.max(Object.keys(SOURCES).length,(typeof ATLAS!=="undefined" && ATLAS.counts && ATLAS.counts.sources)||0);
 var totalRels = Math.max(RELS.length,(typeof ATLAS!=="undefined" && ATLAS.counts && ATLAS.counts.relationships)||0);
+/* v309: once atlas-core-detail.json merges media_min into the stubs,
+recount counted/shown media from the merged media objects themselves and
+repaint every surface that printed the pre-merge stub derivation — hero
+tile, footer pack line, Charter crest and the featured-deck count note. */
+function recountMediaTotals(){
+var live=RECORDS.reduce(function(a,r){ return a+(r.media||[]).filter(function(m){return m.licence_status==="recorded";}).length; },0);
+if(!live) return;
+totalMedia=live;
+__shownStats=shownMediaStats();
+var f=function(x){ return x.toLocaleString("en-GB"); };
+var tile=document.querySelector('[data-stat="photos"]');
+if(tile){
+var b=tile.querySelector("b"); if(b) b.textContent=f(totalMedia);
+var tap=tile.querySelector(".tap"); if(tap) tap.textContent=f(__shownStats.shown)+" shown on "+f(__shownStats.records)+" records · tap for gallery";
+tile.setAttribute("aria-label","Counted media, "+f(__shownStats.shown)+" shown on "+f(__shownStats.records)+" records — open the Plate Room");
+}
+var line=RECORDS.length+" records · "+f(totalClaims)+" claims · "+f(totalSources)+" sources · "+f(totalRels)+" relationships · "+reconciledMediaText();
+var cc=document.getElementById("charter-counts"); if(cc) cc.textContent=line;
+var fp=document.getElementById("foot-pack");
+if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line;
+var note=document.querySelector(".hcar-count-note");
+if(note) note.innerHTML="<b>Featured photographs</b> from across the Atlas, including the Unresolved. Photographs, not records — the full Atlas holds "+f(RECORDS.length)+" records and "+f(totalMedia)+" counted media, of which "+f(__shownStats.shown)+" are shown on "+f(__shownStats.records)+" record pages, each picture once; "+f(__shownStats.suppressed)+" counted entries are second copies or wrong-object pictures that are never displayed, and "+f(__shownStats.withheld)+" regional-context picture is withheld and never displayed (its caption states the shelter itself is not pictured). This deck shows the same shown set — no repeats.";
+}
 document.getElementById("hero-stats").innerHTML =
 '<button class="stat" data-stat="records" aria-label="Records — open Explore"><b>'+RECORDS.length.toLocaleString("en-GB")+'</b><span>Records</span><span class="go" aria-hidden="true">›</span><span class="tap">Tap to explore all records</span></button>'
 +'<button class="stat" data-stat="claims" aria-label="Classified claims — open the Claims Browser"><b>'+totalClaims.toLocaleString("en-GB")+'</b><span>Classified claims</span><span class="go" aria-hidden="true">›</span><span class="tap">Tap to browse every claim</span></button>'
@@ -1474,9 +1531,9 @@ defect, so both are filled from the same live totals as the hero. */
 /* legB 26Dec2026: use core-count-backed totals (as hero does) — raw
 SOURCES/RELS are empty until lazy shards land and printed
 "0 sources · 0 relationships" in Charter crest + footer. */
-var line=RECORDS.length+" records · "+totalClaims.toLocaleString("en-GB")+" claims · "+totalSources.toLocaleString("en-GB")+" sources · "+totalRels.toLocaleString("en-GB")+" relationships · "+totalMedia.toLocaleString("en-GB")+" media";
+var line=RECORDS.length+" records · "+totalClaims.toLocaleString("en-GB")+" claims · "+totalSources.toLocaleString("en-GB")+" sources · "+totalRels.toLocaleString("en-GB")+" relationships · "+reconciledMediaText();
 var fp=document.getElementById("foot-pack");
-if(fp) fp.textContent=line.replace(" · "+totalMedia.toLocaleString("en-GB")+" media"," · "+totalMedia.toLocaleString("en-GB")+" counted media ("+shownMediaStats().shown.toLocaleString("en-GB")+" shown on records)"); /* version prefix is written from PACK_HISTORY[0] — the single source for the footer pack line */
+if(fp) fp.textContent=line; /* version prefix is written from PACK_HISTORY[0] — the single source for the footer pack line */
 var cc=document.getElementById("charter-counts");
 if(cc) cc.textContent=line;
 var ca=document.getElementById("charter-attest");
@@ -2004,13 +2061,60 @@ else { state.q=(state.q? state.q+" " : "")+"has:media"; syncQueryInput(); }
 savePrefs(); renderCards();
 });
 });
+/* v307 findability: search aliases for thin/accented records whose
+alternate_names are empty in the pack, plus mythology figures who live
+in Texts rather than as records. Aliases are search-only — they never
+change a record title, claim or count. foldText accent-folds both sides,
+so Chichén Itzá / Chichen Itza, La Tène / La Tene and Hisarlık /
+Hisarlik all resolve the same way. */
+var SEARCH_ALIASES={"amarna-letters":"EA 356 VAT 348 Adapa","phaistos-disc":"Festos disc Festos disk Phaestos disk","code-of-hammurabi":"Hammurapi Hammurabi laws","mohenjo-daro":"Mohenjodaro Mohenjo Daro",
+"chichen-itza":"Chichen Itza Chichén Itzá El Castillo Kukulkan Yucatan Maya",
+"la-tene":"La Tene La Tène Latenium Laténium Neuchatel carnyx Celtic Iron Age",
+"troy-hisarlik":"Hisarlik Hisarlık Troy Ilios Ilion Troia",
+"madjedbebe-rock-shelter":"Madjedbebe Malakunanja Arnhem Land Mirarr Sahul",
+"jebel-irhoud-contemporary-singa-calvarium-sudan":"Singa skull calvarium Blue Nile Sudan",
+"pyramid-of-menkauhor":"Menkauhor Headless Pyramid Lepsius XXIX Saqqara",
+"pyramid-of-sesheshet":"Sesheshet Shesheshet queen pyramid Saqqara",
+"pyramid-of-merikare":"Merikare Merykare Merykara Wadj-sut Saqqara",
+"atrahasis-epic":"Atrahasis Atra-hasis flood epic SB I SB II K6235 K.6235"
+};
+function searchAliasText(r){ return (r&&SEARCH_ALIASES[r.id])||""; }
+/* Mythology figures: no record of that name — the figure is read in
+Texts (Prometheus Bound, Hesiod, Apollodorus and the Greek-mythology
+shelf). The top-search bridge names that destination instead of
+leaving a bare zero or a claim-mention to mislead. */
+var MYTH_FIGURES={
+"prometheus":"Aeschylus, Prometheus Bound · Hesiod · Apollodorus",
+"heracles":"Apollodorus · Hesiod · Greek drama","hercules":"Apollodorus · Hesiod · Greek drama (as Heracles)",
+"odysseus":"Homer, Odyssey · Apollodorus","ulysses":"Homer, Odyssey · Apollodorus (as Odysseus)",
+"achilles":"Homer, Iliad · Apollodorus","jason":"Apollonius, Argonautica · Apollodorus",
+"medea":"Euripides, Medea · Apollonius, Argonautica","oedipus":"Sophocles, Oedipus the King · Apollodorus",
+"antigone":"Sophocles, Antigone","theseus":"Apollodorus · Greek drama","perseus":"Apollodorus · Hesiod",
+"orpheus":"Apollodorus · Greek mythology shelf","icarus":"Apollodorus · Greek mythology shelf",
+"daedalus":"Apollodorus · Greek mythology shelf","minotaur":"Apollodorus · Greek mythology shelf",
+"zeus":"Hesiod, Theogony · Apollodorus · Homer","athena":"Homer · Hesiod · Apollodorus",
+"apollo":"Homeric Hymns · Apollodorus","dionysus":"Euripides, Bacchae · Homeric Hymns",
+"poseidon":"Homer · Hesiod · Apollodorus","hades":"Homer · Hesiod · Apollodorus",
+"demeter":"Homeric Hymns · Hesiod","persephone":"Homeric Hymns · Apollodorus",
+"deucalion":"Apollodorus, The Library","pyrrha":"Apollodorus, The Library",
+"isis":"Egyptian Book of the Dead · Egyptian texts","osiris":"Egyptian Book of the Dead · Egyptian texts",
+"horus":"Egyptian Book of the Dead · Egyptian texts","anubis":"Egyptian Book of the Dead · Egyptian texts"
+};
+function mythFigureFor(q){
+var f=foldText(q||"").replace(/[^a-z0-9]+/g," ").trim();
+if(!f) return null;
+if(MYTH_FIGURES[f]) return {name:f,note:MYTH_FIGURES[f]};
+var first=f.split(" ")[0];
+if(MYTH_FIGURES[first] && f.length-first.length<=12) return {name:first,note:MYTH_FIGURES[first]};
+return null;
+}
 function recText(r){
 /* I19 perf: the folded searchable text is a pure function of the record's
 Atlas data (AI-audited, not peer-reviewed), which never changes after the pack unpacks — compute it
 once per record and reuse it on every keystroke, instead of rebuilding
 and re-folding ~220 record texts (claims included) per render. */
 if(r.__rt) return r.__rt;
-var t=(r.title+" "+r.summary+" "+(r.alternate_names||[]).join(" ")+" "+(r.materials||[]).join(" ")+" "+(r.place?(r.place.place_name||"")+" "+(r.place.modern_country||""):"")+" "+(r.dating?r.dating.display_label:"")).toLowerCase();
+var t=(r.title+" "+r.summary+" "+(r.alternate_names||[]).join(" ")+" "+searchAliasText(r)+" "+(r.materials||[]).join(" ")+" "+(r.place?(r.place.place_name||"")+" "+(r.place.modern_country||""):"")+" "+(r.dating?r.dating.display_label:"")).toLowerCase();
 /* Clunky/slow: claims may not be loaded yet (shards are on-demand).
 Never cache a claim-less text as final, and never trigger shard
 downloads just to search record names — that is instant from core. */
@@ -2116,6 +2220,13 @@ function renderClaimHits(){
 var box=document.getElementById("claim-hits");
 var q=foldText(parseQuery((state.q||"").trim().toLowerCase()).text);
 if(q.length<3){ box.hidden=true; box.innerHTML=""; return; }
+if(window.__atlasTextMode && window.__atlasGate && !window.__atlasGate.allReady() && !window.__atlasClaimSearchConfirmed){
+box.hidden=false;
+box.innerHTML='<h3>Matching claims</h3><p class="detail-meta">Lightweight text mode: record matches above are ready now. Searching every claim downloads the full claim library. <button type="button" id="claim-search-full">Search every claim anyway</button></p>';
+var bf=document.getElementById("claim-search-full");
+if(bf) bf.addEventListener("click",function(){ window.__atlasClaimSearchConfirmed=true; renderClaimHits(); });
+return;
+}
 if(window.__atlasGate && !window.__atlasGate.allReady()){
 /* Record results above are already instant from the core index.
 Claim-level hits need the collection shards: load them because
@@ -2294,6 +2405,7 @@ return '<span class="match-snip"><small>Matched in '+label+(window.__partialWord
 }
 var alt=(r.alternate_names||[]).filter(function(n){ return wordHit(foldText(n),q); })[0];
 if(alt) return snip(alt,"alternate name");
+if(searchAliasText(r) && wordHit(foldText(searchAliasText(r)),q)) return snip(searchAliasText(r),"search alias");
 if(r.place && wordHit(foldText((r.place.place_name||"")+" "+(r.place.modern_country||"")),q))
 return snip((r.place.place_name||"")+", "+(r.place.modern_country||""),"place");
 var sm=snip(r.summary||"","summary"); if(sm) return sm;
@@ -2396,7 +2508,7 @@ above remains the tie-break (Array.sort is stable). */
 if(pq.text){
 var qToks=pq.text.split(/\s+/).filter(function(t){ return t.length>1; });
 var relScore=function(r){
-var title=r.__ftitle||(r.__ftitle=foldText(r.title)), alt=r.__falt||(r.__falt=foldText((r.alternate_names||[]).join(" ")));
+var title=r.__ftitle||(r.__ftitle=foldText(r.title)), alt=r.__falt||(r.__falt=foldText((r.alternate_names||[]).join(" ")+" "+searchAliasText(r)));
 var head=r.__fhead||(r.__fhead=foldText(r.summary+" "+(r.place?(r.place.place_name||"")+" "+(r.place.modern_country||""):"")));
 var s=0;
 if(title.indexOf(pq.text)===0) s+=200; else if(title.indexOf(pq.text)>-1) s+=120;
@@ -2432,7 +2544,8 @@ if(_bridge){
 var _rawQ=window._qd||(state.q||"").trim();
 if(_rawQ){
 _bridge.hidden=false;
-_bridge.innerHTML='<button type="button" class="texts-bridge-btn" id="texts-bridge-btn"'+(window.__partialWordFallback?' data-ruth-bridge-first="1"':'')+'>'+(window.__partialWordFallback? 'No record named \u201C'+esc(_rawQ)+'\u201D — search the Texts library for \u201C'+esc(_rawQ)+'\u201D \u2192<span>Full texts and editions live there, separate from the '+RECORDS.length+' records.</span>' : 'In the Texts library: search \u201C'+esc(_rawQ)+'\u201D \u2192<span>Full texts, translations and editions — separate from the '+RECORDS.length+' records below.</span>')+'</button>';
+var _myth=(typeof mythFigureFor==="function")? mythFigureFor(_rawQ) : null;
+_bridge.innerHTML='<button type="button" class="texts-bridge-btn" id="texts-bridge-btn"'+(window.__partialWordFallback?' data-ruth-bridge-first="1"':'')+(_myth?' data-myth-figure="'+esc(_myth.name)+'"':'')+'>'+(_myth? esc(_rawQ)+' is a mythology figure, read in Texts \u2192<span>'+esc(_myth.note)+' — full texts there, separate from the '+RECORDS.length+' records below.</span>' : window.__partialWordFallback? 'No record named \u201C'+esc(_rawQ)+'\u201D — search the Texts library for \u201C'+esc(_rawQ)+'\u201D \u2192<span>Full texts and editions live there, separate from the '+RECORDS.length+' records.</span>' : 'In the Texts library: search \u201C'+esc(_rawQ)+'\u201D \u2192<span>Full texts, translations and editions — separate from the '+RECORDS.length+' records below.</span>')+'</button>';
 var _bb=document.getElementById("texts-bridge-btn");
 if(_bb) _bb.addEventListener("click",function(){
 show("lab"); if(window.__loadLab) window.__loadLab();
@@ -2632,13 +2745,13 @@ function scopeNotesHtml(r){
 var notes=r && r.scope_notes;
 if(!notes || !notes.length) return "";
 var h='<div class="claim-group scope-notes" data-scope-notes="'+esc(r.id)+'"><h3>Scope notes (non-graded)</h3><p>Programme scope rules recorded here are not graded historical claims and carry no evidence classification.</p>';
-notes.forEach(function(n){ h+='<article class="claim"><p class="stmt">'+esc(shortProse(n.text||""))+'</p>'+(n.note?'<p class="rat">'+esc(shortProse(n.note))+'</p>':"")+'</article>'; });
+(Array.isArray(notes)?notes:[]).forEach(function(n){ h+='<article class="claim"><p class="stmt">'+esc(shortProse(n.text||""))+'</p>'+(n.note?'<p class="rat">'+esc(shortProse(n.note))+'</p>':"")+'</article>'; });
 return h+'</div>';
 }
 function groupClaims(r,type){ return r.claims.filter(function(c){return c.claim_type===type;}).sort(function(a,b){return a.display_order-b.display_order;}); }
 function datingCard(d){
 return '<article class="claim" id="claim-'+esc(d.id)+'" data-claim="'+esc(d.id)+'"><span class="grade-pair-label">Claim:</span> '+badge(d.evidence_classification)+'<p class="stmt">'+esc(cmpLabel(d.display_label))+'</p>'
-+'<p class="rat">Range: '+fmtYear(d.start_year)+' – '+fmtYear(d.end_year)+(d.is_circa?" · circa":"")+' · Precision: '+esc(d.date_precision)+'</p>'
++'<p class="rat">Range: '+fmtYear(d.start_year)+' – '+fmtYear(d.end_year)+(d.is_circa===1?" · circa":"")+' · Precision: '+esc(d.date_precision||'not recorded')+'</p>'
 +'<p class="rat">Method: '+esc(shortProse(d.dating_method))+'</p>'
 +'<p class="rat">Dated-material relation: not recorded'+(d.span_basis? ' \u00b7 Span basis: '+esc(String(d.span_basis).replace(/_/g," ")) : "")+(d.timeline_exclude? ' \u00b7 Excluded from the timeline (host rock — no artefact date exists)' : "")+'</p>'
 +'<div class="src-links"><button class="src-link" data-src="'+esc(d.source_id)+'">Source: '+esc(srcLabel(d.source_id))+'</button></div></article>';
@@ -4027,7 +4140,7 @@ No offscreen world bitmap exists any more; worldBmp / lgmBmp stay null
 and the teardown guards below simply skip them. */
 function buildWorldBitmap(){ return null; }
 /* Clusters: screen-space buckets, radius 24px <1.4, 26px <2.2, 18px <4, dissolved >=4. */
-function clusterRadiusPx(){ return cam.s<1.4?24:(cam.s<2.2?26:(cam.s<4?18:0)); }
+function clusterRadiusPx(){ return cam.s<2.2?Math.max(10,Math.min(14,9*ppd())):(cam.s<4?18:0); }
 function clusterDissolveZoom(){ return 4.0; }
 /* Allocation fix (v4.14.0 capture A2): every per-draw structure in
 the map paint pass is pooled and rewritten in place — cluster
@@ -5156,9 +5269,10 @@ q=foldText(q).trim(); if(q.length<2) return [];
 var hits=[];
 RECORDS.forEach(function(r){
 var title=foldText(r.title);
-var hay=title+" "+foldText((r.place&&r.place.place_name)||"")+" "+foldText((r.place&&r.place.modern_country)||"")+" "+foldText(COLL_LABEL[r.collection]||r.collection);
+var alt=foldText((r.alternate_names||[]).join(" ")+" "+searchAliasText(r));
+var hay=title+" "+alt+" "+foldText((r.place&&r.place.place_name)||"")+" "+foldText((r.place&&r.place.modern_country)||"")+" "+foldText(COLL_LABEL[r.collection]||r.collection);
 if(!searchTextMatch(hay,q)) return;
-var rank=title.indexOf(q)===0?0:(title.indexOf(q)>-1?1:2);
+var rank=title.indexOf(q)===0?0:(title.indexOf(q)>-1?1:(alt.indexOf(q)>-1?2:3));
 hits.push({r:r,rank:rank});
 });
 hits.sort(function(a,b){ return a.rank-b.rank || (a.r.title<b.r.title?-1:1); });
@@ -5603,7 +5717,7 @@ if(t3) t3.style.visibility="hidden";
 };
 window.__atlasMapSize=function(){ var el=document.getElementById("map"); return el? {x:el.clientWidth,y:el.clientHeight} : {x:0,y:0}; };
 
-var fsSizeTimer=null, fsNativeSeen=false, fsExpandedEl=null, fsExpandedKind=null,
+var fsSizeTimer=null, fsNativeSeen=false, fsNativeCalls=0, fsExpandedEl=null, fsExpandedKind=null,
 fsLastGoodView=null, fsWatchdogTimers=[], fsEnterToken=0, fsPushed=false,
 fsSuppressPop=0, fsRecovering=false;
 function fsExitBtn(kind){ return document.getElementById(kind==="inspector"? "lb-exit" : "mz-exit"); }
@@ -5731,16 +5845,16 @@ if(typeof showToast==="function")
 showToast("That expanded view didn't paint, so you're back where you were.");
 }
 function fsNativeAllowed(){
-/* Round 3 (the editor's video, 15 Dec 2026): native fullscreen is removed
-entirely, on every surface: phone, tablet and desktop. Round 1
-let it through in a top-level WebView and the surface froze and
-blacked; round 2 gated it to desktop-class pointers, but a
-sandboxed desktop frame can black the same way, and the in-app
-expanded view already fills the viewport. The native API is
-never called: the CSS-expanded view IS fullscreen here. This
-stub stays so state probes keep reporting nativeAllowed:false
-honestly. */
-return false;
+/* v305: native Fullscreen API only at top level (e.g. GitHub Pages),
+where it is reliable. Inside the Muse iframe/WebView it froze and
+blacked the surface (Dec 2026 rounds), so there the CSS-expanded
+immersive view IS fullscreen and the native API is never called.
+The expanded view is painted first either way, so a refused or
+failed native request still leaves a working fullscreen. */
+try{
+return window.self===window.top && !!document.fullscreenEnabled
+&& !!(document.documentElement && document.documentElement.requestFullscreen);
+}catch(e){ return false; }
 }
 function enterExpanded(kind,el){
 if(!el) return;
@@ -5758,6 +5872,13 @@ var p=el.querySelector("#lb-plaque"); if(p) p.hidden=true;
 fsBtnState(true);
 fsRepaintAllCanvases();
 fsArmWatchdog(token);
+if(kind==="inspector" && fsNativeAllowed() && !document.fullscreenElement){
+try{
+fsNativeCalls++;
+var _fsp=el.requestFullscreen();
+if(_fsp && _fsp.catch) _fsp.catch(function(){ /* immersive fallback already painted */ });
+}catch(e){ /* immersive fallback already painted */ }
+}
 /* Back must leave the expanded view on a phone too: push a history
 entry on every surface (same URL, so no hash routing fires). If
 a sandboxed frame refuses the write, the Exit pill and Escape
@@ -5769,6 +5890,9 @@ try{ history.pushState({haaExpanded:kind},""); fsPushed=true; }catch(e){}
 function exitExpanded(opts){
 opts=opts||{};
 var el=fsExpandedEl, kind=fsExpandedKind, last=fsLastGoodView;
+if(document.fullscreenElement && document.exitFullscreen){
+try{ var _fx=document.exitFullscreen(); if(_fx && _fx.catch) _fx.catch(function(){}); }catch(e){}
+}
 fsEnterToken++; fsClearWatchdog();
 fsExpandedEl=null; fsExpandedKind=null;
 if(el){
@@ -5827,14 +5951,20 @@ document.addEventListener("click",function(ev){
 var t=ev.target && ev.target.closest? ev.target.closest("#mz-exit,#lb-exit") : null;
 if(t){ ev.preventDefault(); exitExpanded(); }
 });
+document.addEventListener("fullscreenchange",function(){
+if(document.fullscreenElement){ fsNativeSeen=true; fsRepaintAllCanvases(); return; }
+/* Native fullscreen left from outside (Esc / system gesture):
+leave the expanded view too, so the two never disagree. */
+if(fsNativeSeen && fsExpandedKind==="inspector"){ fsNativeSeen=false; exitExpanded(); }
+});
 }
 window.__ATLAS_EXPANDED__={
 state:function(){
 return {kind:fsExpandedKind, expanded:!!fsExpandedEl,
 painted:fsExpandedEl? fsExpandedPainted() : null,
 exitReachable:fsExpandedKind? fsExitReachable(fsExpandedKind) : null,
-native:false,
-nativeFullscreenCalls:0,
+native:!!document.fullscreenElement,
+nativeFullscreenCalls:fsNativeCalls,
 nativeAllowed:fsNativeAllowed()};
 },
 exit:function(){ exitExpanded(); }
@@ -6517,6 +6647,7 @@ box.innerHTML=thinTicks(anchors.filter(function(a){ return a[0]>=sc.min && a[0]<
 var p=tlPosFromYear(a[0])*100;
 return '<span style="left:'+Math.max(3,Math.min(97,p))+'%">'+a[1]+'</span>'; }).join("");
 }
+function tlJumpToYear(y){var scales=[["holocene",-10000,500],["pleistocene",-3000000,-10000],["full",-7000000,2026]];for(var i=0;i<scales.length;i++){if(y>=scales[i][1]&&y<=scales[i][2]){tlScale=scales[i][0];document.querySelectorAll('[data-tl-scale],[data-tlscale]').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.tlScale||b.dataset.tlscale)===scales[i][0]));});break;}}try{renderTimeline();}catch(e){}try{renderTlPreview();}catch(e){}return tlPosFromYear(y);}
 function tlPosFromYear(y){
 var sc=SCALES[tlScale], MIN=sc.min, MAX=sc.max;
 var tmax=Math.sign(MAX-MIN)*Math.pow(Math.abs(MAX-MIN),0.42);
@@ -6526,7 +6657,7 @@ return Math.max(0,Math.min(1,t/tmax));
 }
 document.querySelectorAll("[data-tlera]").forEach(function(b){ b.addEventListener("click",function(){
 var rng=document.getElementById("tl-range"); if(!rng) return;
-rng.value=Math.round(tlPosFromYear(parseInt(b.getAttribute("data-tlera"),10))*1000);
+rng.value=Math.round(tlJumpToYear(parseInt(b.getAttribute("data-tlera"),10))*1000);
 renderTlPreview();
 var pv=document.getElementById("tl-preview"); if(pv) pv.scrollIntoView({block:"nearest",behavior:REDUCED_MOTION?"auto":"smooth"});
 }); });
@@ -6613,7 +6744,7 @@ if(e<MIN||s>MAX) return;
 var l=x(s), w=Math.max(1.2,x(e)-l);
 /* C6-3: circa / range datings get faded hatched whisker tails, so an approximate range never reads as exact years */
 var whisk="";
-if(d.is_circa || d.date_precision==="range" || d.date_precision==="circa"){
+if(d.is_circa===1 || d.date_precision==="circa"){
 var ext=Math.max(1.4,w*0.16), wl=Math.max(0,l-ext), wr=Math.min(100,l+w+ext);
 whisk='<span class="tl-whisker" style="left:'+wl+'%;width:'+(wr-wl)+'%"></span>';
 }
@@ -7651,7 +7782,7 @@ b.style.display=(gMode==="ego")?"":"none"; });
 function gSearchRecords(q){
 q=foldText(q);
 return RECORDS.filter(function(r){
-return searchTextMatch(foldText(r.title+" "+(r.alternate_names||[]).join(" ")),q);
+return searchTextMatch(foldText(r.title+" "+(r.alternate_names||[]).join(" ")+" "+searchAliasText(r)),q);
 }).sort(function(a,b){
 var ea=foldText(a.title).indexOf(q)===0?0:1, eb=foldText(b.title).indexOf(q)===0?0:1;
 return ea-eb || (gDeg[b.id]||0)-(gDeg[a.id]||0) || a.title.localeCompare(b.title);
@@ -8250,7 +8381,7 @@ alphabet (foldText), so "Ötzi" and "Otzi" ask the same question. */
 folded into the title side of the index (Cheops → Great Pyramid of Khufu,
 Kanesh → Kultepe-Kanesh, Toumai → Sahelanthropus, Khipu → Quipu). Answers
 remain verbatim claim statements only. */
-function buildClaimIndex(){ if(CLAIM_INDEX.length) return; RECORDS.forEach(function(r){ var ti=foldText(r.title+" "+(r.alternate_names||[]).join(" ")); r.claims.forEach(function(c){ CLAIM_INDEX.push({r:r,c:c,st:foldText(c.statement),ti:ti}); }); }); }
+function buildClaimIndex(){ if(CLAIM_INDEX.length) return; RECORDS.forEach(function(r){ var ti=foldText(r.title+" "+(r.alternate_names||[]).join(" ")+" "+searchAliasText(r)); r.claims.forEach(function(c){ CLAIM_INDEX.push({r:r,c:c,st:foldText(c.statement),ti:ti}); }); }); }
 function ask(){
 var q=foldText(document.getElementById("ask-q").value.trim());
 var out=document.getElementById("ask-out");
@@ -8368,7 +8499,7 @@ __packHistoryPromise = fetch("assets/data/atlas-pack-history.json?v="+window.__A
 .then(function(r){ if(!r.ok) throw new Error("pack history "+r.status); return r.json(); })
 .then(function(d){ PACK_HISTORY = d.history || [];
 var fp=document.getElementById("foot-pack");
-if(fp && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length+" records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims \u00b7 "+totalSources.toLocaleString("en-GB")+" sources \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships \u00b7 "+totalMedia.toLocaleString("en-GB")+" counted media ("+shownMediaStats().shown.toLocaleString("en-GB")+" shown on records)"; }
+if(fp && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length+" records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims \u00b7 "+totalSources.toLocaleString("en-GB")+" sources \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships \u00b7 "+reconciledMediaText(); }
 return PACK_HISTORY; })
 .catch(function(){ __packHistoryPromise=null; return PACK_HISTORY; });
 return __packHistoryPromise;
@@ -8377,7 +8508,7 @@ return __packHistoryPromise;
 /* Footer pack line is derived from PACK_HISTORY[0] so it can never drift
 from the Updates lead: the version shown in the footer is read from the
 current pack entry, and the counts are the same live totals as the hero. */
-(function(){ var fp=document.getElementById("foot-pack"); if(fp && typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length+" records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims \u00b7 "+totalSources.toLocaleString("en-GB")+" sources \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships \u00b7 "+totalMedia.toLocaleString("en-GB")+" counted media ("+shownMediaStats().shown.toLocaleString("en-GB")+" shown on records)"; /* integrator 26Dec2026: core-backed totals, raw SOURCES/RELS empty pre-interaction printed 0s, overwriting legB footer fix */ } })();
+(function(){ var fp=document.getElementById("foot-pack"); if(fp && typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length){ fp.textContent="Data pack v"+PACK_HISTORY[0].v+" \u00b7 "+RECORDS.length+" records \u00b7 "+totalClaims.toLocaleString("en-GB")+" claims \u00b7 "+totalSources.toLocaleString("en-GB")+" sources \u00b7 "+totalRels.toLocaleString("en-GB")+" relationships \u00b7 "+reconciledMediaText(); /* integrator 26Dec2026: core-backed totals, raw SOURCES/RELS empty pre-interaction printed 0s, overwriting legB footer fix */ } })();
 function renderUpdates(){
 if(!PACK_HISTORY.length){ loadPackHistory().then(function(){ if(currentView==="updates") renderUpdates(); }); }
 var dist={}; RECORDS.forEach(function(r){ var cd=r.claim_dist||{}; Object.keys(cd).forEach(function(k){ dist[k]=(dist[k]||0)+cd[k]; }); });
@@ -8387,9 +8518,12 @@ var bar=CLASSES.filter(function(c){return dist[c];}).map(function(c){return '<sp
 var legend=CLASSES.filter(function(c){return dist[c];}).map(function(c){return '<span>'+badge(c)+' '+dist[c]+'</span>';}).join("");
 var retr=null; Object.keys(SOURCES).forEach(function(k){ if(SOURCES[k].doi==="10.1002/arp.1932") retr=SOURCES[k]; });
 var html =
-(PACK_HISTORY[0]&&PACK_HISTORY[0].notes?'<p class="upd">'+esc(PACK_HISTORY[0].notes[0])+'</p>':'')
-+ '<p class="upd"><strong>What is new (29 December 2026 scout expansion):</strong> 31 major ancient places and cultures that were missing are now records — Tikal, Palenque, Chichén Itzá, Copán, Troy, Lalibela, Karnak, Luxor Temple, the Valleys of the Kings and Queens, Babylon, Eridu, Megiddo, Hadrian’s Wall, White Sands footprints, Star Carr, Hallstatt, La Tène, Cucuteni–Trypillia, Mehrgarh, Dholavira, Rakhigarhi, Yayoi, Yoshinogari, Kofun, Mozu-Furuichi, Ban Chiang, Dong Son, the Pyu cities, Prambanan and Kuk Swamp — each thin for now (1–6 graded claims, queued for expansion, never padded), 30 with an exact licence-recorded photograph and La Tène with an honest plate. The Adapa tablet EA 356 = VAT 348 is now photographed obverse and reverse (CC BY-SA 4.0): tablet gallery 36 of 50. Texts: 64 public-domain read-through items labelled scan-OCR provisional were added — I Ching, Zhuangzi XVIII–XXXIII, Bhagavata III–VII (VIII–XII still a labelled gap), Breasted II–IV, Elephantine, Cooke’s inscriptions, Codex Mendoza in 1625 English, Murashu subset only — of which 3 replaced catalogue-gap entries already counted, so reader items rose by 61 net, 10,789 → 10,850, now derived live in the Texts library, never independent works. Still limited: some editions and translations remain in copyright and are catalogue entries with links out, never copied or substituted.</p>'
-+ '<p class="upd"><strong>Current counts (derived live):</strong> '+RECORDS.length+' records · '+total+' claims · '+Object.keys(SOURCES).length+' sources · '+RELS.length+' relationships · counted media with shown/suppressed split in Coverage & quality; reader items derived in the Evidence Explorer (index entries + cuneiform-full items, never independent works). Established now rests on at least two distinct works; independence assessed on 0 claims.</p>'
+'<p class="upd"><strong>What is new (31 December 2026 wave-2 expansion, v309):</strong> 1677 records / 22066 claims / 6431 sources / 1785 relationships / 1207 media / reader 10,853. Deduped across research, specialist and unsolved lanes; placeholder places cleaned; background-only grades quarantined; Tall el-Hammam airburst recorded as retracted. Prototype, not published.</p>'
++'<p class="upd"><strong>What is new (31 December 2026 swarm expansion, v308):</strong> 273 new records integrated from the 50-lane swarm with independence-capped grades — of 436 Established claims proposed, only 29 survive the two-distinct-full-opened-works cap (27 in new records, 2 in enrichment of existing stubs); the rest are honestly capped at Strongly supported or Provisional. 57 enrichment claims deepen 20 existing stubs, 19 evidence-backed relationships were added, and 8 exact lawful Africa photographs were verified (2 figures held photoless, licence unconfirmed); every other new record carries a photoless honest plate rather than a substitute image. False Publisher Retraction Notice licences (21) and Britannica peer-reviewed labels (98) were corrected. Crash recovery now persists across reloads, lightweight text mode no longer downloads photographs or the full claim library unasked, and the Coverage Ledger in the Evidence Charter shows denominators and blanks. Counts: '+RECORDS.length+' records. AI-audited, not peer-reviewed.</p>'
++ '<p class="upd"><strong>What is new (31 December 2026 depth pass, v307):</strong> Atrahasis SB II now cross-references the exact K.6235 photograph already held for SB I — the same tablet carries SB I and SB II, captioned as a cross-reference under its CC BY-NC-SA licence, not counted as a new photograph (tablet gallery stays 36 distinct photographs of 50). Media counts reconciled on every surface: 1,192 counted media = 1,179 shown on 550 records + 12 suppressed + 1 withheld (Madjedbebe); the 3 photoless records (Menkauhor, Sesheshet, Merikare) keep honest plates. Top search now resolves accent-folded names with or without accents (Chichén Itzá, La Tène, Hisarlık) and mythology figures such as Prometheus, who are read in Texts. The v306 loupe is unchanged. No record, claim or source counts changed.</p>'
++ (PACK_HISTORY[0]&&PACK_HISTORY[0].notes?'<p class="upd">'+esc(PACK_HISTORY[0].notes[0])+'</p>':'')
++ '<p class="upd"><strong>What is new (29 December 2026 scout expansion):</strong> 31 major ancient places and cultures that were missing are now records — Tikal, Palenque, Chichén Itzá, Copán, Troy, Lalibela, Karnak, Luxor Temple, the Valleys of the Kings and Queens, Babylon, Eridu, Megiddo, Hadrian’s Wall, White Sands footprints, Star Carr, Hallstatt, La Tène, Cucuteni–Trypillia, Mehrgarh, Dholavira, Rakhigarhi, Yayoi, Yoshinogari, Kofun, Mozu-Furuichi, Ban Chiang, Dong Son, the Pyu cities, Prambanan and Kuk Swamp — each thin for now (1–6 graded claims, queued for expansion, never padded), 30 with an exact licence-recorded photograph and La Tène with an honest plate at the time (its exact carnyx photograph was added 30 December). The Adapa tablet EA 356 = VAT 348 is now photographed obverse and reverse (CC BY-SA 4.0): tablet gallery 36 of 50. Texts: 64 public-domain read-through items labelled scan-OCR provisional were added — I Ching, Zhuangzi XVIII–XXXIII, Bhagavata III–VII (VIII–XII still a labelled gap), Breasted II–IV, Elephantine, Cooke’s inscriptions, Codex Mendoza in 1625 English, Murashu subset only — of which 3 replaced catalogue-gap entries already counted, so reader items rose by 61 net, 10,789 → 10,850, now derived live in the Texts library, never independent works. Still limited: some editions and translations remain in copyright and are catalogue entries with links out, never copied or substituted.</p>'
++ '<p class="upd"><strong>Current counts (derived live):</strong> '+RECORDS.length+' records · '+total+' claims · '+Object.keys(SOURCES).length+' sources · '+RELS.length+' relationships · '+reconciledMediaText()+'; reader items derived in the Evidence Explorer (index entries + cuneiform-full items, never independent works). Established in swarm v308 claims rests on at least two distinct full-opened works assessed by lane48; older Established claims rest on at least two counted sources, independence not assessed.</p>'
 + '<details class="upd-earlier"><summary>Earlier changes</summary>'
 + PACK_HISTORY.map(function(e,i){
 var lines='';
@@ -8938,6 +9072,9 @@ weight. The browser lazy-loads just the near-viewport thumbnails.
 Photographs ship as separate image files in this build (v4.8.1),
 so mounting an image is just setting its file URL — there is no
 thumbnail pack to wait for. */
+if(window.__atlasTextMode){ window.__atlasImagesLive=false;
+if(typeof renderCards==="function") renderCards();
+if(window.__atlasPhase2Done) window.__atlasPhase2Done(); return; }
 window.__atlasImagesLive=true;
 if(typeof renderCards==="function") renderCards();
 /* Round 57: hero first paint shows the full deck + true counts —
@@ -9007,21 +9144,21 @@ Object.keys(tiles).forEach(function(k){
 var el=document.querySelector('[data-stat="'+k+'"] b');
 if(el) el.textContent=tiles[k].toLocaleString("en-GB");
 });
-var line=RECORDS.length+" records · "+n.toLocaleString("en-GB")+" claims · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources · "+RELS.length.toLocaleString("en-GB")+" relationships · "+totalMedia.toLocaleString("en-GB")+" media";
+var line=RECORDS.length+" records · "+n.toLocaleString("en-GB")+" claims · "+Object.keys(SOURCES).length.toLocaleString("en-GB")+" sources · "+RELS.length.toLocaleString("en-GB")+" relationships · "+reconciledMediaText();
 var cc=document.getElementById("charter-counts"); if(cc) cc.textContent=line;
 var fp=document.getElementById("foot-pack");
-if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line.replace(" · "+totalMedia.toLocaleString("en-GB")+" media"," · "+totalMedia.toLocaleString("en-GB")+" counted media ("+shownMediaStats().shown.toLocaleString("en-GB")+" shown on records)");
+if(fp) fp.textContent=(typeof PACK_HISTORY!=="undefined" && PACK_HISTORY.length? "Data pack v"+PACK_HISTORY[0].v+" · " : "")+line;
 }
 /* Runs when the data bootstrap's background completion finishes (the
 __atlasOnLibraryReady hook) — no extra fetching is triggered here; if
 the library somehow completed before this script evaluated, the refill
 runs immediately instead. */
-if(window.__atlasGate && window.__atlasGate.allReady()) refillClaimsTotals();
+if(window.__atlasGate && window.__atlasGate.allReady()){ try{ recountMediaTotals(); }catch(e){} refillClaimsTotals(); }
 else {
 var prevLibReady=window.__atlasOnLibraryReady;
-window.__atlasOnLibraryReady=function(){ if(prevLibReady){ try{ prevLibReady(); }catch(e){} } refillClaimsTotals();
+window.__atlasOnLibraryReady=function(){ if(prevLibReady){ try{ prevLibReady(); }catch(e){} } try{ recountMediaTotals(); }catch(e){} refillClaimsTotals();
 /* Round 57: detail-shard arrival must never leave stub rendering. */
-try{ if(currentView==="photos") renderPhotos(); }catch(e){}
+try{ if(currentView==="photos") renderPhotos(); }catch(e){}try{ renderCards(); }catch(e){}try{ renderTimeline(); }catch(e){}try{ renderTlPreview(); }catch(e){}
 try{ var hp=document.getElementById("hero-photo"); if(hp && hp.dataset.filled && !hp.dataset.deckFromFull){ delete hp.dataset.filled; window.__fillHeroPhoto(); } }catch(e){}
 try{ if(typeof lbState!=="undefined" && lbState.open) renderInspector(); }catch(e){}
 };
@@ -9199,7 +9336,7 @@ if(pgState.kind==="hero"){ if(!heroGradeReady(it.m)) return false; }
 else if(pgState.kind!=="all" && mediaKind(it.m)!==pgState.kind) return false;
 if(pgState.tier!=="all" && licenceTier(it.m)!==pgState.tier) return false;
 if(pgState.q){
-var _mx=mediaMeta(it.m); var hay=foldText(it.r.title+" "+_mx.caption+" "+_mx.credit+" "+_mx.licence_code+" "+(COLL_LABEL[it.r.collection]||it.r.collection));
+var _mx=mediaMeta(it.m); var hay=foldText(it.r.title+" "+(it.r.alternate_names||[]).join(" ")+" "+searchAliasText(it.r)+" "+_mx.caption+" "+_mx.credit+" "+_mx.licence_code+" "+(COLL_LABEL[it.r.collection]||it.r.collection));
 if(hay.indexOf(pgState.q)<0) return false;
 }
 return true;
@@ -9246,7 +9383,7 @@ return '<button class="pg-pill" data-pg-group="'+group+'" data-pg-value="'+esc(o
 }
 var wingOpts=[["all","All wings"]].concat(HERO_WINGS.map(function(w){ return [w,COLL_LABEL[w]||w]; }));
 var searched=pgState.q? all.filter(function(it){
-var _mx=mediaMeta(it.m); var hay=foldText(it.r.title+" "+_mx.caption+" "+_mx.credit+" "+_mx.licence_code+" "+(COLL_LABEL[it.r.collection]||it.r.collection));
+var _mx=mediaMeta(it.m); var hay=foldText(it.r.title+" "+(it.r.alternate_names||[]).join(" ")+" "+searchAliasText(it.r)+" "+_mx.caption+" "+_mx.credit+" "+_mx.licence_code+" "+(COLL_LABEL[it.r.collection]||it.r.collection));
 return hay.indexOf(pgState.q)>=0; }) : all;
 fbox.innerHTML=
 pillRow("Wing","wing",wingOpts,function(v){ return v==="all"? searched.length : searched.filter(function(it){ return it.r.collection===v; }).length; })
@@ -9267,7 +9404,7 @@ var pageItems=filtered.slice(startI,startI+perPage);
 var totalVisible=all.reduce(function(n,it){ return n+1+(it.shared? it.shared.length : 0); },0);
 var _ps=shownMediaStats(), _f=function(x){ return x.toLocaleString("en-GB"); };
 document.getElementById("pg-count").innerHTML=filtered.length
-? '<span data-r60-pg-count>Showing '+_f(startI+1)+"\u2013"+_f(startI+pageItems.length)+" of "+_f(filtered.length)+" shown plates</span><br><small>Atlas total: "+_f(totalMedia)+" counted media = "+_f(_ps.shown)+" shown + "+_f(_ps.suppressed)+" suppressed + "+_f(_ps.withheld)+" withheld \u00b7 records: "+_f(_ps.records)+" with a shown plate + "+_f(_ps.noMedia)+" with no counted media (honest blank plate, La T\u00e8ne among them) + "+_f(_ps.notShown)+" with counted media but no shown plate = "+_f(RECORDS.length)+" records ("+_f(_ps.noShown)+" with no shown plate in all)</small>"
+? '<span data-r60-pg-count>Showing '+_f(startI+1)+"\u2013"+_f(startI+pageItems.length)+" of "+_f(filtered.length)+" shown plates</span><br><small>Atlas total: "+_f(totalMedia)+" counted media = "+_f(_ps.shown)+" shown + "+_f(_ps.suppressed)+" suppressed + "+_f(_ps.withheld)+" withheld (Madjedbebe) \u00b7 records: "+_f(_ps.records)+" with a shown plate + "+_f(_ps.noMedia)+" photoless honest plates (Menkauhor, Sesheshet, Merikare) + "+_f(_ps.notShown)+" withheld (Madjedbebe) = "+_f(RECORDS.length)+" records</small>"
 : "<span data-r60-pg-count>No matching plates</span> \u00b7 "+_f(_ps.shown)+" shown on "+_f(_ps.records)+" records \u00b7 "+_f(totalMedia)+" counted media";
 var grid=document.getElementById("pg-grid");
 if(!filtered.length){
@@ -9310,9 +9447,16 @@ var lbState={open:false,idx:0,returnFocus:null};
 var imgInsp={items:[],idx:0,mediaId:null,scale:1,tx:0,ty:0,maxScale:2,fitW:0,fitH:0,aspect:4/3,
 loupe:false,info:true,hiresStatus:"idle",hiresUrl:null,hiresW:0,hiresH:0,
 bundledW:0,bundledH:0,bundledFailed:false,token:0,pointers:{},pinch:null,drag:null,lastTap:null,
+hiresWidth:0,hiresTryAt:0,loupePoint:null,loupePower:4,crispScale:1,maxBasis:null,
+hiresKind:null,hiresProgress:null,hiresAbort:null,hiresObjectUrl:null,loupeRaf:0,
 vel:{x:0,y:0},inertiaId:null};
 /* Transform convention (FC-PINCH-CENTRE-SNAP): tx/ty = image centre offset from viewport centre. */
-function hiResUrlFor(m){
+function hiResUrlFor(m,width){
+/* v306: width "original" (or 0) asks Wikimedia for the ORIGINAL
+full-resolution file — no 3200px cap. A numeric width asks for that
+rendition (thumbnail fallbacks and non-raster originals). */
+var original=(width==="original"||width===0);
+if(!original) width=width||1920;
 /* Hi-res filename derivation (FC-HD-STALE-BITMAP): from file_path_or_url / source_url, Wikimedia only. */
 if(!m) return null;
 function sourceFile(){
@@ -9337,12 +9481,12 @@ try{ name=decodeURIComponent(raw); }catch(e){}
 if(name){
 var page=last.match(/(?:^|-)page(\d+)-/i);
 return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name)
-+"?width=1600"+(page? "&page="+page[1] : "");
++(original? (page? "?page="+page[1] : "") : "?width="+width+(page? "&page="+page[1] : ""));
 }
 }
 }
 var sf=sourceFile();
-if(sf) return "https://"+sf.host+"/wiki/Special:FilePath/"+encodeURIComponent(sf.name)+"?width=1600";
+if(sf) return "https://"+sf.host+"/wiki/Special:FilePath/"+encodeURIComponent(sf.name)+(original? "" : "?width="+width);
 return null;
 }
 function inspEls(){
@@ -9350,7 +9494,9 @@ var lb=document.getElementById("lightbox"); if(!lb) return null;
 return {lb:lb,stage:lb.querySelector("#lb-stage"),vp:lb.querySelector("#lb-viewport"),
 frame:lb.querySelector("#lb-frame"),img:lb.querySelector("#lb-img"),
 hi:lb.querySelector("#lb-hires"),pill:lb.querySelector("#lb-hires-pill"),
-loupe:lb.querySelector("#lb-loupe"),reticle:lb.querySelector("#lb-reticle"),
+loupe:lb.querySelector("#lb-loupe"),loupeCanvas:lb.querySelector("#lb-loupe-canvas"),
+loupeBadge:lb.querySelector("#lb-loupe-badge"),loupeRead:lb.querySelector("#lb-loupe-read"),
+loupeTools:lb.querySelector("#lb-loupe-tools"),reticle:lb.querySelector("#lb-reticle"),
 plaque:lb.querySelector("#lb-plaque"),count:lb.querySelector("#lb-count"),
 zoom:lb.querySelector("#lb-zoomread")};
 }
@@ -9365,6 +9511,7 @@ var aw=Math.max(80,W-pad), ah=Math.max(80,H-pad);
 var a=imgInsp.aspect||4/3;
 if(aw/ah>a){ imgInsp.fitH=ah; imgInsp.fitW=ah*a; } else { imgInsp.fitW=aw; imgInsp.fitH=aw/a; }
 inspClamp(); inspPaint();
+if(imgInsp.loupe && typeof inspLoupeAt==="function") inspLoupeAt(imgInsp.loupePoint? imgInsp.loupePoint.x : W/2,imgInsp.loupePoint? imgInsp.loupePoint.y : H/2,imgInsp.loupePoint? imgInsp.loupePoint.touch : false);
 /* Fit size changed (rotate, expanded view): the honest cap is a
 function of fit size, so recompute it with the fit. */
 if(typeof inspUpdateMax==="function") inspUpdateMax();
@@ -9382,7 +9529,16 @@ var e=inspEls(); if(!e) return;
 e.frame.style.width=(imgInsp.fitW*imgInsp.scale)+"px";
 e.frame.style.height=(imgInsp.fitH*imgInsp.scale)+"px";
 e.frame.style.transform="translate3d("+(imgInsp.tx-imgInsp.scale*imgInsp.fitW/2)+"px,"+(imgInsp.ty-imgInsp.scale*imgInsp.fitH/2)+"px,0)";
-if(e.zoom){ e.zoom.textContent=imgInsp.scale.toFixed(1)+"×"; e.zoom.hidden=imgInsp.scale<=1.01; }
+if(e.zoom){ e.zoom.textContent=imgInsp.scale.toFixed(1)+"\u00d7 / "+imgInsp.maxScale.toFixed(1)+"\u00d7"; e.zoom.hidden=false;
+e.zoom.setAttribute("aria-label","Zoom "+imgInsp.scale.toFixed(1)+" times, maximum "+imgInsp.maxScale.toFixed(1)
++" times, crisp to "+(imgInsp.crispScale||1).toFixed(1)+" times from the source pixels"); }
+if(e.loupeRead) e.loupeRead.textContent="Loupe "+imgInsp.loupePower.toFixed(1)+"\u00d7 \u00b7 total "
++(imgInsp.scale*imgInsp.loupePower).toFixed(1)+"\u00d7";
+var lbo=e.lb.querySelector("#lb-loupe-out"), lbi=e.lb.querySelector("#lb-loupe-in");
+if(lbo) lbo.disabled=imgInsp.loupePower<=2.001;
+if(lbi) lbi.disabled=imgInsp.loupePower>=11.999;
+if(imgInsp.loupe && imgInsp.loupePoint && typeof inspLoupeAt==="function" && !imgInsp._loupePainting)
+inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch);
 var zo=e.lb.querySelector("#lb-zoom-out"), zi=e.lb.querySelector("#lb-zoom-in");
 if(zo) zo.disabled=imgInsp.scale<=1.001;
 if(zi) zi.disabled=imgInsp.scale>=imgInsp.maxScale-0.001;
@@ -9390,6 +9546,7 @@ if(zi) zi.disabled=imgInsp.scale>=imgInsp.maxScale-0.001;
 function inspSetScale(ns,px,py){
 /* True focal zoom: point under (px,py) stays put; no centre snap. */
 var e=inspEls(); if(!e) return;
+if(ns>imgInsp.scale+0.001 && typeof inspMaybeLoadHiRes==="function") inspMaybeLoadHiRes();
 ns=Math.max(1,Math.min(imgInsp.maxScale,ns));
 var W=e.vp.clientWidth||1, H=e.vp.clientHeight||1;
 if(typeof px!=="number"){ px=W/2; py=H/2; }
@@ -9425,20 +9582,34 @@ the high-res file (or the bundled retry) loads, the stale
 still counted in System Health and stated in Zoom source. */
 return (imgInsp.bundledFailed && imgInsp.hiresStatus!=="loaded")? "Bundled image unavailable \u2014 see Info for the source" : null;
 }
-function inspPill(text){
+function inspPill(text,progress){
 var e=inspEls(); if(!e || !e.pill) return;
-if(text){ e.pill.textContent=text; e.pill.hidden=false; } else e.pill.hidden=true;
+if(text){
+var t=e.pill.querySelector("#lb-pill-text");
+if(t) t.textContent=text; else e.pill.textContent=text;
+var bar=e.pill.querySelector(".lb-pill-bar"), fill=e.pill.querySelector("#lb-pill-fill");
+if(bar && fill){
+if(typeof progress==="number" && isFinite(progress)){
+bar.hidden=false; fill.style.width=Math.max(2,Math.min(100,progress))+"%";
+} else bar.hidden=true;
+}
+e.pill.hidden=false;
+} else e.pill.hidden=true;
 }
 /* 11: exact loaded pixels + which bitmap zoom is actually using. */
 function inspZoomSrcText(){
 var parts=[];
 if(imgInsp.bundledW) parts.push("bundled file "+imgInsp.bundledW+"\u00d7"+imgInsp.bundledH+" px");
-if(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW) parts.push("high-res file "+imgInsp.hiresW+"\u00d7"+imgInsp.hiresH+" px, fetched online from Wikimedia Commons; offline, zoom falls back to the bundled file");
-var basis=imgInsp.maxBasis==="hd"? "Zoom uses the high-res file"
-: imgInsp.maxBasis==="bundled"? ("Zoom uses the bundled file"+(imgInsp.hiresStatus==="loading"? " (high-res still loading)" : imgInsp.hiresStatus==="fallback"? " (high-res unavailable — offline cap)" : imgInsp.hiresStatus==="none"? " (no high-res source for this plate)" : ""))
+if(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW) parts.push((imgInsp.hiresKind==="original"
+? "ORIGINAL full-resolution file " : "high-res rendition ")
++imgInsp.hiresW+"\u00d7"+imgInsp.hiresH+" px, fetched online from Wikimedia Commons under the licence recorded above; offline, zoom falls back to the bundled file");
+var basis=imgInsp.maxBasis==="hd"? (imgInsp.hiresKind==="original"? "Zoom uses the original full-resolution file" : "Zoom uses the high-res file")
+: imgInsp.maxBasis==="loading"? "High-res file loading \u2014 zoom sharpens when it lands; the cap is set from the recorded native size"
+: imgInsp.maxBasis==="bundled"? ("Zoom uses the bundled file"+(imgInsp.hiresStatus==="fallback"? " (high-res unavailable \u2014 offline cap)" : imgInsp.hiresStatus==="none"? " (no high-res source for this plate)" : ""))
 : "Zoom source loading\u2026";
 return basis+(parts.length? " \u00b7 exact loaded size: "+parts.join(" \u00b7 ") : "")
-+" \u00b7 max "+imgInsp.maxScale.toFixed(1)+"\u00d7, no invented detail";
++" \u00b7 image zoom max "+imgInsp.maxScale.toFixed(1)+"\u00d7, crisp to "
++(imgInsp.crispScale||1).toFixed(1)+"\u00d7 (one source pixel per screen pixel); past that, and in the loupe past its crisp point, source pixels are enlarged \u2014 no detail is invented. Loupe power is independent: 2\u201312\u00d7 on top of the image zoom";
 }
 function inspSyncZoomSrc(){
 var lb=document.getElementById("lightbox"); if(!lb) return;
@@ -9453,108 +9624,284 @@ d.textContent=exact.join(" \u00b7 ");
 }
 function inspResBadge(){ inspSyncZoomSrc(); }
 function inspDpr(){ return Math.max(1,Math.min(4,(typeof window!=="undefined" && window.devicePixelRatio)||1)); }
-function inspHonestMax(natW,natH,fitW,fitH,dpr){
-/* FC-ZOOM-UPSCALE-PIXELATION: zoom ceiling = one image pixel per screen pixel. */
+function inspCrispScale(natW,natH,fitW,fitH,dpr){
+/* Crisp point: one source pixel per screen (device) pixel. This is
+reported honestly in the readout; it no longer strangles the zoom
+or the loupe the way the old 3200px/DPR cap did (v305: max ~3.2x,
+loupe left with ~1.6x). */
 if(!natW || !natH || !fitW || !fitH) return 1;
-var ratio=Math.min(natW/(fitW*dpr),natH/(fitH*dpr));
-return Math.max(1,Math.min(8,ratio));
+return Math.max(0.1,Math.min(natW/(fitW*dpr),natH/(fitH*dpr)));
+}
+function inspHonestMax(natW,natH,fitW,fitH,dpr){
+/* Image-zoom ceiling from the source pixels: at least 6x so small
+plates can still be inspected, up to 16x on large originals.
+Beyond the crisp point the readout and loupe badge say so. */
+var crisp=inspCrispScale(natW,natH,fitW,fitH,dpr);
+return Math.max(6,Math.min(16,crisp*1.6));
+}
+function inspBestNat(){
+/* The bitmap zoom actually samples: whichever loaded file is larger.
+A hi-res derivative smaller than the bundled file must never
+replace it and make zoom worse. */
+if(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW>imgInsp.bundledW)
+return {w:imgInsp.hiresW,h:imgInsp.hiresH,basis:"hd"};
+if(imgInsp.bundledW) return {w:imgInsp.bundledW,h:imgInsp.bundledH,basis:"bundled"};
+if(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW)
+return {w:imgInsp.hiresW,h:imgInsp.hiresH,basis:"hd"};
+return {w:0,h:0,basis:"none"};
 }
 function inspUpdateMax(){
-var dpr=inspDpr(), natW=0, natH=0, basis="none";
-if(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW){
-natW=imgInsp.hiresW; natH=imgInsp.hiresH; basis="hd";
-imgInsp.maxScale=inspHonestMax(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr);
-} else if(imgInsp.bundledW){
-/* Deep zoom waits for the HD bitmap: until it lands (or offline,
-where it never will) the cap is the bundled bitmap's own honest
-ceiling, and the badge says so. */
-natW=imgInsp.bundledW; natH=imgInsp.bundledH; basis="bundled";
-imgInsp.maxScale=inspHonestMax(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr);
-} else imgInsp.maxScale=1;
+var dpr=inspDpr(), best=inspBestNat(), natW=best.w, natH=best.h, basis=best.basis;
+imgInsp.maxScale=natW? inspHonestMax(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr) : 6;
+imgInsp.crispScale=natW? inspCrispScale(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr) : 1;
+if(imgInsp.hiresStatus==="loading"){
+/* v306: pinch/buttons zoom straight away while the ORIGINAL file
+loads, capped provisionally by the full recorded native size (no
+3200px cap); when it lands or fails, the cap is reset from the
+exact loaded pixels and the view sharpens in place. */
+var it=imgInsp.items[imgInsp.idx], meta=it? mediaMeta(it.m) : null;
+if(meta && meta.native_width>natW){
+var prov=inspHonestMax(meta.native_width,meta.native_height,imgInsp.fitW,imgInsp.fitH,dpr);
+if(prov>imgInsp.maxScale){ imgInsp.maxScale=prov; basis="loading"; natW=meta.native_width; natH=meta.native_height;
+imgInsp.crispScale=inspCrispScale(natW,natH,imgInsp.fitW,imgInsp.fitH,dpr); }
+}
+}
 imgInsp.maxBasis=basis;
 if(typeof window!=="undefined") window.__ATLAS_ZOOM__={
 mediaId:imgInsp.mediaId,basis:basis,natW:natW,natH:natH,
 fitW:Math.round(imgInsp.fitW),fitH:Math.round(imgInsp.fitH),dpr:dpr,
-scale:imgInsp.scale,maxScale:imgInsp.maxScale,
+scale:imgInsp.scale,maxScale:imgInsp.maxScale,crispScale:imgInsp.crispScale,
+loupePower:imgInsp.loupePower,loupeTotal:imgInsp.scale*imgInsp.loupePower,
 sourcePxPerScreenPx:(natW&&imgInsp.fitW)? natW/(imgInsp.fitW*imgInsp.maxScale*dpr) : null,
 loupeFactor:inspLoupeFactor()};
 if(imgInsp.scale>imgInsp.maxScale) inspSetScale(imgInsp.maxScale);
 inspPaint(); inspSyncZoomSrc();
 }
-function inspLoadHiRes(){
+function inspPickBitmap(){
+/* Show the larger loaded bitmap on top; never let a smaller
+hi-res derivative cover a sharper bundled file. */
+var e=inspEls(); if(!e) return;
+var useHi=imgInsp.hiresStatus==="loaded" && imgInsp.hiresW>0
+&& (!imgInsp.bundledW || imgInsp.hiresW>imgInsp.bundledW);
+e.hi.classList.toggle("on",!!useHi);
+}
+function inspMaybeLoadHiRes(){
+if(imgInsp.hiresStatus==="idle") inspLoadHiRes();
+else if(imgInsp.hiresStatus==="fallback" && Date.now()-imgInsp.hiresTryAt>8000) inspLoadHiRes();
+}
+function inspHiResStages(m){
+/* v306 load ladder: ORIGINAL full-resolution file first for raster
+plates (jpg/png/webp/gif). Non-raster originals (svg/pdf/tif/djvu)
+cannot paint in an <img>, so they ask Wikimedia for an 8000px-wide
+rendition. Fallbacks step down only if a stage truly fails. */
+var meta=mediaMeta(m);
+var name=String(meta.source_url||m.file_path_or_url||"");
+var ext=(name.split(/[?#]/)[0].match(/\.([A-Za-z0-9]{2,5})$/)||[])[1];
+ext=ext? ext.toLowerCase() : "";
+var raster=/^(jpe?g|png|webp|gif)$/.test(ext);
+if(raster) return [{kind:"original",width:"original",label:"original full-resolution file"},
+{kind:"rendition",width:3840,label:"3,840px-wide rendition"},
+{kind:"rendition",width:1920,label:"1,920px-wide rendition"}];
+return [{kind:"rendition",width:8000,label:"8,000px-wide rendition of the original"},
+{kind:"rendition",width:3840,label:"3,840px-wide rendition"},
+{kind:"rendition",width:1920,label:"1,920px-wide rendition"}];
+}
+function inspAbortHiRes(){
+if(imgInsp.hiresAbort){ try{ imgInsp.hiresAbort.abort(); }catch(e){} imgInsp.hiresAbort=null; }
+}
+function inspRevokeHiResUrl(){
+if(imgInsp.hiresObjectUrl){ try{ URL.revokeObjectURL(imgInsp.hiresObjectUrl); }catch(e){} imgInsp.hiresObjectUrl=null; }
+}
+function inspLoadHiRes(stageIdx){
 var e=inspEls(); if(!e) return;
 var it=imgInsp.items[imgInsp.idx]; if(!it) return;
 var mediaId=it.m.id;
-var url=hiResUrlFor(it.m);
+stageIdx=stageIdx||0;
+/* Hi-res is fetched only where a licence is recorded for the
+plate (every shown plate in the pack records one; if metadata
+has not landed yet the load proceeds and the plaque catches up). */
+var meta=mediaMeta(it.m);
+var stages=inspHiResStages(it.m);
+var stage=stages[Math.min(stageIdx,stages.length-1)];
+var url=(meta.ready && !meta.licence_code && !it.m.licence)? null : hiResUrlFor(it.m,stage.width);
 imgInsp.hiresUrl=url;
 if(!url){
-imgInsp.hiresStatus="none"; imgInsp.hiresW=0; imgInsp.hiresH=0;
+imgInsp.hiresStatus="none"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresKind=null;
 e.hi.removeAttribute("src"); e.hi.classList.remove("on");
 inspUpdateMax(); inspPill(inspBundledPill()); inspResBadge();
 return;
 }
-if((imgInsp.hiresStatus==="loading" || imgInsp.hiresStatus==="loaded") && imgInsp.mediaId===mediaId) return;
-imgInsp.hiresStatus="loading";
-inspPill(inspBundledPill() || "Loading high-res\u2026");
-/* Generation token + media id: late HD loads never paint under a new caption (FC-HD-STALE-BITMAP). */
+if(stageIdx===0 && imgInsp.mediaId===mediaId && (imgInsp.hiresStatus==="loaded"
+|| imgInsp.hiresStatus==="loading")) return;
+inspAbortHiRes();
+imgInsp.hiresStatus="loading"; imgInsp.hiresWidth=stage.width; imgInsp.hiresKind=stage.kind;
+imgInsp.hiresTryAt=Date.now(); imgInsp.hiresProgress=0;
+var nativeTxt=(meta.native_width? " "+meta.native_width.toLocaleString("en-GB")+"\u00d7"
++meta.native_height.toLocaleString("en-GB")+" px" : "");
+inspPill(inspBundledPill() || ("Loading "+stage.label+nativeTxt+" for sharper zoom\u2026"),0);
+inspUpdateMax();
+/* Generation token + media id: late loads never paint under a new caption (FC-HD-STALE-BITMAP). */
 var token=imgInsp.token;
 function stale(){ return token!==imgInsp.token || imgInsp.mediaId!==mediaId || e.hi.dataset.mediaId!==mediaId; }
 var settled=false;
-var timer=setTimeout(function(){
+function fail(){
 if(settled || stale()) return;
-settled=true; imgInsp.hiresStatus="fallback";
+settled=true; clearTimeout(timer); inspAbortHiRes();
+if(stageIdx<stages.length-1){ inspLoadHiRes(stageIdx+1); return; }
+imgInsp.hiresStatus="fallback"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresKind=null;
+imgInsp.hiresProgress=null;
 e.hi.removeAttribute("src"); e.hi.classList.remove("on");
 inspUpdateMax(); inspPill(inspBundledPill()); inspResBadge();
-},6000);
+}
+var timer=setTimeout(fail,stageIdx===0? 60000 : 30000);
+function paint(src){
+if(settled || stale()){ if(src && src.indexOf("blob:")===0){ try{ URL.revokeObjectURL(src); }catch(err){} } return; }
 e.hi.onload=function(){
 if(settled || stale()) return;
-settled=true; clearTimeout(timer);
+settled=true; clearTimeout(timer); imgInsp.hiresAbort=null; imgInsp.hiresProgress=null;
 imgInsp.hiresStatus="loaded";
 imgInsp.hiresW=e.hi.naturalWidth||0; imgInsp.hiresH=e.hi.naturalHeight||0;
 if(imgInsp.hiresW && imgInsp.hiresH) imgInsp.aspect=imgInsp.hiresW/imgInsp.hiresH;
 e.hi.classList.remove("instant");
-e.hi.classList.add("on"); /* cross-fade over the bundled frame */
-inspPill(inspBundledPill()); inspFit(); inspUpdateMax(); inspResBadge();
+inspPickBitmap(); /* cross-fade over the bundled frame when sharper */
+inspFit(); inspUpdateMax(); inspResBadge();
+if(imgInsp.loupe && imgInsp.loupePoint) inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch);
+var bp=inspBundledPill();
+if(bp) inspPill(bp);
+else if(imgInsp.hiresW>imgInsp.bundledW){
+inspPill((stage.kind==="original"? "Original loaded " : "High-res loaded ")
++imgInsp.hiresW.toLocaleString("en-GB")+"\u00d7"+imgInsp.hiresH.toLocaleString("en-GB")
++" px \u2014 zoom to "+imgInsp.maxScale.toFixed(1)+"\u00d7, loupe to 12\u00d7 on top");
+setTimeout(function(){ if(!stale()) inspPill(inspBundledPill()); },3200);
+} else inspPill(null);
 };
-e.hi.onerror=function(){
-if(settled || stale()) return;
-settled=true; clearTimeout(timer);
-imgInsp.hiresStatus="fallback"; imgInsp.hiresW=0; imgInsp.hiresH=0;
-e.hi.removeAttribute("src"); e.hi.classList.remove("on");
-inspUpdateMax(); inspPill(inspBundledPill()); inspResBadge();
-};
+e.hi.onerror=fail;
 e.hi.dataset.mediaId=mediaId;
 e.hi.referrerPolicy="no-referrer";
-e.hi.src=url;
+e.hi.src=src;
+}
+/* Fetch with real progress (Wikimedia serves CORS *); any fetch
+failure falls back to a plain <img> load of the same URL, then to
+the next ladder stage. Progress is bytes received, never faked. */
+if(typeof fetch==="function" && typeof AbortController==="function"){
+var ctrl=new AbortController(); imgInsp.hiresAbort=ctrl;
+fetch(url,{signal:ctrl.signal,referrerPolicy:"no-referrer",credentials:"omit"}).then(function(res){
+if(stale() || settled) return null;
+if(!res.ok) throw new Error("http "+res.status);
+var total=Number(res.headers.get("content-length"))||0;
+if(!res.body || !res.body.getReader) return res.blob();
+var reader=res.body.getReader(), chunks=[], got=0, lastShown=0;
+function step(){
+return reader.read().then(function(r){
+if(stale() || settled){ try{ reader.cancel(); }catch(err){} return null; }
+if(r.done) return new Blob(chunks,{type:res.headers.get("content-type")||"image/jpeg"});
+chunks.push(r.value); got+=r.value.length;
+var now=Date.now();
+if(now-lastShown>180){
+lastShown=now;
+var mb=(got/1048576).toFixed(1);
+if(total){
+var pct=Math.min(99,Math.round(got/total*100));
+imgInsp.hiresProgress=pct;
+inspPill("Loading "+stage.label+nativeTxt+" \u2014 "+pct+"% \u00b7 "+mb+" MB",pct);
+} else {
+imgInsp.hiresProgress=null;
+inspPill("Loading "+stage.label+nativeTxt+" \u2014 "+mb+" MB so far\u2026");
+}
+}
+return step();
+});
+}
+return step();
+}).then(function(blob){
+if(!blob || stale() || settled) return;
+inspRevokeHiResUrl();
+var obj=URL.createObjectURL(blob);
+imgInsp.hiresObjectUrl=obj;
+paint(obj);
+}).catch(function(err){
+if(stale() || settled) return;
+if(err && err.name==="AbortError") return;
+imgInsp.hiresAbort=null;
+paint(url); /* CORS/fetch refused: plain image load, same exact source */
+});
+} else paint(url);
 }
 function inspLoupeFactor(){
-/* Loupe samples a native-resolution region of the HD bitmap. */
-var natW=imgInsp.hiresStatus==="loaded"&&imgInsp.hiresW? imgInsp.hiresW : imgInsp.bundledW;
-if(!natW || !imgInsp.fitW) return 1;
-var bound=natW/(imgInsp.fitW*imgInsp.scale*inspDpr());
-return Math.max(0.35,Math.min(3.5,bound));
+/* v306: loupe magnification is INDEPENDENT of image zoom — the
+user's own power, 2-12x on top of whatever the image zoom is.
+It no longer collapses to ~1.6x when the image is zoomed in. */
+return imgInsp.loupePower||4;
+}
+function inspSetLoupePower(p){
+imgInsp.loupePower=Math.max(2,Math.min(12,p));
+if(imgInsp.loupe) inspMaybeLoadHiRes();
+inspPaint();
+if(imgInsp.loupe && imgInsp.loupePoint)
+inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch);
+}
+function inspLoupeSource(e,it){
+/* The sharpest loaded bitmap: original/hi-res when it beats the
+bundled file, else the bundled file itself. Canvas crops it at
+native resolution — no CSS background resampling of a thumbnail. */
+if(imgInsp.hiresStatus==="loaded" && imgInsp.hiresW>imgInsp.bundledW
+&& e.hi.dataset.mediaId===it.m.id && e.hi.naturalWidth)
+return {img:e.hi,w:e.hi.naturalWidth,h:e.hi.naturalHeight};
+if(e.img.dataset.mediaId===it.m.id && e.img.naturalWidth)
+return {img:e.img,w:e.img.naturalWidth,h:e.img.naturalHeight};
+if(e.hi.dataset.mediaId===it.m.id && e.hi.naturalWidth)
+return {img:e.hi,w:e.hi.naturalWidth,h:e.hi.naturalHeight};
+return null;
 }
 function inspLoupeAt(px,py,isTouch){
 var e=inspEls(); if(!e || !imgInsp.loupe) return;
 var it=imgInsp.items[imgInsp.idx]; if(!it) return;
 var W=e.vp.clientWidth||1, H=e.vp.clientHeight||1;
-var L=(window.innerWidth<700)? 140 : 180;
+imgInsp.loupePoint={x:px,y:py,touch:!!isTouch};
+var L=Math.round(Math.max(190,Math.min(300,Math.min(W,H)*0.66)));
+L=Math.min(L,W-8,H-8);
 var f=inspLoupeFactor();
 var u=0.5+(px-W/2-imgInsp.tx)/(imgInsp.scale*imgInsp.fitW);
 var v=0.5+(py-H/2-imgInsp.ty)/(imgInsp.scale*imgInsp.fitH);
-if(u<-0.05||u>1.05||v<-0.05||v>1.05){ e.loupe.hidden=true; e.reticle.hidden=true; return; }
-/* Loupe renders the loaded HD bitmap, not the bundled file scaled up. */
-var src=(imgInsp.hiresStatus==="loaded" && e.hi.dataset.mediaId===it.m.id && (e.hi.currentSrc||e.hi.src))
-? (e.hi.currentSrc||e.hi.src)
-: ((e.img.dataset.mediaId===it.m.id && (e.img.currentSrc||e.img.src)) || __archiveUrls[it.m.id] || mediaUrl(MEDIA_FILES[it.m.id]));
-var bgW=imgInsp.fitW*imgInsp.scale*f, bgH=imgInsp.fitH*imgInsp.scale*f;
+if(u<-0.02||u>1.02||v<-0.02||v>1.02){ e.loupe.hidden=true; e.reticle.hidden=true; return; }
+var src=inspLoupeSource(e,it);
 e.loupe.style.width=L+"px"; e.loupe.style.height=L+"px";
-e.loupe.style.backgroundImage='url("'+String(src).replace(/"/g,"%22")+'")';
-e.loupe.style.backgroundSize=bgW+"px "+bgH+"px";
-e.loupe.style.backgroundPosition=(L/2-u*bgW)+"px "+(L/2-v*bgH)+"px";
-var top=isTouch? py-72-L/2 : py-L/2;
+var cv=e.loupeCanvas;
+if(cv && src){
+var dpr=Math.min(3,inspDpr());
+var bw=Math.round(L*dpr);
+if(cv.width!==bw || cv.height!==bw){ cv.width=bw; cv.height=bw; }
+var ctx=cv.getContext("2d");
+if(ctx){
+ctx.imageSmoothingEnabled=true;
+try{ ctx.imageSmoothingQuality="high"; }catch(err){}
+ctx.fillStyle="#0b0e14"; ctx.fillRect(0,0,bw,bw);
+/* Source crop: the loupe shows L/f screen px of the displayed
+image, i.e. that fraction of the native bitmap, centred on the
+finger point and drawn 1:1 into device pixels when the source
+has them. */
+var sw=src.w*L/(f*imgInsp.fitW*imgInsp.scale);
+var sh=src.h*L/(f*imgInsp.fitH*imgInsp.scale);
+var sx=u*src.w-sw/2, sy=v*src.h-sh/2;
+var ix0=Math.max(0,sx), iy0=Math.max(0,sy);
+var ix1=Math.min(src.w,sx+sw), iy1=Math.min(src.h,sy+sh);
+if(ix1>ix0 && iy1>iy0){
+ctx.drawImage(src.img,ix0,iy0,ix1-ix0,iy1-iy0,
+(ix0-sx)/sw*bw,(iy0-sy)/sh*bw,(ix1-ix0)/sw*bw,(iy1-iy0)/sh*bw);
+}
+}
+}
+if(e.loupeBadge){
+var natW=src? src.w : 0;
+var spp=(natW && imgInsp.fitW)? natW/(imgInsp.fitW*imgInsp.scale*f*inspDpr()) : 0;
+e.loupeBadge.textContent=f.toFixed(1)+"\u00d7 loupe \u00b7 "+(imgInsp.scale*f).toFixed(1)+"\u00d7 total"
++(spp>=0.98? " \u00b7 crisp" : spp>0? " \u00b7 past source pixels" : "");
+}
+var top=isTouch? py-84-L/2 : py-L/2;
 /* Follow the finger, clamped so the loupe disc itself never clips
-off the stage edge; the reticle marks the exact finger point. */
+off the stage edge; the reticle marks the exact finger point. The
+disc now STAYS where it was left when the finger lifts (v306) —
+drag or tap to move it, pinch or +/\u2212 to change its power. */
 var lx=Math.max(4,Math.min(W-L-4,px-L/2));
 var ly=Math.max(4,Math.min(H-L-4,top));
 e.loupe.style.left=lx+"px"; e.loupe.style.top=ly+"px";
@@ -9579,22 +9926,28 @@ lb.innerHTML=
 '<div class="lb-top" data-lb-controls-compact="1"><span class="lb-count" id="lb-count"></span>'
 +'<div class="lb-tools" role="group" aria-label="Inspector controls">'
 +'<button class="lb-tool" id="lb-zoom-out" aria-label="Zoom out">−</button>'
-+'<span class="lb-zoomread" id="lb-zoomread" aria-live="polite" hidden>1.0×</span>'
++'<span class="lb-zoomread" id="lb-zoomread" aria-live="polite">1.0\u00d7 / 1.0\u00d7</span>'
 +'<button class="lb-tool" id="lb-zoom-in" aria-label="Zoom in">+</button>'
-+'<button class="lb-tool" id="lb-zoom-reset" aria-label="Reset zoom to 1x">1x</button>'
++'<button class="lb-tool" id="lb-zoom-reset" aria-label="Reset zoom">Reset</button>'
 +'<button class="lb-tool" id="lb-loupe-btn" aria-pressed="false" aria-label="Toggle magnifier loupe">'+loupeSvg+'<span>Loupe</span></button>'
 +'<button class="lb-tool" id="lb-info-btn" aria-pressed="true" aria-label="Toggle image information">Info</button>'
++'</div>'
++'<div class="lb-loupe-tools" id="lb-loupe-tools" role="group" aria-label="Loupe power" hidden>'
++'<button class="lb-tool" id="lb-loupe-out" aria-label="Loupe power down">\u2212</button>'
++'<span class="lb-loupe-read" id="lb-loupe-read" aria-live="polite">Loupe 4.0\u00d7</span>'
++'<button class="lb-tool" id="lb-loupe-in" aria-label="Loupe power up">+</button>'
++'<span class="lb-loupe-hint">Pinch = loupe power \u00b7 drag moves it</span>'
 +'</div>'
 +'<div class="lb-nav">'
 +'<button class="lb-arrow" id="lb-full" aria-pressed="false" aria-label="View the photograph full screen">⛶</button>'
 +'<button class="fs-exit" id="lb-exit" aria-label="Exit fullscreen expanded view" hidden>✕ Exit</button>'
 +'<button class="lb-close" id="lb-close" aria-label="Close inspector">✕</button></div></div>'
 +'<div class="lb-stage" id="lb-stage"><button class="lb-arrow" id="lb-prev" aria-label="Previous image">'+chevL+'</button><button class="lb-arrow" id="lb-next" aria-label="Next image">'+chevR+'</button><div class="lb-viewport" id="lb-viewport" tabindex="0" role="application" '
-+'aria-label="Image viewport. Pinch or double-tap to zoom, drag to pan, swipe for the next image. Keys: plus and minus zoom, 0 resets, arrows pan, M toggles the magnifier, Escape closes.">'
++'aria-label="Image viewport. Pinch or double-tap to zoom, drag to pan, swipe for the next image. With the loupe on, pinch adjusts loupe power and drag moves the loupe. Keys: plus and minus zoom, square brackets adjust loupe power, 0 resets, arrows pan, M toggles the magnifier, Escape closes.">'
 +'<div class="lb-frame" id="lb-frame" data-r65-lb-bundled="1"><img id="lb-img" alt="" decoding="async" fetchpriority="high" />'
 +'<img id="lb-hires" class="lb-hires" alt="" decoding="async" referrerpolicy="no-referrer" /></div>'
-+'<div class="lb-hires-pill" id="lb-hires-pill" hidden></div>'
-+'<div class="lb-loupe" id="lb-loupe" hidden aria-hidden="true"></div>'
++'<div class="lb-hires-pill" id="lb-hires-pill" hidden><span id="lb-pill-text"></span><span class="lb-pill-bar" hidden><i id="lb-pill-fill"></i></span></div>'
++'<div class="lb-loupe" id="lb-loupe" hidden aria-hidden="true"><canvas id="lb-loupe-canvas"></canvas><span class="lb-loupe-badge" id="lb-loupe-badge"></span></div>'
 +'<div class="lb-reticle" id="lb-reticle" hidden aria-hidden="true"></div>'
 +'</div></div>'
 +'<div class="lb-plaque" id="lb-plaque"></div>';
@@ -9617,14 +9970,23 @@ lb.querySelector("#lb-zoom-in").addEventListener("click",function(){ inspSetScal
 lb.querySelector("#lb-zoom-out").addEventListener("click",function(){ inspSetScale(imgInsp.scale/1.5); });
 lb.querySelector("#lb-zoom-reset").addEventListener("click",inspReset);
 var loupeBtn=lb.querySelector("#lb-loupe-btn");
+function syncLoupeTools(){
+var lt=lb.querySelector("#lb-loupe-tools");
+if(lt) lt.hidden=!imgInsp.loupe;
+loupeBtn.setAttribute("aria-pressed",imgInsp.loupe? "true":"false");
+}
+lb._syncLoupeTools=syncLoupeTools;
 loupeBtn.addEventListener("click",function(){
 imgInsp.loupe=!imgInsp.loupe;
-loupeBtn.setAttribute("aria-pressed",imgInsp.loupe? "true":"false");
-if(imgInsp.loupe){ inspLoadHiRes();
+syncLoupeTools();
+if(imgInsp.loupe){ inspMaybeLoadHiRes(); if(imgInsp.hiresStatus==="fallback") inspLoadHiRes();
 var vr=vp.getBoundingClientRect();
+inspPaint();
 inspLoupeAt(vr.width/2,vr.height/2,false);
 } else inspLoupeHide();
 });
+lb.querySelector("#lb-loupe-in").addEventListener("click",function(){ inspSetLoupePower(imgInsp.loupePower*1.5); });
+lb.querySelector("#lb-loupe-out").addEventListener("click",function(){ inspSetLoupePower(imgInsp.loupePower/1.5); });
 var infoBtn=lb.querySelector("#lb-info-btn");
 infoBtn.addEventListener("click",function(){
 imgInsp.info=!imgInsp.info;
@@ -9646,7 +10008,7 @@ imgInsp.pointers[ev.pointerId]={x:p.x,y:p.y,type:ev.pointerType||"touch"};
 var ids=Object.keys(imgInsp.pointers);
 if(ids.length===2){
 var a=imgInsp.pointers[ids[0]], b=imgInsp.pointers[ids[1]];
-imgInsp.pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:imgInsp.scale,
+imgInsp.pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:imgInsp.scale,p0:imgInsp.loupePower,
 mx:(a.x+b.x)/2,my:(a.y+b.y)/2};
 imgInsp.drag=null; imgInsp.lastTap=null;
 } else if(ids.length===1){
@@ -9669,10 +10031,17 @@ if(ids.length===2 && imgInsp.pinch){
 var a=imgInsp.pointers[ids[0]], b=imgInsp.pointers[ids[1]];
 var d=Math.hypot(a.x-b.x,a.y-b.y)||1;
 var mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+if(imgInsp.loupe){
+/* Loupe on: pinch is loupe power (2-12x, independent of image
+zoom); the disc follows the pinch centre. */
+imgInsp.pinch.mx=mx; imgInsp.pinch.my=my;
+imgInsp.loupePoint={x:mx,y:my,touch:true};
+inspSetLoupePower(imgInsp.pinch.p0*(d/imgInsp.pinch.d0));
+} else {
 imgInsp.tx+=mx-imgInsp.pinch.mx; imgInsp.ty+=my-imgInsp.pinch.my;
 imgInsp.pinch.mx=mx; imgInsp.pinch.my=my;
 inspSetScale(imgInsp.pinch.s0*(d/imgInsp.pinch.d0),mx,my);
-inspLoupeHide();
+}
 } else if(ids.length===1 && imgInsp.drag){
 var dx=p.x-imgInsp.drag.x, dy=p.y-imgInsp.drag.y;
 imgInsp.drag.moved=Math.max(imgInsp.drag.moved,Math.hypot(dx,dy));
@@ -9703,7 +10072,21 @@ return;
 }
 if(!rec || !imgInsp.drag) return;
 var drag=imgInsp.drag; imgInsp.drag=null;
-if(imgInsp.loupe){ inspLoupeHide(); imgInsp.tx=drag.tx; imgInsp.ty=drag.ty; inspPaint(); return; }
+if(imgInsp.loupe){
+imgInsp.tx=drag.tx; imgInsp.ty=drag.ty;
+var _now=Date.now();
+if(!cancelled && drag.moved<9 && _now-drag.t<450
+&& imgInsp.lastTap && _now-imgInsp.lastTap.t<340
+&& Math.hypot(p.x-imgInsp.lastTap.x,p.y-imgInsp.lastTap.y)<44){
+imgInsp.lastTap=null;
+inspSetLoupePower(imgInsp.loupePower>=11.9? 2 : imgInsp.loupePower*2);
+} else if(!cancelled && drag.moved<9 && _now-drag.t<450){
+imgInsp.lastTap={t:_now,x:p.x,y:p.y};
+}
+inspPaint();
+inspLoupeAt(p.x,p.y,ev.pointerType!=="mouse");
+return;
+}
 var dx=p.x-drag.x, dy=p.y-drag.y;
 var quick=Date.now()-drag.t<450;
 if(!cancelled && drag.moved<9 && quick){
@@ -9712,7 +10095,7 @@ if(imgInsp.lastTap && now-imgInsp.lastTap.t<340 && Math.hypot(p.x-imgInsp.lastTa
 imgInsp.lastTap=null;
 /* Zoom to tapped point (and back); focal offset is the point. */
 if(imgInsp.scale>1.01) inspReset();
-else inspSetScale(Math.min(2.5,imgInsp.maxScale),p.x,p.y);
+else inspSetScale(Math.min(Math.max(3,imgInsp.crispScale||3),imgInsp.maxScale),p.x,p.y);
 } else {
 imgInsp.lastTap={t:now,x:p.x,y:p.y};
 imgInsp.tx=drag.tx; imgInsp.ty=drag.ty; inspPaint();
@@ -9727,11 +10110,15 @@ else if(!cancelled) inspStartInertia();
 }
 vp.addEventListener("pointerup",function(ev){ endPointer(ev,false); });
 vp.addEventListener("pointercancel",function(ev){ endPointer(ev,true); });
-vp.addEventListener("pointerleave",function(ev){ if(ev.pointerType==="mouse") inspLoupeHide(); });
+/* v306: loupe stays put when the pointer leaves/lifts — only the
+Loupe button (or M) puts it away. */
 vp.addEventListener("wheel",function(ev){
 ev.preventDefault();
 var p=vpPoint(ev);
-inspSetScale(imgInsp.scale*Math.exp(-ev.deltaY*0.0016),p.x,p.y);
+if(imgInsp.loupe || ev.ctrlKey || ev.metaKey){
+imgInsp.loupePoint={x:p.x,y:p.y,touch:false};
+inspSetLoupePower(imgInsp.loupePower*Math.exp(-ev.deltaY*0.0022));
+} else inspSetScale(imgInsp.scale*Math.exp(-ev.deltaY*0.0016),p.x,p.y);
 },{passive:false});
 vp.addEventListener("dragstart",function(ev){ ev.preventDefault(); });
 document.addEventListener("keydown",function(ev){
@@ -9742,6 +10129,9 @@ else if(k==="+"||k==="="){ ev.preventDefault(); inspSetScale(imgInsp.scale*1.4);
 else if(k==="-"||k==="_"){ ev.preventDefault(); inspSetScale(imgInsp.scale/1.4); }
 else if(k==="0"){ ev.preventDefault(); inspReset(); }
 else if(k==="m"||k==="M"){ ev.preventDefault(); loupeBtn.click(); }
+else if(k==="["){ ev.preventDefault(); inspSetLoupePower(imgInsp.loupePower/1.5); }
+else if(k==="]"){ ev.preventDefault(); inspSetLoupePower(imgInsp.loupePower*1.5); }
+else if(k==="f"||k==="F"){ ev.preventDefault(); lb.querySelector("#lb-full").click(); }
 else if(k==="i"||k==="I"){ ev.preventDefault(); infoBtn.click(); }
 else if(k.indexOf("Arrow")===0){
 ev.preventDefault();
@@ -9766,12 +10156,15 @@ var it=imgInsp.items[imgInsp.idx], m=it.m, castBadge=mediaBadge(m);
 e.count.textContent=(imgInsp.idx+1).toLocaleString("en-GB")+" / "+n.toLocaleString("en-GB");
 /* Pairing (FC-HD-STALE-BITMAP): bitmap/caption/credit keyed by media id; generation token cancels stale loads. */
 imgInsp.token++; imgInsp.loupe=false; imgInsp.mediaId=m.id;
+inspAbortHiRes(); inspRevokeHiResUrl();
+if(lb._syncLoupeTools) lb._syncLoupeTools();
 e.frame.setAttribute("data-r65-lb-bundled","1");
 var token=imgInsp.token, mediaId=m.id;
-imgInsp.hiresStatus="idle"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.bundledW=0; imgInsp.bundledH=0; imgInsp.bundledFailed=false;
-imgInsp.aspect=4/3; imgInsp.maxScale=2;
+imgInsp.hiresStatus="idle"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresWidth=0; imgInsp.loupePoint=null; imgInsp.bundledW=0; imgInsp.bundledH=0; imgInsp.bundledFailed=false;
+imgInsp.hiresKind=null; imgInsp.hiresProgress=null; imgInsp.crispScale=1;
+imgInsp.aspect=4/3; imgInsp.maxScale=6;
 inspReset(); inspLoupeHide();
-if(e.loupe) e.loupe.style.backgroundImage="";
+if(e.loupeCanvas){ var _ctx=e.loupeCanvas.getContext("2d"); if(_ctx) _ctx.clearRect(0,0,e.loupeCanvas.width,e.loupeCanvas.height); }
 e.frame.dataset.mediaId=mediaId;
 e.hi.dataset.mediaId=mediaId;
 e.hi.onload=null; e.hi.onerror=null;
@@ -9787,6 +10180,7 @@ if(imgInsp.bundledW && imgInsp.bundledH && imgInsp.hiresStatus!=="loaded")
 imgInsp.aspect=imgInsp.bundledW/imgInsp.bundledH;
 e.img.style.visibility="";
 inspPill(inspBundledPill());
+if(typeof inspPickBitmap==="function") inspPickBitmap();
 inspFit(); inspUpdateMax(); inspResBadge();
 };
 e.img.onerror=function(){
@@ -9803,7 +10197,7 @@ e.plaque.setAttribute("data-media-id",m.id);
 e.plaque.setAttribute("data-record-id",it.r.id);
 var _mx=mediaMeta(m);
 var dims=_mx.native_width? _mx.native_width+" \u00d7 "+_mx.native_height+" px \u00b7 native file"
-: (_mx.width? _mx.width+" \u00d7 "+_mx.height+" px \u00b7 bundled view"
+: (_mx.width? "Original "+_mx.width+" \u00d7 "+_mx.height+" px \u00b7 bundled view dimensions not recorded"
 : (_mx.ready? "Not recorded in the pack \u2014 the resolution badge shows the loaded file\u2019s real pixels; zoom never invents detail" : "Loading\u2026"));
 var shared=sharedRecordsFor(m,it.r.id);
 e.plaque.innerHTML=
@@ -9896,11 +10290,13 @@ var lb=document.getElementById("lightbox");
 if(!lb || lb.hidden) return;
 var e=inspEls();
 imgInsp.token++; imgInsp.loupe=false; imgInsp.mediaId=null;
+inspAbortHiRes(); inspRevokeHiResUrl();
+if(lb._syncLoupeTools) lb._syncLoupeTools();
 inspStopInertia(); inspLoupeHide();
 if(e && e.hi){ e.hi.onload=null; e.hi.onerror=null; e.hi.src=""; e.hi.removeAttribute("src"); e.hi.classList.remove("on"); delete e.hi.dataset.mediaId; }
 if(e && e.img){ e.img.onload=null; e.img.onerror=null; delete e.img.dataset.mediaId; }
 if(e && e.frame) delete e.frame.dataset.mediaId;
-if(e && e.loupe) e.loupe.style.backgroundImage="";
+if(e && e.loupeCanvas){ var _c2=e.loupeCanvas.getContext("2d"); if(_c2) _c2.clearRect(0,0,e.loupeCanvas.width,e.loupeCanvas.height); }
 imgInsp.hiresStatus="idle"; imgInsp.hiresW=0; imgInsp.hiresH=0;
 lb.hidden=true; lbState.open=false;
 lockScroll(false);
@@ -9933,8 +10329,12 @@ hiNatural:e && e.hi? [e.hi.naturalWidth||0,e.hi.naturalHeight||0] : [0,0],
 hiVisible:!!(e && e.hi && e.hi.classList.contains("on")),
 viewport:e && e.vp? [e.vp.clientWidth,e.vp.clientHeight] : [0,0],
 transform:e && e.frame? e.frame.style.transform : null,
-loupe:imgInsp.loupe,loupeVisible:!!(e && e.loupe && !e.loupe.hidden),
-loupeFactor:+inspLoupeFactor().toFixed(3),info:imgInsp.info,
+loupe:imgInsp.loupe,loupeVisible:!!(e && e.loupe && !e.loupe.hidden),hiresWidth:imgInsp.hiresWidth,
+expanded:!!(e && e.lb && e.lb.classList.contains("expanded")),nativeFullscreen:!!document.fullscreenElement,
+loupeFactor:+inspLoupeFactor().toFixed(3),loupePower:imgInsp.loupePower,
+loupeTotal:+(imgInsp.scale*imgInsp.loupePower).toFixed(3),
+crispScale:+(imgInsp.crispScale||1).toFixed(3),hiresKind:imgInsp.hiresKind,
+hiresProgress:imgInsp.hiresProgress,info:imgInsp.info,
 dpr:inspDpr(),maxBasis:imgInsp.maxBasis||null,
 frameSize:e && e.frame? [Math.round(parseFloat(e.frame.style.width)||0),Math.round(parseFloat(e.frame.style.height)||0)] : [0,0],
 sourcePxPerScreenPxAtMax:(function(){ var nw=imgInsp.hiresStatus==="loaded"&&imgInsp.hiresW? imgInsp.hiresW : imgInsp.bundledW;
@@ -10138,7 +10538,7 @@ if(r.collection==="texts" && !r.text_metadata) textsNoMeta++;
 RECORDS.forEach(function(r){ (r.datings||[]).forEach(function(d){ var s=SOURCES[d.source_id]; if(d.evidence_classification==="ESTABLISHED"&&s&&s.source_tier==="community_hub") wikiEst++; }); });
 RELS.forEach(function(e){ var s=SOURCES[e.source_id]; if(e.evidence_classification==="ESTABLISHED"&&s&&s.source_tier==="community_hub") wikiEst++; });
 var ok=wikiEst===0 && bgGraded===0 && singleEst===0 && thinSources===0 && textsNoMeta===0 && mediaInc===0; /* thin scout records disclosed, not hidden: see detail */
-return {ok:ok, detail:"seven plain-language checks, counted live on this visit \u2014 Established-on-background-alone "+wikiEst+" \u00b7 background-only graded "+bgGraded+" (1,589 quarantined, confidence grade withdrawn) \u00b7 single-source Established "+singleEst+" \u00b7 thin records "+thinClaims+" (31 scout-expansion records added 29 Dec 2026, 16 deepened 30 Dec 2026 and 15 still thin at 4\u20136 claims, queued for expansion, never padded; any earlier thin record would also count here)"+" \u00b7 single-source records "+thinSources+" \u00b7 texts without catalogue details "+textsNoMeta+" \u00b7 pictures with incomplete licence or credit "+mediaInc+(ok? " \u2014 all zero (auditor IDs in the Charter)" : " \u2014 a check is not zero; the counts above name exactly where")};
+return {ok:ok, detail:"seven plain-language checks, counted live on this visit \u2014 Established-on-background-alone "+wikiEst+" \u00b7 background-only graded "+bgGraded+" (1,589 quarantined, confidence grade withdrawn) \u00b7 single-source Established "+singleEst+" \u00b7 thin records "+thinClaims+" (swarm v308 thin records labelled in their dossiers, queued for deepening, never padded)"+" \u00b7 single-source records "+thinSources+" \u00b7 texts without catalogue details "+textsNoMeta+" \u00b7 pictures with incomplete licence or credit "+mediaInc+(ok? " \u2014 all zero (auditor IDs in the Charter)" : " \u2014 a check is not zero; the counts above name exactly where")};
 });
 check("Every claim links to a source ID in the pack (referential integrity)",function(){
 var bad=0,links=0;
@@ -10975,12 +11375,13 @@ if(Object.keys(works).length<=1)sameWork++;
 return {background_only_graded_claims:bgOnly,same_work_established_only:sameWork};
 }
 var gate={
-counts:{records:554,claims:17396,sources:4133,relationships:1140,media:1192,photoless:3,established:2397,positions_records:82,positions:351},
+counts:{records:827,claims:18591,sources:4754,relationships:1159,media:1200,photoless:268,established:2426,positions_records:82,positions:351},
 search:function(name){
 var q=foldText(name||"");
 return RECORDS.filter(function(r){
 return foldText(r.title).indexOf(q)>-1 || q.indexOf(foldText(r.title))>-1
-|| (r.alternate_names||[]).some(function(a){ return foldText(a).indexOf(q)>-1; });
+|| (r.alternate_names||[]).some(function(a){ return foldText(a).indexOf(q)>-1; })
+|| foldText(searchAliasText(r)).indexOf(q)>-1;
 }).map(function(r){ return {id:r.id,name:r.title}; });
 },
 ask:function(query){
