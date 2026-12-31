@@ -112,7 +112,9 @@ function debatePanel(){loading("Debates");loadCore().then(function(c){
   list.map(function(r){return '<div class="c25-item">'+recordLink(r)+'<br><span class="c25-muted">'+r.claim_count+' claims · '+r.source_count+' sources · '+esc(span(r))+'</span></div>';}).join(""));});}
 function quizPanel(){loading("Evidence quiz");loadCore().then(function(c){
  var pool=c.records.filter(function(r){return r.claim_count>=5;});var r=pool[Math.floor(Math.random()*pool.length)];
- var opts=["ESTABLISHED","STRONGLY_SUPPORTED","PROVISIONAL","DISPUTED","UNKNOWN"];
+ /* v324: every grade in the pool is offerable — RETRACTED/HYPOTHESIS/
+ SUPERSEDED questions were unwinnable when omitted. */
+ var opts=Object.keys(TIERS);
  openDlg("Established or hypothesis?",
   '<p><strong>'+esc(r.title)+'</strong></p><p>What evidence label does this record carry?</p><div class="c25-row">'+
   opts.map(function(o){return '<button class="c25-btn" data-quiz="'+o+'">'+esc(TIERS[o].split(" — ")[0])+'</button>';}).join("")+'</div><div id="c25-quiz-out"></div>');

@@ -7,7 +7,7 @@ var SOURCES = ATLAS.sources, RECORDS = ATLAS.records, RELS = ATLAS.relationships
 var byId = {}; RECORDS.forEach(function(r){ byId[r.id]=r; });
 var CLASSES = ["ESTABLISHED","STRONGLY_SUPPORTED","PROVISIONAL","DISPUTED","HYPOTHESIS","UNKNOWN","RETRACTED","SUPERSEDED"];
 var CLASS_LABEL = {ESTABLISHED:"Established",STRONGLY_SUPPORTED:"Strongly supported",PROVISIONAL:"Provisional",DISPUTED:"Disputed",HYPOTHESIS:"Hypothesis",UNKNOWN:"Unknown",RETRACTED:"Retracted",SUPERSEDED:"Superseded"};
-/*data-r60-grade-parity*/var _CCP=["#0E7490","#1B5E3C","#5B6B82","#9A5B13","#6D28D9","#1A1D21","#B42318","#9D2C4A"],_CCN=["#22D3EE","#2DD4BF","#F5B544","#E59A3E","#A78BFA","#9AA5B5","#F07171","#F08BB4"];
+/*data-r60-grade-parity*/var _CCP=["#7A5510","#1B5E3C","#6B6257","#9A5B13","#8A4B2A","#211D18","#B42318","#9D2C4A"],_CCN=["#D4AA63","#9DBE7A","#F5B544","#E59A3E","#D08C4A","#A89A86","#F07171","#F08BB4"];
 function classColor(k){return (document.documentElement.getAttribute("data-theme")==="night"?_CCN:_CCP)[CLASSES.indexOf(k)];}
 var COLLS = [["all","All collections"],["civilisation","Civilisations"],["humans","Ancient humans"],["discovery","Discoveries"],["technology","Tools & technology"],["texts","Texts & scripts"],["unresolved","Unresolved"]];
 var COLL_LABEL = {civilisation:"Civilisation",humans:"Ancient humans",discovery:"Discovery",technology:"Tools & technology",texts:"Text & script",unresolved:"Unresolved"};
@@ -1537,26 +1537,34 @@ var HERO_WINGS=["civilisation","discovery","humans","technology","texts","unreso
 /* Round 57: true featured totals from core stubs, independent of which
 media files have loaded — Explore chips never print a loaded subset
 as if it were the total. */
-function featuredCounts(){
-/* v322 fix: mirror heroAllByWing exactly, including its source_url
-dedupe — the same Louvre tablet photograph is held on both the
-Ugaritic alphabet and Baal Cycle records, so counting it twice made
-the chip read 1,235 against a 1,234-slide deck. */
-var byWing={}, total=0, seenSource={}; HERO_WINGS.forEach(function(w){ byWing[w]=0; });
+/* v324: ONE canonical featured list. Eligibility (suppress/NC/
+licence/AI/share-alike) is applied BEFORE source_url dedupe, so an
+ineligible first copy can never block its eligible twin, and both
+the chips (featuredCounts) and the deck (heroAllByWing) are derived
+from this identical list — the count cannot flip with load timing. */
+function featuredListByWing(){
+var byWing={}, seenSource={}; HERO_WINGS.forEach(function(w){ byWing[w]=[]; });
 RECORDS.forEach(function(r){
 if(!(r.collection in byWing)) return;
 if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]) return;
 (r.media||[]).forEach(function(m){
 if(PICTURE_SUPPRESS[m.id] || NC_NOT_DISPLAYED[m.id]) return;
-var skey=m.source_url||null;
-if(skey){ if(seenSource[skey]) return; seenSource[skey]=1; }
 if(m.licence_status!=="recorded" || m.is_ai_generated) return;
 if(!state.sa && isShareAlike(m)) return;
-byWing[r.collection]++; total++;
+var skey=m.source_url||null;
+if(skey){ if(seenSource[skey]) return; seenSource[skey]=1; }
+byWing[r.collection].push({r:r,m:m});
 });
 });
-return {total:total, byWing:byWing};
+HERO_WINGS.forEach(function(w){ byWing[w].sort(function(a,b){ return a.m.id<b.m.id?-1:1; }); });
+return byWing;
 }
+function featuredCounts(){
+var byWing=featuredListByWing(), counts={}, total=0;
+HERO_WINGS.forEach(function(w){ counts[w]=byWing[w].length; total+=counts[w]; });
+return {total:total, byWing:counts};
+}
+window.__atlasFeaturedCounts=featuredCounts;
 function heroPoolByWing(){
 var byWing={};
 HERO_WINGS.forEach(function(w){ byWing[w]=[]; });
@@ -1623,21 +1631,12 @@ the remaining media with recorded licence, deterministic daily-shuffled and
 wing-interleaved. Deck metadata lives in JS only; the DOM mounts a
 strict 3-slot window (prev/active/next). */
 function heroAllByWing(){
-var byWing={}; HERO_WINGS.forEach(function(w){ byWing[w]=[]; });
-var seenSource={};
-RECORDS.forEach(function(r){
-if(!byWing[r.collection]) return;
-if(typeof PHOTO_WITHHELD!=="undefined" && PHOTO_WITHHELD[r.id]) return;
-(r.media||[]).forEach(function(m){
-if(PICTURE_SUPPRESS[m.id] || NC_NOT_DISPLAYED[m.id]) return;
-var skey=m.source_url||null;
-if(skey){ if(seenSource[skey]) return; seenSource[skey]=1; }
-if(MEDIA_FILES[m.id] && m.licence_status==="recorded" && !m.is_ai_generated && (state.sa || !isShareAlike(m))){
-byWing[r.collection].push({r:r,m:m});
-}
+/* Deck = canonical featured list restricted to files already loaded;
+when the media shard is in, deck length === featuredCounts total. */
+var canon=featuredListByWing(), byWing={};
+HERO_WINGS.forEach(function(w){
+byWing[w]=canon[w].filter(function(it){ return !!MEDIA_FILES[it.m.id]; });
 });
-});
-HERO_WINGS.forEach(function(w){ byWing[w].sort(function(a,b){ return a.m.id<b.m.id?-1:1; }); });
 return byWing;
 }
 function heroShuffle(arr,rnd){
@@ -1663,7 +1662,7 @@ return deck;
 window.__fillHeroPhoto=function(){
 var el=document.getElementById("hero-photo");
 if(!el || el.dataset.filled) return;
-el.dataset.deckFromFull=window.__atlasMediaReady?"1":"";
+el.dataset.deckFromFull=(window.__atlasMediaReady && (!window.__atlasGate || window.__atlasGate.allReady()))?"1":"";
 var daySeed=Math.floor(Date.now()/86400000);
 var heroWing="", heroSeed=daySeed;
 var slides=heroDeck(heroSeed,"",false);
@@ -2956,7 +2955,7 @@ h+='<div class="detail-topstep" role="group" aria-label="Previous and next recor
 h+='<p class="detail-meta">'+esc(r.record_status==="published"? "Published record" : "Record status: "+r.record_status)+' · Review status: not independently reviewed · AI-audited, not peer-reviewed</p>';
 /* C6-5: evidence composition bar — this record's claims grouped by type, computed from the bundle; dating
 assertions and attributions share one segment, exactly as the pack specifies, and are never dropped */
-var compGroups=[["primary_evidence","Primary evidence","#B08D57"],["dating","Dating & attribution","#C9A227"],["researcher_inference","Interpretations","#2DD4BF"],["uncertainty","Uncertainties","#94A3B8"],["dispute","Disputes","#FB923C"]];
+var compGroups=[["primary_evidence","Primary evidence","#B08D57"],["dating","Dating & attribution","#C9A227"],["researcher_inference","Interpretations","#9DBE7A"],["uncertainty","Uncertainties","#8A7D6B"],["dispute","Disputes","#FB923C"]];
 var compCount={primary_evidence:0,dating:0,researcher_inference:0,uncertainty:0,dispute:0};
 r.claims.forEach(function(c){ if(c.claim_type==="dating_assertion"||c.claim_type==="attribution") compCount.dating++; else if(compCount[c.claim_type]!=null) compCount[c.claim_type]++; });
 var compTotal=r.claims.length||1;
@@ -3893,7 +3892,7 @@ var _arcStyle={color:"#8a7a52",weight:1.8,opacity:.9,dash:null};
 var _DASH_NONE=[], _DASH_ARC_DISPUTED=[7,6], _DASH_ARC_CAUTION=[2.5,4], _DASH_HALO=[3,3];
 function arcStyle(cls){
 var st=_arcStyle;
-if(cls==="ESTABLISHED"){ st.color="#22D3EE"; st.weight=2.2; st.opacity=.95; st.dash=null; }
+if(cls==="ESTABLISHED"){ st.color="#D4AA63"; st.weight=2.2; st.opacity=.95; st.dash=null; }
 else if(cls==="STRONGLY_SUPPORTED"){ st.color="#C9A227"; st.weight=2.2; st.opacity=.95; st.dash=null; }
 else if(cls==="DISPUTED"){ st.color="#C98A2D"; st.weight=2.2; st.opacity=.95; st.dash=_DASH_ARC_DISPUTED; }
 else{
@@ -4199,7 +4198,7 @@ ctx.fillStyle="rgba(5,7,11,0.82)"; ctx.fill();
 ctx.lineWidth=1; ctx.strokeStyle="rgba(222,194,122,0.35)"; ctx.stroke();
 if(cls==="ESTABLISHED"){
 ctx.beginPath(); ctx.moveTo(x,y-rad); ctx.lineTo(x+rad*0.78,y); ctx.lineTo(x,y+rad); ctx.lineTo(x-rad*0.78,y); ctx.closePath();
-ctx.fillStyle=classColor("ESTABLISHED"); ctx.fill(); ctx.lineWidth=1.6; ctx.strokeStyle="#062A33"; ctx.stroke();
+ctx.fillStyle=classColor("ESTABLISHED"); ctx.fill(); ctx.lineWidth=1.6; ctx.strokeStyle="#3A2A10"; ctx.stroke();
 } else if(cls==="STRONGLY_SUPPORTED"){
 /* bronze circle */
 ctx.beginPath(); ctx.arc(x,y,rad*0.82,0,6.2832);
@@ -4208,7 +4207,7 @@ ctx.beginPath(); ctx.arc(x,y,2.4,0,6.2832); ctx.fillStyle="#241A08"; ctx.fill();
 } else if(cls==="PROVISIONAL" || cls==="HYPOTHESIS"){
 /* slate triangle */
 ctx.beginPath(); ctx.moveTo(x,y-rad); ctx.lineTo(x+rad*0.9,y+rad*0.72); ctx.lineTo(x-rad*0.9,y+rad*0.72); ctx.closePath();
-ctx.fillStyle=cls==="PROVISIONAL"? "#94A3B8" : col; ctx.fill(); ctx.lineWidth=1.4; ctx.strokeStyle="#14100A"; ctx.stroke();
+ctx.fillStyle=cls==="PROVISIONAL"? "#8A7D6B" : col; ctx.fill(); ctx.lineWidth=1.4; ctx.strokeStyle="#14100A"; ctx.stroke();
 } else if(cls==="DISPUTED"){
 /* amber broken ring */
 ctx.beginPath(); ctx.arc(x,y,rad*0.85,Math.PI*0.18,Math.PI*0.82); ctx.strokeStyle="#C98A2D"; ctx.lineWidth=3; ctx.stroke();
@@ -5511,7 +5510,7 @@ controller below, registered once for every surface. */
 function legendPanelHtml(){
 function shape(cls){
 var col=classColor(cls)||"#B08D57";
-if(cls==="ESTABLISHED") return '<polygon points="12,3 19,12 12,21 5,12" fill="#22D3EE" stroke="#062A33" stroke-width="1.4"/>';
+if(cls==="ESTABLISHED") return '<polygon points="12,3 19,12 12,21 5,12" fill="#D4AA63" stroke="#3A2A10" stroke-width="1.4"/>';
 if(cls==="STRONGLY_SUPPORTED") return '<circle cx="12" cy="12" r="7" fill="#CFA25B" stroke="#6E5320" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="#241A08"/>';
 if(cls==="PROVISIONAL"||cls==="HYPOTHESIS") return '<polygon points="12,4 20,19 4,19" fill="'+col+'" stroke="#14100A" stroke-width="1.2"/>';
 if(cls==="DISPUTED") return '<path d="M 5.5 8.5 A 7.5 7.5 0 0 1 18.5 8.5" fill="none" stroke="'+col+'" stroke-width="2.6"/><path d="M 18.5 15.5 A 7.5 7.5 0 0 1 5.5 15.5" fill="none" stroke="'+col+'" stroke-width="2.6"/><circle cx="12" cy="12" r="1.8" fill="'+col+'"/>';
@@ -5526,7 +5525,7 @@ return '<div class="lrow"><svg width="24" height="24" viewBox="0 0 24 24" aria-h
 }).join("");
 return '<h5>Pin shape — most cautious primary-evidence claim (the cautious figure; the record grade and any disputed/retracted claims are on the card)</h5>'+rows
 +'<h5>Coordinate precision</h5><div class="lrow"><span class="lkey">✛</span>Crosshair — exact site</div><div class="lrow"><span class="lkey">◍</span>Soft aura — settlement / complex extent</div><div class="lrow"><span class="lkey">◌</span>Dashed amber halo + hollow centre — regional / representative point, not the exact trench</div>'
-+'<h5>Evidence arcs</h5><div class="lrow"><svg width="26" height="8" viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="#C9A227" stroke-width="2.4"/></svg>Established / strongly supported</div><div class="lrow"><svg width="26" height="8" viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="#C98A2D" stroke-width="2.4" stroke-dasharray="5 4"/></svg>Disputed</div><div class="lrow"><svg width="26" height="8" viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="#94A3B8" stroke-width="2.4" stroke-dasharray="2 3"/></svg>Provisional / hypothesis / retired</div>'
++'<h5>Evidence arcs</h5><div class="lrow"><svg width="26" height="8" viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="#C9A227" stroke-width="2.4"/></svg>Established / strongly supported</div><div class="lrow"><svg width="26" height="8" viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="#C98A2D" stroke-width="2.4" stroke-dasharray="5 4"/></svg>Disputed</div><div class="lrow"><svg width="26" height="8" viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="#8A7D6B" stroke-width="2.4" stroke-dasharray="2 3"/></svg>Provisional / hypothesis / retired</div>'
 +'<div class="lrow"><svg width="26" height="8" viewBox="0 0 26 8"><line x1="1" y1="2.4" x2="25" y2="2.4" stroke="#C9A227" stroke-width="1.8"/><line x1="1" y1="5.6" x2="25" y2="5.6" stroke="#C9A227" stroke-width="1.8"/></svg>Double line — ancestry / lineage link (drawn only while Lineage arcs is on)</div>'
 +'<h5>What this map does not show</h5><p style="color:var(--ink3);font-size:.78rem;margin:4px 0">Era bands are Atlas convenience bands, not period definitions. No polity boundaries, palaeo-coastlines, or trade/migration routes are held — modern coastlines are never dressed as ancient, and proximity is never shown as contact or influence. Location role and uncertainty radius are not_recorded; a radius is added only where a source states it. Unlocated records are listed, never plotted at a guessed point. PeriodO period tracks (31 definitions, 21 records, authority + ARK) are wired on the Timeline.</p>'
 +'<p style="color:var(--ink3);font-size:.74rem;margin:9px 0 0">Flat map: drag to pan. Pinch or use + / − to zoom. Every circle drawn is tappable: at world scale, crowded pins gather into numbered bronze medallions — tap one to fly in, and every member is reachable within two taps. Dim ghost rings are sites outside the active era: they are fully tappable and open their record with an era note. Arcs are drawn only from bundle-recorded relationship data, with its source shown — tap one to inspect its source.</p>';
@@ -5748,7 +5747,11 @@ var token=++fsEnterToken;
 el.classList.add("expanded"); el.classList.add("fs-fixed");
 document.body.classList.add("fs-on");
 if(kind==="inspector"){
+/* v324 P0: fullscreen is photo edge-to-edge; plaque is an
+Info-only bottom sheet, hidden on entry. */
+el.classList.remove("lb-info-on");
 var p=el.querySelector("#lb-plaque"); if(p) p.hidden=true;
+var ib=el.querySelector("#lb-info-btn"); if(ib) ib.setAttribute("aria-pressed","false");
 }
 fsBtnState(true);
 fsRepaintAllCanvases();
@@ -5779,8 +5782,11 @@ fsExpandedEl=null; fsExpandedKind=null;
 if(el){
 el.classList.remove("expanded"); el.classList.remove("fs-fixed");
 if(kind==="inspector"){
+el.classList.remove("lb-info-on");
 var p=el.querySelector("#lb-plaque");
-if(p && typeof imgInsp!=="undefined") p.hidden=!imgInsp.info;
+if(p && typeof imgInsp!=="undefined"){ p.hidden=!imgInsp.info;
+el.classList.toggle("lb-info-off",!imgInsp.info);
+var ib2=el.querySelector("#lb-info-btn"); if(ib2) ib2.setAttribute("aria-pressed",imgInsp.info?"true":"false"); }
 }
 }
 document.body.classList.remove("fs-on");
@@ -5915,7 +5921,7 @@ var img=_pxCtx.getImageData(0,0,sw,sh).data, oc=0,la=0,pn=0;
 for(var i=0;i<img.length;i+=4){ /* every sampled pixel */
 var r=img[i],g=img[i+1],b=img[i+2], sum=r+g+b;
 if((b>200&&g>170&&r<120) || (r>200&&g>165&&b>=90&&b<175) || (g>190&&b>160&&r<110)) pn++; /* pin + medallion colours: cyan diamond, gold count text, teal ring */
-else if(sum>64 && sum<150 && b>=r) la++; /* bronze land #1A1D26 + shading */
+else if(sum>64 && sum<150 && b>=r) la++; /* bronze land #211D18 + shading */
 else if(sum<=64) oc++; /* obsidian backdrop + abyssal ocean */
 }
 pxCache={ocean:oc,land:la,pin:pn};
@@ -6565,7 +6571,7 @@ return keep.map(function(i){ return ticks[i]; });
 }
 /* ---------- C6-3: timeline swimlanes — records grouped by collection, in collection order ---------- */
 var COLL_ORDER={civilisation:0,humans:1,discovery:2,technology:3,texts:4,unresolved:5};
-var COLL_COLOR={civilisation:"#C9A227",humans:"#2DD4BF",discovery:"#B08D57",technology:"#FB923C",texts:"#A78BFA",unresolved:"#94A3B8"};
+var COLL_COLOR={civilisation:"#C9A227",humans:"#9DBE7A",discovery:"#B08D57",technology:"#FB923C",texts:"#D08C4A",unresolved:"#8A7D6B"};
 /* C11-3: timeline row bindings — rows are divs (a row carries its own
 Show on World Atlas button, which a <button> row could not nest), so
 click, keyboard and map-jump wiring all live here. */
@@ -9324,6 +9330,17 @@ try{ name=decodeURIComponent(name); }catch(e){}
 return {host:fm[1].toLowerCase(),name:name};
 }
 var fp=String(m.file_path_or_url||"");
+/* v325 pixel fix: museum IIIF full-size, Met original, direct remote
+originals, and Special:FilePath thumbs all upgrade to the sharpest
+recorded file — never a re-encoded thumbnail. */
+var iiif=fp.match(/^(https?:\/\/.+?)\/full\/(?:full|max|\d+,|,\d+|pct:[\d.]+)\/[^/]+\/[^/]+\.(?:jpg|png|webp)$/i);
+if(iiif) return iiif[1]+"/full/max/0/default.jpg";
+if(/images\.metmuseum\.org\//i.test(fp))
+return fp.replace(/\/(?:web-large|web-additional|mobile-large)\//i,"/original/");
+var sfp=fp.match(/Special:FilePath\/([^?#]+)/i);
+if(sfp){ var sn=sfp[1]; try{ sn=decodeURIComponent(sn); }catch(e){}
+sn=sn.replace(/^File:/i,"");
+return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(sn)+(original? "" : "?width="+width); }
 var wm=fp.match(/^https?:\/\/([a-z0-9.-]*wikimedia\.org)\/(.+)$/i);
 if(wm){
 var parts=wm[2].split(/[?#]/)[0].split("/").filter(function(s){ return s.length; });
@@ -9334,6 +9351,7 @@ var ti=parts.indexOf("thumb");
 var raw=(ti>=0 && parts.length>ti+3)? parts[ti+3] : last;
 var name=raw;
 try{ name=decodeURIComponent(raw); }catch(e){}
+name=name.replace(/^File:/i,"");
 if(name){
 var page=last.match(/(?:^|-)page(\d+)-/i);
 return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name)
@@ -9342,7 +9360,12 @@ return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent
 }
 }
 var sf=sourceFile();
-if(sf) return "https://"+sf.host+"/wiki/Special:FilePath/"+encodeURIComponent(sf.name)+(original? "" : "?width="+width);
+if(sf) return "https://"+sf.host+"/wiki/Special:FilePath/"+encodeURIComponent(sf.name.replace(/^File:/i,""))+(original? "" : "?width="+width);
+/* Direct recorded remote original (museum CDN etc.): use as-is. */
+if(/^https?:\/\//i.test(fp) && /\.(jpe?g|png|webp|gif)(\?|$)/i.test(fp)) return fp;
+var su=String(m.source_url||"");
+var iiif2=su.match(/^(https?:\/\/.+?)\/full\/(?:full|max|\d+,|,\d+|pct:[\d.]+)\/[^/]+\/[^/]+\.(?:jpg|png|webp)$/i);
+if(iiif2) return iiif2[1]+"/full/max/0/default.jpg";
 return null;
 }
 function inspEls(){
@@ -9555,10 +9578,17 @@ var name=String(meta.source_url||m.file_path_or_url||"");
 var ext=(name.split(/[?#]/)[0].match(/\.([A-Za-z0-9]{2,5})$/)||[])[1];
 ext=ext? ext.toLowerCase() : "";
 var raster=/^(jpe?g|png|webp|gif)$/.test(ext);
-if(raster) return [{kind:"original",width:"original",label:"original full-resolution file"},
+/* v325: progressive sharpening. The original alone can be 5-15 MB;
+zooming before it landed showed the ~900px bundled pixels (Jake,
+31 Dec). A 1,920px rendition (>2x bundled; 2,048 snaps to the original on Wikimedia) paints in a fraction of
+the time, then the ORIGINAL full-resolution file loads behind it and
+swaps in — pixels get better twice, never worse. */
+if(raster) return [{kind:"rendition",width:1920,label:"1,920px sharp rendition",then:1},
+{kind:"original",width:"original",label:"original full-resolution file"},
 {kind:"rendition",width:3840,label:"3,840px-wide rendition"},
 {kind:"rendition",width:1920,label:"1,920px-wide rendition"}];
-return [{kind:"rendition",width:8000,label:"8,000px-wide rendition of the original"},
+return [{kind:"rendition",width:1920,label:"1,920px sharp rendition",then:1},
+{kind:"rendition",width:8000,label:"8,000px-wide rendition of the original"},
 {kind:"rendition",width:3840,label:"3,840px-wide rendition"},
 {kind:"rendition",width:1920,label:"1,920px-wide rendition"}];
 }
@@ -9568,7 +9598,7 @@ if(imgInsp.hiresAbort){ try{ imgInsp.hiresAbort.abort(); }catch(e){} imgInsp.hir
 function inspRevokeHiResUrl(){
 if(imgInsp.hiresObjectUrl){ try{ URL.revokeObjectURL(imgInsp.hiresObjectUrl); }catch(e){} imgInsp.hiresObjectUrl=null; }
 }
-function inspLoadHiRes(stageIdx){
+function inspLoadHiRes(stageIdx,keepCurrent){
 var e=inspEls(); if(!e) return;
 var it=imgInsp.items[imgInsp.idx]; if(!it) return;
 var mediaId=it.m.id;
@@ -9589,8 +9619,10 @@ return;
 }
 if(stageIdx===0 && imgInsp.mediaId===mediaId && (imgInsp.hiresStatus==="loaded"
 || imgInsp.hiresStatus==="loading")) return;
+var hadBitmap=!!keepCurrent && imgInsp.hiresStatus==="loaded" && imgInsp.hiresW>0;
 inspAbortHiRes();
-imgInsp.hiresStatus="loading"; imgInsp.hiresWidth=stage.width; imgInsp.hiresKind=stage.kind;
+if(!hadBitmap) imgInsp.hiresStatus="loading";
+imgInsp.hiresWidth=stage.width; imgInsp.hiresKind=stage.kind;
 imgInsp.hiresTryAt=Date.now(); imgInsp.hiresProgress=0;
 var nativeTxt=(meta.native_width? " "+meta.native_width.toLocaleString("en-GB")+"\u00d7"
 +meta.native_height.toLocaleString("en-GB")+" px" : "");
@@ -9603,13 +9635,16 @@ var settled=false;
 function fail(){
 if(settled || stale()) return;
 settled=true; clearTimeout(timer); inspAbortHiRes();
+if(hadBitmap){ /* original failed: the sharp rendition stays, honestly */
+imgInsp.hiresStatus="loaded"; inspPill(null); inspUpdateMax(); inspResBadge(); return; }
+if(stageIdx<stages.length-1 && stages[stageIdx].then==null){ inspLoadHiRes(stageIdx+1); return; }
 if(stageIdx<stages.length-1){ inspLoadHiRes(stageIdx+1); return; }
 imgInsp.hiresStatus="fallback"; imgInsp.hiresW=0; imgInsp.hiresH=0; imgInsp.hiresKind=null;
 imgInsp.hiresProgress=null;
 e.hi.removeAttribute("src"); e.hi.classList.remove("on");
 inspUpdateMax(); inspPill(inspBundledPill()); inspResBadge();
 }
-var timer=setTimeout(fail,stageIdx===0? 60000 : 30000);
+var timer=setTimeout(fail,stage.kind==="original"? 120000 : 45000);
 function paint(src){
 if(settled || stale()){ if(src && src.indexOf("blob:")===0){ try{ URL.revokeObjectURL(src); }catch(err){} } return; }
 e.hi.onload=function(){
@@ -9623,6 +9658,10 @@ inspPickBitmap(); /* cross-fade over the bundled frame when sharper */
 inspFit(); inspUpdateMax(); inspResBadge();
 if(imgInsp.loupe && imgInsp.loupePoint) inspLoupeAt(imgInsp.loupePoint.x,imgInsp.loupePoint.y,imgInsp.loupePoint.touch);
 var bp=inspBundledPill();
+if(stage.then!=null && imgInsp.hiresW>imgInsp.bundledW){
+inspPill("Sharp "+imgInsp.hiresW.toLocaleString("en-GB")+"\u00d7"+imgInsp.hiresH.toLocaleString("en-GB")
++" px loaded \u2014 loading the original full-resolution file for maximum detail\u2026");
+inspLoadHiRes(stage.then,true); return; }
 if(bp) inspPill(bp);
 else if(imgInsp.hiresW>imgInsp.bundledW){
 inspPill((stage.kind==="original"? "Original loaded " : "High-res loaded ")
@@ -9679,6 +9718,7 @@ paint(obj);
 if(stale() || settled) return;
 if(err && err.name==="AbortError") return;
 imgInsp.hiresAbort=null;
+if(hadBitmap){ fail(); return; }
 paint(url); /* CORS/fetch refused: plain image load, same exact source */
 });
 } else paint(url);
@@ -9719,7 +9759,11 @@ L=Math.min(L,W-8,H-8);
 var f=inspLoupeFactor();
 var u=0.5+(px-W/2-imgInsp.tx)/(imgInsp.scale*imgInsp.fitW);
 var v=0.5+(py-H/2-imgInsp.ty)/(imgInsp.scale*imgInsp.fitH);
-if(u<-0.02||u>1.02||v<-0.02||v>1.02){ e.loupe.hidden=true; e.reticle.hidden=true; return; }
+/* v324: clamp the sample point to the image edges — corners,
+inscriptions and scale bars stay inspectable; never hide. */
+u=Math.max(0,Math.min(1,u)); v=Math.max(0,Math.min(1,v));
+px=Math.max(0,Math.min(W,px)); py=Math.max(0,Math.min(H,py));
+imgInsp.loupePoint={x:px,y:py,touch:!!isTouch};
 var src=inspLoupeSource(e,it);
 e.loupe.style.width=L+"px"; e.loupe.style.height=L+"px";
 var cv=e.loupeCanvas;
@@ -9731,7 +9775,7 @@ var ctx=cv.getContext("2d");
 if(ctx){
 ctx.imageSmoothingEnabled=true;
 try{ ctx.imageSmoothingQuality="high"; }catch(err){}
-ctx.fillStyle="#0b0e14"; ctx.fillRect(0,0,bw,bw);
+ctx.fillStyle="#14100A"; ctx.fillRect(0,0,bw,bw);
 /* Source crop: the loupe shows L/f screen px of the displayed
 image, i.e. that fraction of the native bitmap, centred on the
 finger point and drawn 1:1 into device pixels when the source
@@ -9845,10 +9889,19 @@ lb.querySelector("#lb-loupe-in").addEventListener("click",function(){ inspSetLou
 lb.querySelector("#lb-loupe-out").addEventListener("click",function(){ inspSetLoupePower(imgInsp.loupePower/1.5); });
 var infoBtn=lb.querySelector("#lb-info-btn");
 infoBtn.addEventListener("click",function(){
+if(typeof fsExpandedKind!=="undefined" && fsExpandedKind==="inspector"){
+/* Fullscreen: Info toggles the bottom-sheet plaque only; the
+photograph stays edge-to-edge underneath. */
+var on=!lb.classList.contains("lb-info-on");
+lb.classList.toggle("lb-info-on",on);
+e.plaque.hidden=!on;
+infoBtn.setAttribute("aria-pressed",on? "true":"false");
+} else {
 imgInsp.info=!imgInsp.info;
 infoBtn.setAttribute("aria-pressed",imgInsp.info? "true":"false");
-e.plaque.hidden=!imgInsp.info
-|| (typeof fsExpandedKind!=="undefined" && fsExpandedKind==="inspector");
+e.plaque.hidden=!imgInsp.info;
+lb.classList.toggle("lb-info-off",!imgInsp.info);
+}
 inspFit();
 });
 function vpPoint(ev){
@@ -10088,9 +10141,12 @@ var rid=b.getAttribute("data-shared-record"), mid=b.getAttribute("data-shared-me
 closeLightbox(true); openRecord(rid,false,null,mid);
 });
 });
-e.plaque.hidden=!imgInsp.info
-|| (typeof fsExpandedKind!=="undefined" && fsExpandedKind==="inspector");
-var ib=lb.querySelector("#lb-info-btn"); if(ib) ib.setAttribute("aria-pressed",imgInsp.info? "true":"false");
+e.plaque.hidden=(typeof fsExpandedKind!=="undefined" && fsExpandedKind==="inspector")
+? !lb.classList.contains("lb-info-on") : !imgInsp.info;
+lb.classList.toggle("lb-info-off",!imgInsp.info);
+var ib=lb.querySelector("#lb-info-btn"); if(ib) ib.setAttribute("aria-pressed",
+((typeof fsExpandedKind!=="undefined" && fsExpandedKind==="inspector")
+? lb.classList.contains("lb-info-on") : imgInsp.info)? "true":"false");
 e.plaque.querySelector("#lb-open").addEventListener("click",function(){
 if(_generic && !(window.byId && byId[it.r.id])){ if(!_mx.source_url) closeLightbox(); return; }
 var id=it.r.id, mid=it.m.id; closeLightbox(true); openRecord(id,false,null,mid);

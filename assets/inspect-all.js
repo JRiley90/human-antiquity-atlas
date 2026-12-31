@@ -122,6 +122,10 @@
             links[i].classList.contains("lab-tp-source") || links[i].classList.contains("srclink")) { source = href; break; }
       }
     }
+    if (!source) {
+      var um = (caption + " " + context).match(/https?:\/\/[^\s"'<>]+/);
+      if (um) source = um[0].replace(/[).,;]+$/, "");
+    }
     var licText = img.getAttribute("data-inspect-licence") || caption + " " + context;
     var lic = licenceInfo(licText);
     var credit = img.getAttribute("data-inspect-credit") || "";
@@ -157,6 +161,14 @@
     if (!src) src = wikimediaThumb(c.source);
     if (!src) return null;
     var hires = img.getAttribute("data-inspect-hires") || img.getAttribute("data-hires") || "";
+    if (!hires && img.getAttribute("srcset")) {
+      var best = "", bestW = 0;
+      img.getAttribute("srcset").split(",").forEach(function (part) {
+        var bits = part.trim().split(/\s+/), w = parseInt((bits[1] || "").replace(/\D/g, ""), 10) || 0;
+        if (bits[0] && w >= bestW) { bestW = w; best = bits[0]; }
+      });
+      if (best) hires = best;
+    }
     var id = "inspect_" + hash(src + "|" + c.title + "|" + (img.getAttribute("data-tp") || ""));
     var m = {
       id: id, __generic: true, __surface: surfaceOf(img), __src: src,
@@ -168,7 +180,8 @@
       commercial_safe: c.licence.code && !/NC/.test(c.licence.code) ? 1 : 0,
       licence_status: c.licence.code ? "recorded" : "", is_ai_generated: false
     };
-    if (window.MEDIA_FILES) window.MEDIA_FILES[id] = src;
+    /* v324: generic items never pollute MEDIA_FILES (counts read it);
+       openInspector registers the opened item itself. */
     return { r: { id: id, title: c.title, collection: m.__surface, claims: [],
       summary_classification: "UNKNOWN" }, m: m };
   }
@@ -198,14 +211,16 @@
     var src = img.currentSrc || img.getAttribute("src") || wikimediaThumb(e[6]);
     if (!src) return null;
     var lic = licenceInfo(e[5] || e[4]);
+    var rpSource = e[6] || ((String(e[4] || "").match(/https?:\/\/[^\s"'<>]+/) || [])[0] || "").replace(/[).,;]+$/, "");
     var id = "inspect_rp_" + rid;
     var m = { id: id, __generic: true, __surface: surfaceOf(img), __src: src,
       caption: e[3] || img.alt, alt: img.alt || e[3], media_source: cleanCredit(e[4], lic.label),
       licence: lic.label || e[5] || "", licence_code: lic.code, licence_url: lic.url,
-      source_url: e[6] || "", file_path_or_url: e[6] || src,
+      source_url: rpSource, file_path_or_url: rpSource || src,
       commercial_safe: lic.code && !/NC/.test(lic.code) ? 1 : 0,
       licence_status: lic.code ? "recorded" : "", is_ai_generated: false };
-    if (window.MEDIA_FILES) window.MEDIA_FILES[id] = src;
+    /* v324: generic items never pollute MEDIA_FILES (counts read it);
+       openInspector registers the opened item itself. */
     return { r: r, m: m };
   }
   function textPhotoItem(img) {
@@ -305,7 +320,7 @@
   style.textContent =
     "img[data-inspectable=\"1\"]{cursor:zoom-in}" +
     ".inspect-wrap{display:block;position:relative}" +
-    "body:has(.lightbox:not([hidden])) .bottomnav,body:has(.lightbox:not([hidden])) .topbar{display:none!important}.lightbox{height:100%!important;max-height:none!important;max-width:none!important;inset:0!important;z-index:1000;overflow:hidden!important;background:#050504}#lb-plaque{flex:1 1 auto!important;min-height:0;max-height:none!important;overflow-y:auto!important;background:var(--bg-canvas,#f4ecd8)} .inspect-cue{position:absolute;left:8px;top:8px;z-index:4;pointer-events:none;" +
+    "body:has(.lightbox:not([hidden])) .bottomnav,body:has(.lightbox:not([hidden])) .topbar{display:none!important}.lightbox{height:100%!important;max-height:none!important;max-width:none!important;inset:0!important;z-index:1000;overflow:hidden!important;background:#050504}#lb-plaque{flex:0 1 auto;min-height:0;max-height:46dvh;overflow-y:auto;background:var(--bg-canvas,#f4ecd8)}.lightbox.lb-info-off .lb-stage{flex:1 1 auto!important;min-height:0} .inspect-cue{position:absolute;left:8px;top:8px;z-index:4;pointer-events:none;" +
     "min-height:32px;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;" +
     "background:rgba(16,15,12,.88);border:1px solid rgba(255,255,255,.55);color:#fff;" +
     "font:700 13px/1.2 system-ui,sans-serif;text-shadow:0 1px 2px #000}" +
@@ -313,8 +328,22 @@
     "@media(max-width:640px){.inspect-cue{font-size:12px;padding:4px 8px}}";
   document.head.appendChild(style);
 
+  var warmed = {};
   document.addEventListener("pointerdown", function (e) {
     down = { x: e.clientX, y: e.clientY, t: Date.now() };
+    /* v325: start the sharp rendition downloading at touch-down, so
+       by the time Jake zooms the better pixels are already there. */
+    try {
+      var img = e.target && e.target.tagName === "IMG" ? e.target : null;
+      if (img && isContent(img) && typeof window.hiResUrlFor === "function") {
+        var it = resolveItem(img);
+        if (it && it.m && !warmed[it.m.id]) {
+          var u = window.hiResUrlFor(it.m, 1920);
+          if (u) { warmed[it.m.id] = 1; var pre = new Image();
+            pre.referrerPolicy = "no-referrer"; pre.src = u; }
+        }
+      }
+    } catch (err) {}
   }, true);
   document.addEventListener("click", function (e) {
     var t = e.target;

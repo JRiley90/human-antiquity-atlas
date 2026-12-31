@@ -1,0 +1,118 @@
+/* v326 benchmark layer: daily discovery, 5-min journeys, meanwhile-elsewhere,
+near-me, fading review, offline shell. Additive, lazy, no counts changed,
+no competitor content copied — generic mechanics on Atlas records only. */
+(function(){"use strict";
+var core=null,coreP=null,dlg,bodyEl,titleEl,lastFocus=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function yr(y){return y==null?"date not securely known":y<0?Math.abs(y).toLocaleString("en-GB")+" BCE":y+" CE";}
+function span(r){return yr(r.dating_start)+(r.dating_end!=null&&r.dating_end!==r.dating_start?" – "+yr(r.dating_end):"");}
+function loadCore(){if(core)return Promise.resolve(core);if(coreP)return coreP;
+ if(window.__atlasCritic25&&window.__atlasCritic25.loadCore){coreP=window.__atlasCritic25.loadCore().then(function(c){core=c;return c;});return coreP;}
+ coreP=fetch("assets/data/atlas-core-index.json?v="+(window.__ATLAS_BUILD_ID||"")).then(function(r){return r.json();}).then(function(d){
+  var cols=d.columns;core={counts:d.counts,classes:d.classes,collections:d.collections,records:d.records.map(function(row){var o={};cols.forEach(function(c,i){o[c]=row[i];});o.gradeName=d.classes[o.grade];return o;})};
+  core.byId={};core.records.forEach(function(r){core.byId[r.id]=r;});return core;});return coreP;}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+function today(){return new Date().toISOString().slice(0,10);}
+function ensureDlg(){if(dlg)return;var st=document.createElement("style");st.textContent=
+ "#b326-card-home{margin:8px;padding:12px;border:1px solid rgba(200,170,90,.55);border-radius:14px;background:linear-gradient(160deg,#241c12,#171410);color:#f3ead8}"+
+ "#b326-card-home h2{font-size:18px;margin:0 0 4px}.b326-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}"+
+ ".b326-btn{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid rgba(200,170,90,.65);background:#2a2115;color:#f3ead8;cursor:pointer;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}"+
+ ".b326-btn:focus-visible{outline:3px solid #e8c877;outline-offset:2px}.b326-muted{opacity:.85;font-size:14px}"+
+ "#b326-dlg{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.74);display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));box-sizing:border-box}"+
+ "#b326-card{background:#171410;color:#f3ead8;width:min(680px,100%);max-height:calc(100dvh - 72px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;padding:18px 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));line-height:1.5;box-sizing:border-box}"+
+ "#b326-card h2{margin:0 96px 10px 0;font-size:21px;overflow-wrap:anywhere}#b326-card a{color:#e8c877}#b326-close{float:right;margin:0 0 8px 12px}"+
+ ".b326-item{border-top:1px solid rgba(200,170,90,.3);padding:10px 0}.b326-meter{height:8px;background:#3a2f1e;border-radius:99px;overflow:hidden}.b326-meter i{display:block;height:100%;background:#c9a45c}"+
+ "@media(prefers-reduced-motion:reduce){#b326-dlg *{transition:none!important}}";
+ document.head.appendChild(st);dlg=document.createElement("div");dlg.id="b326-dlg";dlg.hidden=true;
+ dlg.innerHTML='<div id="b326-card" role="dialog" aria-modal="true" aria-labelledby="b326-title"><button class="b326-btn" id="b326-close">Close</button><h2 id="b326-title"></h2><div id="b326-body"></div></div>';
+ document.body.appendChild(dlg);bodyEl=dlg.querySelector("#b326-body");titleEl=dlg.querySelector("#b326-title");
+ dlg.querySelector("#b326-close").addEventListener("click",closeDlg);
+ dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dlg.hidden)closeDlg();});}
+function openDlg(t,h){ensureDlg();lastFocus=document.activeElement;titleEl.textContent=t;bodyEl.innerHTML=h;dlg.hidden=false;dlg.querySelector("#b326-close").focus();}
+function closeDlg(){if(dlg)dlg.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function link(r){return '<a href="#/record/'+encodeURIComponent(r.id)+'">'+esc(r.title)+'</a>';}
+function meta(r){return esc(span(r))+" · "+esc(r.modern_country||"place not securely known")+" · "+esc((r.gradeName||"").replace(/_/g," "))+" · "+r.claim_count+" claims · "+r.source_count+" sources";}
+function streak(){var s=store("atlas-best326-streak")||{days:[]};return s;}
+function complete(id){var s=streak();if(s.days.indexOf(today())<0)s.days.push(today());store("atlas-best326-streak",s);
+ var rev=store("atlas-best326-review")||{};if(!rev[id])rev[id]={due:Date.now()+864e5,step:0};store("atlas-best326-review",rev);return s.days.length;}
+function daily(){openDlg("Today in Deep Time","<p>Loading…</p>");loadCore().then(function(c){
+ var pool=c.records.filter(function(r){return r.claim_count>=8&&r.source_count>=3;});
+ var seed=0,t=today();for(var i=0;i<t.length;i++)seed=(seed*31+t.charCodeAt(i))>>>0;
+ var r=pool[seed%pool.length];var done=(streak().days.indexOf(today())>-1);
+ openDlg("Today in Deep Time",
+  "<p class='b326-muted'>One discovery, one prediction, under a minute. Same for everyone today — no account, no guilt streak.</p>"+
+  "<p><strong>"+esc(r.title)+"</strong><br><span class='b326-muted'>"+esc(span(r))+" · "+esc(r.modern_country||"place not securely known")+"</span></p>"+
+  "<p>Before you open it: what evidence label does it carry?</p><div class='b326-row'>"+
+  c.classes.map(function(g){return '<button class="b326-btn" data-b326-predict="'+esc(g)+'">'+esc(g.replace(/_/g," "))+"</button>";}).join("")+
+  "</div><div id='b326-daily-out'>"+(done?"<p>✓ Today's discovery completed. Streak days: "+streak().days.length+"</p>":"")+"</div>");
+ bodyEl.querySelectorAll("[data-b326-predict]").forEach(function(b){b.addEventListener("click",function(){
+  var ok=b.getAttribute("data-b326-predict")===r.gradeName;var n=complete(r.id);
+  document.getElementById("b326-daily-out").innerHTML="<p>"+(ok?"Correct.":"Not quite — and that gap is the lesson.")+" Label: <strong>"+esc(r.gradeName.replace(/_/g," "))+"</strong>. "+r.claim_count+" claims from "+r.source_count+" sources.</p><p>"+link(r)+"</p><p class='b326-muted'>✓ Completed · "+n+" discovery day"+(n===1?"":"s")+" · saved to Fading review for tomorrow.</p>";});});
+ });}
+var JOURNEYS=[["First cities & writing",["uruk","sumerian-king-list","epic-of-gilgamesh-standard-babylonian","rosetta-stone","linear-b-ventris-decipherment"]],
+ ["Pyramids & power",["ancient-egypt-old-kingdom","saqqara-step-pyramid-djoser","great-pyramid-of-khufu","pyramid-of-khafre","pyramid-texts-unas"]],
+ ["Mysteries, honestly",["phaistos-disc","linear-a-script","indus-script-decipherment-claims","voynich-manuscript","indus-valley-harappan-civilisation"]]];
+function journeys(){openDlg("Five-minute journeys","<p>Loading…</p>");loadCore().then(function(c){
+ var prog=store("atlas-best326-journeys")||{};
+ openDlg("Five-minute journeys","<p class='b326-muted'>Five real records, look → predict → evidence. Progress saved on this device.</p>"+
+  JOURNEYS.map(function(j,ji){var stops=j[1].map(function(id){return c.byId[id];}).filter(Boolean);
+   var done=stops.filter(function(r){return prog[r.id];}).length;
+   return "<div class='b326-item'><strong>"+esc(j[0])+"</strong> <span class='b326-muted'>"+done+"/"+stops.length+"</span><div class='b326-meter'><i style='width:"+(stops.length?done/stops.length*100:0)+"%'></i></div>"+
+   stops.map(function(r,i){return "<div><label><input type='checkbox' data-b326-stop='"+esc(r.id)+"' "+(prog[r.id]?"checked":"")+"> "+(i+1)+". "+link(r)+"</label> <span class='b326-muted'>"+esc(span(r))+"</span></div>";}).join("")+"</div>";}).join(""));
+ bodyEl.querySelectorAll("[data-b326-stop]").forEach(function(cb){cb.addEventListener("change",function(){prog[cb.getAttribute("data-b326-stop")]=cb.checked;store("atlas-best326-journeys",prog);if(cb.checked)complete(cb.getAttribute("data-b326-stop"));});});
+ });}
+function meanwhile(){openDlg("Meanwhile, elsewhere","<p>Loading…</p>");loadCore().then(function(c){
+ var dated=c.records.filter(function(r){return r.dating_start!=null;});
+ openDlg("Meanwhile, elsewhere","<p class='b326-muted'>Drag the year: every dated record alive then, grouped by modern country. Same time never means connected. Undated records ("+(c.records.length-dated.length)+") excluded, never guessed.</p>"+
+  "<label>Year <strong id='b326-yr'>1000 BCE</strong><input id='b326-year' type='range' min='-10000' max='2000' step='10' value='-1000' aria-label='Year for meanwhile elsewhere' style='width:100%;min-height:44px'></label><div id='b326-mw-out'></div>");
+ var sl=document.getElementById("b326-year");
+ function upd(){var y=+sl.value;document.getElementById("b326-yr").textContent=yr(y);
+  var alive=dated.filter(function(r){return Math.min(r.dating_start,r.dating_end)<=y&&Math.max(r.dating_start,r.dating_end)>=y;});
+  var by={};alive.forEach(function(r){var k=r.modern_country||"Place not securely known";(by[k]=by[k]||[]).push(r);});
+  var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length;}).slice(0,10);
+  document.getElementById("b326-mw-out").innerHTML="<p><strong>"+alive.length+"</strong> dated records span "+yr(y)+" across "+Object.keys(by).length+" modern countries.</p>"+
+   keys.map(function(k){return "<div class='b326-item'><strong>"+esc(k)+"</strong> <span class='b326-muted'>"+by[k].length+"</span><br>"+by[k].slice(0,4).map(link).join(" · ")+"</div>";}).join("");}
+ sl.addEventListener("input",upd);upd();});}
+function nearMe(){openDlg("Ancient places near me","<p>Your location stays on this device — it is never sent anywhere. Only records with securely recorded coordinates are ranked; unlocated records are never guessed onto a map.</p><div class='b326-row'><button class='b326-btn' id='b326-locate'>Use my location</button></div><div id='b326-near-out'></div>");
+ document.getElementById("b326-locate").addEventListener("click",function(){var out=document.getElementById("b326-near-out");
+  if(!navigator.geolocation){out.innerHTML="<p>Location is not available in this browser.</p>";return;}
+  out.innerHTML="<p>Finding you…</p>";
+  navigator.geolocation.getCurrentPosition(function(pos){loadCore().then(function(c){
+   var la=pos.coords.latitude,lo=pos.coords.longitude;
+   function km(r){var p=Math.PI/180,dLa=(r.latitude-la)*p,dLo=(r.longitude-lo)*p,a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(la*p)*Math.cos(r.latitude*p)*Math.sin(dLo/2)*Math.sin(dLo/2);return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+   var list=c.records.filter(function(r){return r.latitude!=null&&r.longitude!=null;}).map(function(r){return{r:r,km:km(r)};}).sort(function(a,b){return a.km-b.km;}).slice(0,12);
+   out.innerHTML=list.map(function(x){return "<div class='b326-item'>"+link(x.r)+"<br><span class='b326-muted'>"+Math.round(x.km).toLocaleString("en-GB")+" km · "+meta(x.r)+"</span></div>";}).join("");
+  });},function(){out.innerHTML="<p>Location permission was not granted — nothing was shared. Browse the Map instead.</p>";},{timeout:10000});});}
+function review(){openDlg("Fading discoveries","<p>Loading…</p>");loadCore().then(function(c){
+ var rev=store("atlas-best326-review")||{};var due=Object.keys(rev).filter(function(id){return rev[id].due<=Date.now()&&c.byId[id];}).slice(0,5);
+ if(!due.length){openDlg("Fading discoveries","<p>Nothing fading today. Complete Today's discovery or a journey stop and it returns here tomorrow, then in 3, 7, 16 and 35 days — capped at five, never homework.</p>");return;}
+ var id=due[0],r=c.byId[id];
+ openDlg("Fading discoveries","<p class='b326-muted'>"+due.length+" due (capped at 5).</p><p><strong>"+esc(r.title)+"</strong></p><p>What label, date and place do you remember? Reveal, then rate honestly.</p><div class='b326-row'><button class='b326-btn' id='b326-reveal'>Reveal</button></div><div id='b326-rev-out'></div>");
+ document.getElementById("b326-reveal").addEventListener("click",function(){
+  document.getElementById("b326-rev-out").innerHTML="<p>"+meta(r)+"</p><p>"+link(r)+"</p><div class='b326-row'>"+
+   [["Forgot",1],["Hard",3],["Knew it",7],["Easy",16]].map(function(x){return '<button class="b326-btn" data-b326-rate="'+x[1]+'">'+x[0]+"</button>";}).join("")+"</div>";
+  bodyEl.querySelectorAll("[data-b326-rate]").forEach(function(b){b.addEventListener("click",function(){
+   rev[id]={due:Date.now()+(+b.getAttribute("data-b326-rate"))*864e5,step:(rev[id].step||0)+1};store("atlas-best326-review",rev);review();});});});
+ });}
+function offline(){var https=location.protocol==="https:";
+ openDlg("Offline & install","<p>The Atlas shell, today's discovery tools and pages you have opened can be cached on this device for museum/classroom signal. The full 409 MB archive is never force-downloaded.</p>"+
+  (https&&"serviceWorker" in navigator?"<div class='b326-row'><button class='b326-btn' id='b326-offline'>Enable offline shell</button></div><div id='b326-off-out'></div>"
+   :"<p class='b326-muted'>Offline shell needs the secure public site (https) — it activates there, not in this preview.</p>"));
+ var b=document.getElementById("b326-offline");if(b)b.addEventListener("click",function(){
+  navigator.serviceWorker.register("sw.js").then(function(){document.getElementById("b326-off-out").innerHTML="<p>✓ Offline shell enabled. Opened pages and the core index will be kept on this device.</p>";},
+  function(e){document.getElementById("b326-off-out").innerHTML="<p>Could not enable offline here ("+esc(e.message)+"). The Atlas itself is unchanged.</p>";});});}
+function mount(){ensureDlg();var host=document.getElementById("view-explore");if(!host||document.getElementById("b326-card-home"))return;
+ var card=document.createElement("section");card.id="b326-card-home";card.setAttribute("aria-label","Daily discovery and journeys");
+ card.innerHTML="<h2>Today in Deep Time</h2><p class='b326-muted' style='margin:0'>One discovery a day, five-minute journeys, the whole world at one moment — evidence label first, always.</p>"+
+  "<div class='b326-row'><button class='b326-btn' data-b326='daily'>Today's discovery</button><button class='b326-btn' data-b326='journeys'>5-minute journeys</button>"+
+  "<button class='b326-btn' data-b326='meanwhile'>Meanwhile, elsewhere</button><button class='b326-btn' data-b326='near'>Near me</button>"+
+  "<button class='b326-btn' data-b326='review'>Fading review</button><button class='b326-btn' data-b326='offline'>Offline</button></div>";
+ var anchor=document.getElementById("filterbar");if(anchor&&anchor.parentNode===host)host.insertBefore(card,anchor);else host.appendChild(card);}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-b326]");if(!b)return;
+ var a=b.getAttribute("data-b326");if(a==="daily")daily();else if(a==="journeys")journeys();else if(a==="meanwhile")meanwhile();
+ else if(a==="near")nearMe();else if(a==="review")review();else if(a==="offline")offline();});
+function init(){mount();new MutationObserver(function(){mount();}).observe(document.body,{childList:true,subtree:false});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,900);});else setTimeout(init,900);
+window.__atlasBest326={daily:daily,journeys:journeys,meanwhile:meanwhile,nearMe:nearMe,review:review,offline:offline};
+})();
