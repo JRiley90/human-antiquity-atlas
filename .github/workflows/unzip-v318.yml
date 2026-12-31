@@ -37,7 +37,7 @@ jobs:
           touch .nojekyll
           echo '--- redacting AKIA keys ---'
           grep -rlIE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git || true
-          grep -rlIE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git | xargs -r sed -i -E 's/AKIA[0-9A-Z]{16}/REDACTED/g'
+          grep -rlIE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git | xargs -r sed -i -E 's/AKIA[0-9A-Z]{16}/REDACTED/g' || true
           if grep -rlE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git; then echo 'AKIA still present'; exit 1; fi
           echo '--- largest files ---'
           find . -path ./.git -prune -o -type f -printf '%s %p\n' | sort -nr | head -20
