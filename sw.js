@@ -1,4 +1,4 @@
-/* Atlas offline shell — lane6-v336 template.
+/* Atlas offline shell — lane6-v337 template.
    patch.py stamps BUILD and SHELL_CORE from index.html so build id and
    fix-layer filename can never drift from the shipped page.
    CORE (boot shell + core index) is precached. Lazy doors (map/lab/
@@ -11,7 +11,7 @@
    Big data shards are never runtime-cached (byte quota); core index is.
    Hi-res files the user actually zoomed to are kept, capped,
    so a plate sharpened online still sharpens offline. */
-var BUILD = "v4.81.0-v336";
+var BUILD = "v4.82.0-v337";
 var SHELL_CACHE = "atlas-shell-" + BUILD;
 var RUNTIME_CACHE = "atlas-runtime-" + BUILD;
 var IMAGE_CACHE = "atlas-images-" + BUILD;
@@ -19,15 +19,15 @@ var HIRES_CACHE = "atlas-hires-" + BUILD;
 var SHELL_CORE = [
   "./",
   "index.html",
-  "assets/data/atlas-core-index.json?v=v4.81.0-v336",
-  "assets/app.js?v=v4.81.0-v336",
-  "assets/critic25.js?v=v4.81.0-v336",
-  "assets/verified313.js?v=v4.81.0-v336",
-  "assets/inspect-all.js?v=v4.81.0-v336",
-  "assets/best326.js?v=v4.81.0-v336",
-  "assets/lane5.js?v=v4.81.0-v336",
-  "assets/image-first-home.js?v=v4.81.0-v336",
-  "assets/v336-fix.js?v=v4.81.0-v336",
+  "assets/data/atlas-core-index.json?v=v4.82.0-v337",
+  "assets/app.js?v=v4.82.0-v337",
+  "assets/critic25.js?v=v4.82.0-v337",
+  "assets/verified313.js?v=v4.82.0-v337",
+  "assets/inspect-all.js?v=v4.82.0-v337",
+  "assets/best326.js?v=v4.82.0-v337",
+  "assets/lane5.js?v=v4.82.0-v337",
+  "assets/image-first-home.js?v=v4.82.0-v337",
+  "assets/v337-fix.js?v=v4.82.0-v337",
   "assets/logo-mark.webp",
   "icon.webp"
 ];
@@ -69,7 +69,7 @@ self.addEventListener("message", function (e) {
   if (!e.data || e.data.type !== "ATLAS_SHELL_STATUS") return;
   var port = e.ports && e.ports[0];
   caches.open(SHELL_CACHE).then(function (c) { return c.keys(); }).then(function (ks) {
-    /* lane6-v336: match the full path suffix, never the basename —
+    /* lane6-v337: match the full path suffix, never the basename —
        a cached assets/lab.js must not count as assets/app.js saved. */
     var have = ks.map(function (r) {
       var u = new URL(r.url);
@@ -98,7 +98,7 @@ function trim(cacheName) {
   var cap = CAPS[cacheName] || { entries: 30, bytes: 12 * 1024 * 1024 };
   return caches.open(cacheName).then(function (c) {
     return c.keys().then(function (ks) {
-      /* lane6-v336: sizes from content-length headers first. The old
+      /* lane6-v337: sizes from content-length headers first. The old
          trim cloned and measured EVERY cached blob on every put —
          with a 64 MB hi-res cache that re-read megabytes to store
          one file. Blob measurement is now only the fallback for
@@ -149,8 +149,10 @@ self.addEventListener("fetch", function (e) {
      never stored: they carry huge quota padding and cannot be
      verified). Everything else cross-origin passes through. */
   if (u.origin !== location.origin) {
+    var isIIIF = /\/full\/(?:max|full|\d+,|,\d+|pct:[\d.]+)\/[^/]+\/[^/]+\.(?:jpg|png|webp)$/i
+      .test(u.pathname);
     if (!/(^|\.)wikimedia\.org$/.test(u.hostname)
-        && u.hostname !== "images.metmuseum.org") return;
+        && u.hostname !== "images.metmuseum.org" && !isIIIF) return;
     e.respondWith(
       caches.match(e.request, { cacheName: HIRES_CACHE }).then(function (cached) {
         if (cached) return cached;
