@@ -2582,7 +2582,7 @@ var relax=facets.map(function(f){
 var n=RECORDS.filter(function(r){ return recordMatches(r,pq,pqCand,f[0]); }).length;
 return {k:f[0],label:f[1],n:n};
 }).filter(function(x){ return x.n>0; }).sort(function(a,b){ return b.n-a.n; });
-var _dym=(typeof atlasDidYouMean==="function")?atlasDidYouMean(window._qd||state.q):null; box.innerHTML='<div class="empty" role="status">'+(_dym?'<p style="margin:0 0 12px">Did you mean <button class="cta-btn" id="dym-btn">'+esc(_dym)+'</button>?</p>':'')+'<p style="margin:0 0 12px"><strong>No records match — try clearing a filter. No records match all '+(facets.length||1)+' active filter'+(facets.length===1?"":"s")+' together.</strong></p>'
+var _dym=(typeof atlasDidYouMean==="function")?atlasDidYouMean(window._qd||state.q):null; box.innerHTML='<div class="empty" role="status">'+(_dym?'<p style="margin:0 0 12px">Did you mean <button class="cta-btn" id="dym-btn">'+esc(_dym)+'?</button></p>':'')+'<p style="margin:0 0 12px"><strong>No records match — try clearing a filter. No records match all '+(facets.length||1)+' active filter'+(facets.length===1?"":"s")+' together.</strong></p>'
 +'<p style="margin:0 0 6px">The Atlas shows only what its sources support; a narrower search may simply have no classified record in the bundle behind it yet.'
 +(relax.length? ' Removing one filter at a time would find:' : ' No single filter removal finds a record — clear them all to start again.')+'</p>'
 +'<div class="zero-recovery">'
