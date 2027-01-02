@@ -1,3 +1,75 @@
+# The Antiquity Compendium: The Old World Vault (Omnia Antiqua)
+
+**Live public version: https://jriley90.github.io/human-antiquity-atlas/**
+
+An evidence-based atlas of the ancient world. Every claim carries an evidence
+label and its sources; what is known, disputed and unknown is labelled, never
+harmonised away. Provisional and partial where labelled — this is not a
+scholarly edition and does not claim to be one.
+
+## Current version and counts (single truth)
+
+- **Version: v5.22.0-v384** (2 January 2027). `VERSION.txt` in this package is
+  the version truth for the package; the live site's own `VERSION.txt` is the
+  truth for what is actually live.
+- **2,580 records · 25,495 graded claims**
+  (2,038 main-collection records + 542 newly added records).
+- Wings: **I Civilisation 866 · II Discoveries 620 · III Ancient humans 217 ·
+  IV Tools & technology 244 · V Texts & scripts 243 · VI Unresolved 390**
+  (866 + 620 + 217 + 244 + 243 + 390 = 2,580).
+- Claim-count reconciliation: the per-record claim files sum to 25,489
+  (23,454 main collection + 2,035 newly added); the headline 25,495 adds the
+  6 merged-duplicate supplement claims preserved on the Afanasievo record.
+  Both numbers are shown so neither has to be taken on trust.
+- Photographs in the swipe deck: 1,909. Texts: 10,877 reader items
+  (10,693 readable, 184 catalogue/link-only).
+
+## What is live, what is in-app, what this package is
+
+Three different things have shared one name, so they are separated here:
+
+1. **Live (public):** the GitHub Pages site above. This is the version anyone
+   in the world can open and share. It changes only when a package is pushed
+   to the `human-antiquity-atlas` repository and GitHub Pages rebuilds.
+2. **This package:** the static source that mirrors to that live site
+   (`index.html`, the six `wing-*.html` pages, `assets/`, `sitemap.xml`,
+   `feed.xml`, `manifest.webmanifest`, `robots.txt`). A package sitting in a
+   folder or a zip is **not** live until it is pushed and the live
+   `VERSION.txt` shows its version.
+3. **In-app (private):** the Muse app build Jake uses on his phone. It is a
+   separate surface, may be ahead of or behind the live site, and its share
+   link is not the public version. "Loaded in-app" never means "live".
+
+Per-record static pages under `records/` (oldest first, generated in
+increments from package data, each linking back to its app record) are being
+added for discoverability; `sitemap-records.xml` lists the generated pages.
+Until `records/` is pushed, those URLs are staged, not live.
+
+## Evidence rules (unchanged in every version)
+
+- Grades are strict and per-claim: Established, Strongly Supported,
+  Provisional, Disputed, Hypothesis, Unknown, Retracted, Superseded. A record
+  is never stronger than its claims, and discrepancies are shown, not merged.
+- Undeciphered scripts: sign shapes only — no reading is presented as fact.
+- Images: exact, lawfully reusable photographs with credit and licence, or an
+  honest plate saying no such photograph is shown. NonCommercial-licence
+  images are not displayed in the public package (see the NC appendix below).
+- Nothing is invented: no discoveries, dates, translations or coordinates
+  without an opened source behind them.
+
+---
+
+## Build history (historical — read before quoting any line below)
+
+Everything below this heading is a dated build log. Entries describe
+**private in-app builds at the time they were written**; their "NOT
+published / NOT shared / NOT GitHub" lines were true of those builds on those
+dates and are **not** the current publication status. Current status is the
+head of this README only. Counts in old entries are the counts of their day
+and are superseded by the single truth above. The log is kept verbatim,
+including its old headings, so the record of how the Compendium grew is not
+rewritten.
+
 # The Antiquity Compendium: The Old World Vault (Omnia Antiqua) — v5.15.0-v371
 
 v371 (1 Jan 2027, private in-app build, NOT published/shared/GitHub): +20 records (18 READY ESTABLISHED + Jeju PROVISIONAL 9,522 vs 18,846 ha + Koguryo PROVISIONAL 63 vs 30 tombs, both shown never harmonised; 13 Civilisation + 4 Tools & technology + 3 Discoveries; all pin-null HOLD, honest plates; Meiji wartime-labour flag kept) = 2,442 records, 25,081 claims; wings 783/584/210/239/238/388; map 815 plotted + 1,627 no pin; +20 Met CC0 photographs, each object page opened and Object Number verified, guards verbatim. Product blockers fixed: All-sections sheet full-height own-scroll opens at top with bottom nav visible, record sheet opaque/visible/Close sticky, inspector photo fills stage with compact controls and credit at rest, hero box reserved (no shift), wing nav wraps at 44px, map caption below canvas, white surfaces darkened. Version v5.15.0-v371.

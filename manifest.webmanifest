@@ -12,5 +12,9 @@
    "type": "image/webp",
    "purpose": "any maskable"
   }
- ]
+ ],
+ "description": "The Antiquity Compendium: The Old World Vault (Omnia Antiqua) — an evidence-based atlas of the ancient world. Every claim carries an evidence label and its sources.",
+ "lang": "en",
+ "id": ".",
+ "scope": "."
 }

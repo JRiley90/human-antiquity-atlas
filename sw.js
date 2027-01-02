@@ -14,7 +14,7 @@
    Original files the user actually zoomed to are kept, capped, so a
    plate sharpened online still sharpens offline; renditions are
    left to the HTTP cache and never evict originals. */
-var BUILD = "v5.21.0-v383";
+var BUILD = "v5.22.0-v384";
 var SHELL_CACHE = "atlas-shell-" + BUILD;
 var RUNTIME_CACHE = "atlas-runtime-" + BUILD;
 var IMAGE_CACHE = "atlas-images-" + BUILD;
@@ -25,11 +25,13 @@ var DATA_CACHE = "atlas-data-" + BUILD;
    navigation handler falls back to the cached index.html. */
 var SHELL_CORE = [
   "index.html",
-  "assets/data/atlas-core-index.json?v=v5.21.0-v383",
-  "assets/app.js?v=v5.21.0-v383",
-  "assets/v338-fix.js?v=v5.21.0-v383",
-  "assets/v383.js?v=v5.21.0-v383",
-  "assets/v383.css?v=v5.21.0-v383",
+  "assets/data/atlas-core-index.json?v=v5.22.0-v384",
+  "assets/app.js?v=v5.22.0-v384",
+  "assets/v338-fix.js?v=v5.22.0-v384",
+  "assets/v383.js?v=v5.22.0-v384",
+  "assets/v383.css?v=v5.22.0-v384",
+  "assets/v384.js?v=v5.22.0-v384",
+  "assets/v384.css?v=v5.22.0-v384",
   "assets/logo-golden-valley.webp",
   "icon.webp"
 ];

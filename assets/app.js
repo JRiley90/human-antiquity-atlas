@@ -2553,7 +2553,7 @@ var _links=c.source_links.slice().sort(function(a,b){return isBackgroundSource(a
 var _bgLabelled=false;
 _links.forEach(function(sl){
 if(isBackgroundSource(sl)&&!_bgLabelled){ _bgLabelled=true; h+='<span class="src-item"><small>Background reference (not counted for grade):</small></span>'; }
-var slSrc=SOURCES[sl.source_id]; var slEst=(sl.what_it_establishes!=null)? sl.what_it_establishes : (slSrc? slSrc.establishes : null); var slEstTxt=shortProse(slEst||"").trim();     h+='<span class="src-item"><button class="src-link" data-src="'+esc(sl.source_id)+'">Source: '+esc(srcLabel(sl.source_id))+'</button>'+(slEstTxt? '<details class="src-est-d"><summary>What this source establishes</summary><small class="src-est">'+esc(slEstTxt)+'</small></details>' : '')+'</span>'; /* v344 lane2: never emit a blank disclosure — before sources land (or where none is recorded) there is no accordion; the awaitSources re-render adds it once the text exists */
+var slSrc=SOURCES[sl.source_id]; var slEst=(sl.what_it_establishes!=null)? sl.what_it_establishes : (slSrc? slSrc.establishes : null); var slEstTxt=shortProse(slEst||"").trim(); var slPin=(sl.pinpoint||"").trim(); var slExt=(sl.pinpoint_extended||"").trim(); var slLoc=(slPin||slExt)? '<span class="src-locator"><b>Exact support locator:</b> '+esc(slPin||"Pinpoint not recorded in package")+(slExt? '<span class="loc-ext"><b>Extended support sentence:</b> '+esc(slExt)+'</span>' : '')+'</span>' : ''; h+='<span class="src-item"><button class="src-link" data-src="'+esc(sl.source_id)+'">Source: '+esc(srcLabel(sl.source_id))+'</button>'+slLoc+(slEstTxt? '<details class="src-est-d"><summary>What this source establishes</summary><small class="src-est">'+esc(slEstTxt)+'</small></details>' : '')+'</span>'; /* v344 lane2: never emit a blank disclosure — before sources land (or where none is recorded) there is no accordion; the awaitSources re-render adds it once the text exists */
 });
 return h+"</div>";
 }
@@ -3841,15 +3841,12 @@ renderRegister();
 the fields immediately, so no per-arc object or split/map churn. */
 var _arcStyle={color:"#8a7a52",weight:1.8,opacity:.9,dash:null};
 var _DASH_NONE=[], _DASH_ARC_DISPUTED=[7,6], _DASH_ARC_CAUTION=[2.5,4], _DASH_HALO=[3,3];
-function arcStyle(cls){
-var st=_arcStyle;
-if(cls==="ESTABLISHED"){ st.color="#D4AA63"; st.weight=2.2; st.opacity=.95; st.dash=null; }
-else if(cls==="STRONGLY_SUPPORTED"){ st.color="#C9A227"; st.weight=2.2; st.opacity=.95; st.dash=null; }
-else if(cls==="DISPUTED"){ st.color="#C98A2D"; st.weight=2.2; st.opacity=.95; st.dash=_DASH_ARC_DISPUTED; }
-else{
-st.color=classColor(cls)||"#8a7a52"; st.weight=1.8; st.opacity=.9;
-st.dash=(cls==="RETRACTED"||cls==="SUPERSEDED"||cls==="PROVISIONAL"||cls==="HYPOTHESIS")? _DASH_ARC_CAUTION : null;
-}
+function arcStyle(e){
+var st=_arcStyle; var rel=(typeof REL_TYPE_STYLE!=="undefined")?REL_TYPE_STYLE[e.relationship_type]:null;
+if(!rel){st.color="#8a7a52";st.weight=1.8;st.opacity=0;st.dash=null;return st;}
+st.color=rel.colour; st.weight=rel.width||2;
+st.opacity=(typeof REL_GRADE_OPACITY!=="undefined"&&REL_GRADE_OPACITY[e.evidence_classification]!=null)?REL_GRADE_OPACITY[e.evidence_classification]:0.65;
+st.dash=(rel.dash&&rel.dash!=="double")?rel.dash.split(/\s+/).map(Number):null;
 return st;
 }
 var ARC_ELIGIBLE={trade_link:1,political_succession:1,textual_parallel:1,technological_development_from:1,contemporary_with:1,material_source:1};
@@ -3877,7 +3874,7 @@ if(t==="all") return true;
 if(t==="off") return false;
 if(t==="contemporary") return e.relationship_type==="contemporary_with";
 if(t==="textual") return e.relationship_type==="textual_parallel";
-if(t==="trade") return e.relationship_type==="material_source";
+if(t==="trade") return e.relationship_type==="trade_link"||e.relationship_type==="material_source";
 if(t==="disputed") return e.evidence_classification==="DISPUTED";
 return true;
 }
@@ -4294,7 +4291,7 @@ lngLatToScreenInto(a.place.longitude,a.place.latitude,_projA);
 lngLatToScreenInto(b.place.longitude,b.place.latitude,_projB);
 if(_projA[2]<=0.02||_projB[2]<=0.02) continue;
 var pts=AtlasFlatMap.flatArcPoints(a.place.longitude,a.place.latitude,b.place.longitude,b.place.latitude,26);
-var st=arcStyle(e.evidence_classification);
+var st=arcStyle(e);
 var isSel = selPinId && (a.id===selPinId || b.id===selPinId);
 ctx.strokeStyle=st.color; ctx.globalAlpha=isSel? 1 : st.opacity; ctx.lineWidth=isSel? st.weight+1.3 : st.weight;
 ctx.setLineDash(st.dash || _DASH_NONE);
@@ -6504,14 +6501,28 @@ var gCentre=null, gHops=1, gMode="ego", gBack=[], gTypeSet=null, gSheet=null;
 var gExpanded=false, gView={k:1,fitK:1,tx:0,ty:0}, gBBox=null, gPos={}, gStage={w:360,h:456};
 var gAdj=null, gEdgeById=null, gDeg={}, gVisible=null, gLastRenderMs=null;
 var gList={kind:"ego",page:0,wing:null}, gTrace=null, gTraceIds={from:null,to:null};
-var GTYPE_DASH={contemporary_with:"",textual_parallel:"1.5 3.5",geographic_proximity:"11 4",trade_link:"8 3 2.5 3",rebuts_or_disputes:"4.5 3",material_source:"13 3 3.5 3",same_project:"6 3",textual_reference:"2 2"};
+var REL_TYPE_STYLE={"contemporary_with": {"label": "Contemporary with", "colour": "#E69F00", "dash": "", "marker": "none (plain ends)", "width": 2}, "geographic_proximity": {"label": "Near (geography only)", "colour": "#999999", "dash": "1 6 dotted", "marker": "open circle both ends", "width": 1.5}, "textual_reference": {"label": "Text mentions", "colour": "#56B4E9", "dash": "8 4 dashed", "marker": "filled triangle at target", "width": 2}, "textual_parallel": {"label": "Textual parallel", "colour": "#0072B2", "dash": "8 3 2 3 dash-dot", "marker": "diamond midpoint", "width": 2}, "phylogenetic_or_ancestry_link": {"label": "Ancestry / lineage", "colour": "#009E73", "dash": "double solid (two parallel lines)", "marker": "filled arrow at descendant", "width": 2}, "technological_development_from": {"label": "Developed from (technology)", "colour": "#F0E442", "dash": "", "marker": "open chevron at later end", "width": 2.5}, "trade_link": {"label": "Traded / exchanged with", "colour": "#D55E00", "dash": "12 4 long-dash", "marker": "double-headed arrows", "width": 2.5}, "political_succession": {"label": "Succeeded by (polity/ruler)", "colour": "#CC79A7", "dash": "", "marker": "filled square at successor", "width": 2.5}, "material_source": {"label": "Material from", "colour": "#E69F00", "dash": "4 3 short-dash", "marker": "filled circle at source", "width": 2}, "part_of": {"label": "Part of (whole)", "colour": "#56B4E9", "dash": "", "marker": "bar (T) at whole", "width": 3}, "found_at": {"label": "Excavated / found at", "colour": "#009E73", "dash": "2 3 dotted-dash", "marker": "cross (x) at place", "width": 2}, "attributed_to": {"label": "Attributed to (maker/author)", "colour": "#CC79A7", "dash": "6 3 6 3", "marker": "open diamond at maker", "width": 2}, "rebuts_or_disputes": {"label": "Disputes / rebuts", "colour": "#D55E00", "dash": "3 3 tight-dash", "marker": "crossed arrowhead at target", "width": 2}};
+var REL_GRADE_OPACITY={ESTABLISHED:1,STRONGLY_SUPPORTED:1,PROVISIONAL:0.65,DISPUTED:0.85,HYPOTHESIS:0.45,UNKNOWN:0.45,RETRACTED:0,SUPERSEDED:0};
+function relStyle(t){return REL_TYPE_STYLE[t]||null;}
 function gTypeOn(t){ return !gTypeSet || !!gTypeSet[t]; }
+function gMarkerSvg(t,x,y,colour){
+ var m=(relStyle(t)||{}).marker||"none";
+ if(m.indexOf("triangle")>-1) return '<path d="M'+(x-4)+','+(y-4)+' L'+(x+5)+','+y+' L'+(x-4)+','+(y+4)+' z" fill="'+colour+'"/>';
+ if(m.indexOf("diamond")>-1) return '<path d="M'+x+','+(y-5)+' L'+(x+5)+','+y+' L'+x+','+(y+5)+' L'+(x-5)+','+y+' z" fill="none" stroke="'+colour+'" stroke-width="1.8"/>';
+ if(m.indexOf("square")>-1) return '<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="'+colour+'"/>';
+ if(m.indexOf("circle")>-1) return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="none" stroke="'+colour+'" stroke-width="1.8"/>';
+ if(m.indexOf("cross")>-1) return '<path d="M'+(x-4)+','+(y-4)+' L'+(x+4)+','+(y+4)+' M'+(x+4)+','+(y-4)+' L'+(x-4)+','+(y+4)+'" stroke="'+colour+'" stroke-width="1.8"/>';
+ if(m.indexOf("bar")>-1) return '<path d="M'+x+','+(y-6)+' L'+x+','+(y+6)+'" stroke="'+colour+'" stroke-width="2.4"/>';
+ if(m.indexOf("chevron")>-1||m.indexOf("arrow")>-1) return '<path d="M'+(x-5)+','+(y-5)+' L'+(x+4)+','+y+' L'+(x-5)+','+(y+5)+'" fill="none" stroke="'+colour+'" stroke-width="2"/>';
+ return "";
+}
 function gTypeSwatch(t){
-var st='stroke="#C9A227" stroke-width="1.8"';
-if(t==="phylogenetic_or_ancestry_link") return '<svg width="30" height="10" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="3" x2="29" y2="3" '+st+'/><line x1="1" y1="7" x2="29" y2="7" '+st+'/></svg>';
-if(t==="technological_development_from"||t==="political_succession") return '<svg width="30" height="10" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="22" y2="5" '+st+'/><path d="M21,1.5 L29,5 L21,8.5 z" fill="#C9A227"/></svg>';
-var d=GTYPE_DASH[t]; var dash=d? ' stroke-dasharray="'+d+'"' : '';
-return '<svg width="30" height="10" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" '+st+dash+'/></svg>';
+ var st=relStyle(t); if(!st) return '<span>Untyped link (not drawn)</span>';
+ var dash=(st.dash&&st.dash!=="double")?' stroke-dasharray="'+st.dash+'"':'';
+ var line=st.dash==="double"
+  ? '<line x1="1" y1="3" x2="24" y2="3" stroke="'+st.colour+'" stroke-width="1.8"/><line x1="1" y1="7" x2="24" y2="7" stroke="'+st.colour+'" stroke-width="1.8"/>'
+  : '<line x1="1" y1="5" x2="24" y2="5" stroke="'+st.colour+'" stroke-width="'+st.width+'"'+dash+'/>';
+ return '<svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true">'+line+gMarkerSvg(t,28,6,st.colour)+'</svg>';
 }
 var gAdjLen=-1, gNodeR={};
 function gSourcesReady(){ return !window.__atlasGate || window.__atlasGate.sourcesReady(); }
@@ -6947,9 +6958,10 @@ chip.style.display="flex";
 }
 }
 function gEdgeStyle(e){
-var col=classColor(e.evidence_classification)||"#8a7a52";
-var dash=GTYPE_DASH[e.relationship_type]? ' stroke-dasharray="'+GTYPE_DASH[e.relationship_type]+'"' : "";
-return 'stroke="'+col+'"'+dash;
+var st=relStyle(e.relationship_type); if(!st) return 'stroke="none" data-untyped="1"';
+var dash=(st.dash&&st.dash!=="double")? ' stroke-dasharray="'+st.dash+'"' : "";
+var op=REL_GRADE_OPACITY[e.evidence_classification]; if(op==null)op=0.65;
+return 'stroke="'+st.colour+'"'+dash+' stroke-opacity="'+op+'" data-rel-type="'+esc(e.relationship_type)+'" data-rel-marker="'+esc(st.marker)+'"';
 }
 var gShortSeen={}, gNum={}, gTopLabels={};
 function gShortLabel(title,id){ return title; }
@@ -7007,7 +7019,7 @@ renderTracePanel();
 renderTrailPanel();
 gLastRenderMs=((window.performance&&performance.now)? performance.now() : Date.now())-t0;
 }
-function renderGraphStage(){
+function renderGraphStage(){window.__v384LabelN=0;
 var wrap=document.getElementById("graph"); if(!wrap) return;
 gShortSeen={}; /* duplicate-label registry resets per render */
 wrap.classList.toggle("graph-expanded",gExpanded);
@@ -7069,8 +7081,12 @@ html+='<line class="gedge-hit" data-edge="'+esc(e.id)+'" tabindex="0" role="butt
 +esc(byId[e.source_record_id].title)+" — "+esc(byId[e.target_record_id].title)+", "+esc(gRelName(e))+", "+esc(CLASS_LABEL[e.evidence_classification]||e.evidence_classification)
 +'" style="stroke-width:'+(44/k)+'px" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"></line>';
 var _dash=(gEdgeStyle(e).match(/stroke-dasharray="([^"]+)"/)||[])[1]||"";
+var _st=relStyle(e.relationship_type);
+if(_st && REL_GRADE_OPACITY[e.evidence_classification]!==0){
 html+='<line class="gedge'+(e.relationship_type==="phylogenetic_or_ancestry_link"?" gedge-lineage":"")+'" data-eline="'+esc(e.id)+'" data-dash="'+_dash+'" '+gEdgeStyle(e)+marker
-+' style="stroke-width:'+((e.relationship_type==="phylogenetic_or_ancestry_link"?3.4:2)/k)+'px" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"></line>';
++' style="stroke-width:'+((_st.width||2)/k)+'px" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"></line>';
+if((e.source_record_id===gCentre||e.target_record_id===gCentre)&&(window.__v384LabelN=(window.__v384LabelN||0)+1)<=6)html+='<text class="gedge-label" x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2)+'" text-anchor="middle">'+esc(_st.label)+'</text>';
+}
 });
 var labelCands=nodes.slice().sort(function(x,y){
 if(x===gCentre) return -1; if(y===gCentre) return 1;
@@ -7542,7 +7558,7 @@ box.innerHTML='<p class="glf-note">No audited relationships touch the centre rec
 return;
 }
 box.className="graph-legend-filter"+(!gTypeSet?" gtype-all-on":"");
-box.innerHTML='<span class="glf-label" title="Dash/arrow = type. The centre record can never be filtered away.">Type:</span>'
+box.innerHTML='<span class="glf-label" title="Colour + dash + marker + label = relationship type. Opacity + badge = evidence grade. The centre record can never be filtered away.">Type:</span>'
 +'<button type="button" class="chip gtype-chip" data-gtype="all" aria-pressed="'+(!gTypeSet?"true":"false")+'">All types</button>'
 +types.map(function(t){
 return '<button type="button" class="chip gtype-chip" data-gtype="'+esc(t)+'" aria-pressed="'+(gTypeOn(t)?"true":"false")+'">'
