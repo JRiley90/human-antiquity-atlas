@@ -9,7 +9,10 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function $(s,r){return (r||document).querySelector(s)}
 var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-var isWing=!window.RECORDS;
+/* RECORDS loads async via the split loader, so its absence does NOT mean
+   wing page: wing pages are wing-*.html and have no #view-explore app shell */
+var isWing=/\/wing-[a-z]+\.html$/.test(location.pathname)
+ ||(!document.getElementById("view-explore")&&!window.RECORDS);
 var NC_SEGREGATED={"assets/rm-0b478c887476.webp":1,"assets/rm-0b6e8af5cc5c.webp":1,"assets/rm-115986617866.webp":1,"assets/rm-3c9982a7542f.webp":1,"assets/rm-62f118d07c3b.webp":1,"assets/rm-785f6eca37e1.webp":1,"assets/rm-8a03a20d56c8.webp":1,"assets/rm-96b5e27bd306.webp":1,"assets/rm-96f361e2ebe9.webp":1,"assets/rm-986b15e330c5.webp":1,"assets/rm-99e8d1e7ac4f.webp":1,"assets/rm-a398d99fa0ba.webp":1,"assets/rm-aac25a274490.webp":1,"assets/rm-b4a37ce8438a.webp":1,"assets/rm-c3120e57d35f.webp":1,"assets/rm-c97663cb67f8.webp":1,"assets/rm-d1d0cb6d21e2.webp":1,"assets/rm-e4dcfd063316.webp":1,"assets/rm-eba4fe0a9d6c.webp":1,"assets/rm-f514fdf52fa9.webp":1,"assets/singa-cranium-fig2-1985.webp":1};
 var PHOTO_BY_ID={};DATA.photos382.concat(DATA.photos383).forEach(function(p){PHOTO_BY_ID[p.id]=p});
 
@@ -164,6 +167,10 @@ function catCounts(){
  if(!u.__ready)return{all:1909,tablets:108,bibles:86,texts:356}; /* verified v383 totals until media lands; never show 0 */
  var c={all:u.length,tablets:0,bibles:0,texts:0};
  u.forEach(function(it){if(c[it.cls]!=null)c[it.cls]++});
+ /* verified v385 totals are the floor: a ready-but-partial universe must
+    never paint 0 (or a partial count) on a door or filter */
+ c.all=Math.max(c.all,1909);c.tablets=Math.max(c.tablets,108);
+ c.bibles=Math.max(c.bibles,86);c.texts=Math.max(c.texts,356);
  return c;
 }
 
@@ -455,7 +462,7 @@ function buildDeck(){
   +'<button type="button" id="v383-dclose">✕ Close</button></div>'
   +'<div class="filters" role="group" aria-label="Photograph categories">'
   +'<button type="button" data-cat="all" aria-label="All photographs">All '+c.all.toLocaleString("en-GB")+'</button>'
-  +'<button type="button" data-cat="tablets" aria-label="Cuneiform tablets">Tablets '+c.tablets+'</button>'
+  +'<button type="button" data-cat="tablets" aria-label="Tablet-class photographs">Tablets '+c.tablets+'</button>'
   +'<button type="button" data-cat="bibles" aria-label="Bibles and scrolls">Bibles '+c.bibles+'</button>'
   +'<button type="button" data-cat="texts" aria-label="Ancient texts">Texts '+c.texts+'</button>'
   +(isWing?'<a class="v383-btn" href="index.html#/swipe">Every photograph in the vault ›</a>'
@@ -514,8 +521,13 @@ function showDeck(i){
  var card=deck.querySelector("#v383-dcard"),pl=deck.querySelector("#v383-dplaque");
  if(!list.length){
   deckState.idx=0;
-  deck.querySelector("#v383-dcount").textContent="0 / 0";
-  card.innerHTML='<div class="v383-honest"><b>No photographs match</b><small>Clear the search or pick another category — every plate is still in All photographs.</small></div>';
+  if(!isWing&&!window.__atlasMediaReady){
+   deck.querySelector("#v383-dcount").textContent="…";
+   card.innerHTML='<div class="v383-honest"><b>Loading photographs…</b><small>The vault plates are on their way — swipe in a moment.</small></div>';
+  }else{
+   deck.querySelector("#v383-dcount").textContent="0 / 0";
+   card.innerHTML='<div class="v383-honest"><b>No photographs match</b><small>Clear the search or pick another category — every plate is still in All photographs.</small></div>';
+  }
   pl.innerHTML="";return;
  }
  deckState.idx=((i%list.length)+list.length)%list.length;
@@ -654,6 +666,7 @@ function openInspector(list,start){
  inspState.list=list;inspState.idx=start||0;
  if(!deck||deck.hidden)lastScroll=window.scrollY;
  insp.hidden=false;document.body.style.overflow="hidden";
+ if(deck&&!deck.hidden)deck.style.setProperty("display","none","important"); /* inspector on top */
  showInsp(inspState.idx);
  if(!isWing)loadCatalogue().then(function(){
   if(insp&&!insp.hidden)showInsp(inspState.idx)}).catch(function(){});
@@ -670,6 +683,7 @@ function closeInspector(){
  if(!insp)return;
  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
  insp.hidden=true;inspState.loupe=false;
+ if(deck)deck.style.removeProperty("display");
  var lb=insp.querySelector("#v383-loupebox");if(lb)lb.hidden=true;
  if(deck&&!deck.hidden){showDeck(deckState.idx);return}
  if(!reader||reader.hidden)document.body.style.overflow="";
@@ -812,7 +826,7 @@ function textsSection(hostId,secId){
   +"Cuneiform tablets "+COUNTS.readerByClass.tablets[0].toLocaleString("en-GB")+" readable, "
   +"Bibles &amp; scrolls "+COUNTS.readerByClass.bibles[0]+", ancient texts "
   +COUNTS.readerByClass.ancient[0]+". Licence sits after the text, never in front of it.</p>"
-  +'<button type="button" class="v383-btn v383-big" data-v383-swipe="tablets">Swipe every cuneiform tablet photograph ('+c.tablets+')</button>'
+  +'<button type="button" class="v383-btn v383-big" data-v383-swipe="tablets">Swipe every tablet-class photograph ('+c.tablets+')</button>'
   +'<button type="button" class="v383-btn v383-big" data-v383-swipe="all">Swipe every photograph ('+c.all.toLocaleString("en-GB")+')</button></div>'
   +'<div class="v383-tfilters" role="group" aria-label="Text categories">'
   +'<button type="button" data-tcat="all">All texts</button>'
@@ -903,8 +917,8 @@ function homeDoor(){
  if(!home)return;
  var existing=document.getElementById("v383-door");
  if(existing){var c0=catCounts();var sm=existing.querySelector("small");
-  if(sm&&UNIVERSE&&UNIVERSE.__ready)sm.textContent=c0.all.toLocaleString("en-GB")+" plates oldest first · "+c0.tablets
-   +" cuneiform tablets · tap any photograph to inspect, then read the actual text";
+  if(sm)sm.textContent=c0.all.toLocaleString("en-GB")+" plates oldest first · "+c0.tablets
+   +" tablet-class photographs · tap any photograph to inspect, then read the actual text";
   return}
  var head=home.querySelector(".v372-head");
  if(!head)return;
@@ -913,8 +927,8 @@ function homeDoor(){
  d.type="button";d.id="v383-door";d.className="v383-door";
  d.innerHTML='<img src="assets/isaiah-scroll.webp" alt="Isaiah Scroll — ancient text photograph">'
   +"<span><b>Swipe the vault — every photograph</b><small>"
-  +(UNIVERSE&&UNIVERSE.__ready?c.all.toLocaleString("en-GB")+" plates oldest first · "+c.tablets
-   +" cuneiform tablets · ":"Every plate oldest first · ")
+  +(c.all.toLocaleString("en-GB")+" plates oldest first · "+c.tablets
+   +" tablet-class photographs · ")
   +"tap any photograph to inspect, then read the actual text</small></span><span class=\"go\">›</span>";
  d.addEventListener("click",function(){openDeck("all")});
  head.parentNode.insertBefore(d,head);
@@ -943,7 +957,7 @@ function photosDoor(){
   +"<p>Oldest first where dating exists. Tap any plate below to inspect it in the full set; "
   +"swipe through every single one, then open its record or read its actual text.</p>"
   +'<button type="button" class="v383-btn v383-big" data-v383-swipe="all">Swipe the vault ›</button>'
-  +'<button type="button" class="v383-btn v383-big" data-v383-swipe="tablets">Cuneiform tablets ('+c.tablets+")</button>"
+  +'<button type="button" class="v383-btn v383-big" data-v383-swipe="tablets">Tablet-class photographs ('+c.tablets+")</button>"
   +"<h3>Newest exact photographs — credited</h3>"
   +'<div class="v383-grid">'+DATA.photos383.concat(DATA.photos382).map(function(p){
     return '<button type="button" class="v383-plate" data-plate-record="'+esc(p.id)
@@ -1286,7 +1300,7 @@ function tick(){tickN++;
  try{if(UNIVERSE&&UNIVERSE.__ready){var cc=catCounts();
   $$("[data-v383-swipe]").forEach(function(b){
    var cat=b.getAttribute("data-v383-swipe");
-   if(cat==="tablets")b.textContent="Swipe every cuneiform tablet photograph ("+cc.tablets+")";
+   if(cat==="tablets")b.textContent="Swipe every tablet-class photograph ("+cc.tablets+")";
    if(cat==="all"&&/Swipe every photograph/.test(b.textContent))
     b.textContent="Swipe every photograph ("+cc.all.toLocaleString("en-GB")+")";
   });}}catch(e){}

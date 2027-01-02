@@ -1,0 +1,45 @@
+{
+ "chunk": 4000000,
+ "files": {
+  "assets/data/atlas-records-discovery.json": {
+   "parts": [
+    {
+     "offset": 0,
+     "path": "assets/data/atlas-records-discovery.part001.json",
+     "sha256": "7a2f8fb41c6b94f9adfb242e7c573c04b08ebbbafdaad56823b4a449deaeeb4c",
+     "size": 4000000
+    },
+    {
+     "offset": 4000000,
+     "path": "assets/data/atlas-records-discovery.part002.json",
+     "sha256": "550a18d2927c137df41018191211127ab2126de36b527c36b2ae21fbcfedc74c",
+     "size": 2048409
+    }
+   ],
+   "sha256": "88a4f7c5fa3f7ed583be7120fffe5a29a1fd178648f0b7e55ea1f3287e925855",
+   "size": 6048409,
+   "type": "application/json"
+  },
+  "assets/data/atlas-sources.json": {
+   "parts": [
+    {
+     "offset": 0,
+     "path": "assets/data/atlas-sources.part001.json",
+     "sha256": "8770d76b4072dab654284033b5994361a2b7aff0ea3839c28076abf7478bd939",
+     "size": 4000000
+    },
+    {
+     "offset": 4000000,
+     "path": "assets/data/atlas-sources.part002.json",
+     "sha256": "4faf67a6b374cdb950ce4164efdda7702b5752739b55f100988218f73aaa0ac0",
+     "size": 2300557
+    }
+   ],
+   "sha256": "702bbed5f71f1d523578468d62e22b410d626244df9dc2b044d792944afe7bdd",
+   "size": 6300557,
+   "type": "application/json"
+  }
+ },
+ "threshold": 4500000,
+ "version": 1
+}

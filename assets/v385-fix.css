@@ -1,0 +1,166 @@
+/* v385 CSS/overlay fix layer — load AFTER assets/v384.css (and v385-fix.js after v384.js).
+   Root cause: assets/identity341.css is a light "academic" theme
+   (html body #view-detail .backbtn/.jump-pill/.inspect-btn{background:#FFFFFF!important;
+   color:#1A1A1A!important}, white .badge/.lic surfaces, cream-gradient .backbtn).
+   ~35 later inline dark layers override color/-webkit-text-fill-color to cream/gold
+   but not every background, and the v381 JS scanner darkens light surfaces only on
+   700ms ticks (stops after ~28s, misses background-image gradients, and never resets
+   -webkit-text-fill-color). Result: white-on-light buttons/badges until/unless the
+   scanner catches them, dark fill on dark bg for .jump-pill after it does.
+   This layer pins BOTH background and text (incl. text-fill) on the named controls,
+   so no JS race is involved. Specific selectors only — no blanket *. */
+
+/* LOAD ORDER IS PART OF THE FIX: link this AFTER assets/v384.css at end of <body>.
+   Appended to <head> it loses to the ~35 inline <style> layers in <body> (verified
+   in harness: buttons stayed rgb(255,255,255)). ID-scoped variants below also match
+   identity341.css specificity (html body #view-detail .backbtn etc.). */
+
+/* 1. Named controls: Inspect / Map / Timeline / Save / Cite-row / jump pills */
+html body .inspect-btn,
+html body #d-inspect,
+html body #hcar-inspect,
+html body #v383-dinspect,
+html body .backbtn,
+html body #d-map,
+html body #d-tl,
+html body #d-star,
+html body .jump-pill,
+html body .l14-btn,
+html body .l15-btn,
+html body .trust339-btn,
+html body .v383-btn,
+html body .v383-more,
+html body .chip,
+html body .tbtn,
+html body .dtabs button,
+html body .spec-thumb,
+html body #view-detail .inspect-btn,
+html body #view-detail .backbtn,
+html body #view-detail .jump-pill,
+html body #view-detail .lic,
+html body #view-detail .badge{
+  background:#241B10!important;background-image:none!important;
+  color:#FFF8E8!important;-webkit-text-fill-color:#FFF8E8!important;
+  border:1px solid rgba(201,151,63,.65)!important;opacity:1!important;
+}
+html body .inspect-btn:hover,html body .backbtn:hover,html body .jump-pill:hover,
+html body .chip:hover,html body .tbtn:hover{
+  background:#2E2214!important;color:#E9CD8F!important;-webkit-text-fill-color:#E9CD8F!important;
+}
+/* Cite keeps its distinct deep-red identity (white on #7A1F22 was already readable) */
+html body #d-cite{background:#7A1F22!important;background-image:none!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;border-color:#7A1F22!important}
+
+/* 2. Licence + grade badges: CC0 / CC BY-SA / UNKNOWN / all grades */
+html body .lic,
+html body .badge,
+html body .badge.b-UNKNOWN,
+html body .badge.b-DISPUTED,
+html body .badge.b-RETRACTED,
+html body .badge.b-PROVISIONAL,
+html body .grade-pill,
+html body .fb-badge,
+html body .scope-badge,
+html body .spec-badge,
+html body .lab-compact-badge{
+  background:#241B10!important;background-image:none!important;
+  color:#E9CD8F!important;-webkit-text-fill-color:#E9CD8F!important;
+  border:1px solid rgba(201,151,63,.6)!important;opacity:1!important;
+  white-space:normal!important;height:auto!important;min-height:0!important;
+  overflow:visible!important;line-height:1.35!important;
+}
+html body .badge.b-UNKNOWN{border-style:dotted!important;color:#D8C49A!important;
+  -webkit-text-fill-color:#D8C49A!important}
+
+/* 3. Plates whose caption text was dark-on-dark (v377/v383 plate grids) */
+html body .v377-plate,html body .v383-plate{
+  background:#1D150B!important;color:#FFF8E8!important;-webkit-text-fill-color:#FFF8E8!important}
+html body .v377-plate span,html body .v383-plate span,
+html body .v377-plate small,html body .v383-plate small{
+  color:#E8DCC2!important;-webkit-text-fill-color:#E8DCC2!important;background:transparent!important}
+
+/* 4. Inspector / lightbox: opaque, full-viewport, plaque never clipped or bleeding.
+   v384: .lb-plaque.v330-collapsed was 62px at y=780/844, grade badges cut by the
+   viewport edge, caption/credit hidden, record grades the only text showing. */
+html body .lightbox,html body #lightbox,html body #inspector,html body .inspector{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;margin:0!important;
+  background:#171208!important;background-image:none!important;
+  color:#FFF8E8!important;opacity:1!important;visibility:visible!important;z-index:10101!important;
+}
+html body .lightbox .lb-plaque,html body #lb-plaque{
+  position:relative!important;z-index:20!important;flex:0 0 auto!important;
+  background:#1D150B!important;background-image:none!important;opacity:1!important;
+  color:#FFF8E8!important;max-height:38dvh!important;height:auto!important;min-height:0!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))!important;
+  border-top:1px solid rgba(201,151,63,.65)!important;box-sizing:border-box!important;
+}
+/* caption + credit always readable in the plaque; long field lists stay behind Info */
+html body .lightbox .lb-plaque .lb-cap,
+html body .lightbox .lb-plaque .lb-credit,
+html body .lightbox:not(.v369-info-open) .lb-plaque .lb-cap,
+html body .lightbox:not(.v369-info-open) .lb-plaque .lb-credit{
+  display:block!important;color:#E8DCC2!important;-webkit-text-fill-color:#E8DCC2!important;
+  white-space:normal!important;overflow:visible!important;max-height:none!important}
+html body .lightbox .lb-plaque .badge{margin:2px 4px 2px 0!important}
+html body .lightbox .lb-viewport{background:#171208!important;min-height:0!important}
+
+/* 5. All-sections sheet: opaque, above bottom nav, no bleed-through */
+html body #more-sheet,html body .sheet-panel,html body .more-sheet{
+  background:#1D150B!important;background-image:none!important;opacity:1!important;
+  color:#FFF8E8!important;z-index:10200!important;
+  max-height:100dvh!important;overflow-y:auto!important;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+html body #more-sheet button,html body .sheet-panel button{
+  background:#241B10!important;background-image:none!important;
+  color:#FFF8E8!important;-webkit-text-fill-color:#FFF8E8!important;
+  border:1px solid rgba(201,151,63,.55)!important}
+
+/* 6. Record text clipping: date/title under the zoom circle, long words, sticky pills */
+html body .v372-card{position:relative!important;overflow:hidden!important;
+  min-height:168px!important;box-sizing:border-box!important;background:#1D150B!important}
+html body .v372-card>img{position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:auto!important}
+html body .v372-card .body{position:relative!important;z-index:1!important;
+  display:block!important;padding-right:56px!important;box-sizing:border-box!important;
+  background:linear-gradient(180deg,rgba(10,7,3,.55),rgba(10,7,3,.88))!important}
+html body .v372-card .body{pointer-events:none!important}
+html body .v372-cardwrap>.v372-zoom{position:absolute!important;z-index:5!important;pointer-events:auto!important}
+html body #view-detail h1,html body #view-detail h2,html body #view-detail p,
+html body #view-detail .claim,html body #view-detail figcaption{
+  overflow-wrap:break-word!important;word-break:normal!important;
+  white-space:normal!important;max-height:none!important}
+html body .jump-pills{flex-wrap:wrap!important;overflow:visible!important;
+  background:#171208!important;opacity:1!important}
+
+/* 7. Blank black voids: stacked/hidden views must not reserve space; broken imgs gone.
+   (v384 home had view-explore + view-photos both display:block, heights 6.5k/8.5k.) */
+html body [id^="view-"][hidden],html body .v383-deck[hidden]{display:none!important}
+html body img[src=""],html body img:not([src]){display:none!important}
+html body .v372-grid,html body .v383-grid{min-height:0!important}
+
+/* 8. Licence wall (collapsed by v385-fix.js): readable toggle, text kept in DOM */
+html body .v385-lic-collapsed{max-height:0!important;overflow:hidden!important;
+  margin:0!important;padding-top:0!important;padding-bottom:0!important;border:0!important}
+html body .v385-lic-toggle{display:inline-flex!important;align-items:center;min-height:44px;
+  margin:8px 0;padding:10px 16px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700;
+  background:#241B10!important;color:#E9CD8F!important;-webkit-text-fill-color:#E9CD8F!important;
+  border:1px solid rgba(201,151,63,.65)!important}
+
+/* 9. Counter loading placeholder state (set by v385-fix.js while data settles) */
+html body .v385-counting{opacity:.75!important}
+html body .v385-counting::after{content:"…"}
+
+/* 10. Duplicate lead tiles hidden by the JS guard */
+html body .v385-dup-lead{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  html body .lightbox .lb-plaque{scroll-behavior:auto!important}
+}
+
+/* museum inspector must sit above the swipe deck (30000) and v383 inspector */
+html body #lightbox{z-index:30600!important}
+
+html body #lightbox button{color:#FFF8E8!important;-webkit-text-fill-color:#FFF8E8!important;opacity:1!important}
+html body #lightbox button[aria-pressed="true"],html body #lightbox button.on{background:#E9CD8F!important;color:#241C12!important;-webkit-text-fill-color:#241C12!important}

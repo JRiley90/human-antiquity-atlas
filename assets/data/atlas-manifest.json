@@ -1,12 +1,12 @@
 {
- "build": "v5.22.0-v384",
+ "build": "v5.23.0-v385",
  "pack_version": "4.36.0",
  "generated": "2027-01-02",
  "records": 2580,
  "claims": 25495,
  "sources": 7207,
  "relationships": 2277,
- "established_claims": 1952,
+ "established_claims": 1949,
  "media": {
   "core_media": 1249,
   "record_photos": 589,
@@ -157,5 +157,20 @@
   ],
   "audit_label": "AI audit, not peer review",
   "seo_record_pages": 100
+ },
+ "v385": {
+  "relationship_retype": {
+   "keep": 17,
+   "retype": 8,
+   "insufficient_not_drawn": 16
+  },
+  "claim_sample2_caps": 12,
+  "seo_record_pages": 200,
+  "cuneiform_section": true,
+  "split_json": [
+   "atlas-sources.json",
+   "atlas-records-discovery.json"
+  ],
+  "audit_label": "AI audit, not peer review; Muse self-audit as Jake"
  }
 }

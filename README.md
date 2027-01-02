@@ -9,7 +9,7 @@ scholarly edition and does not claim to be one.
 
 ## Current version and counts (single truth)
 
-- **Version: v5.22.0-v384** (2 January 2027). `VERSION.txt` in this package is
+- **Version: v5.23.0-v385** (2 January 2027). `VERSION.txt` in this package is
   the version truth for the package; the live site's own `VERSION.txt` is the
   truth for what is actually live.
 - **2,580 records · 25,495 graded claims**
