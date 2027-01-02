@@ -181,7 +181,7 @@ function drawFlatBase(ctx){
      tall phone stage is painted as ocean (same gradient family), never a
      dead black band; pins and projection are unchanged. */
   var paper=document.documentElement.getAttribute("data-theme")!=="night";
-  var PAL=paper?{ocean0:"#F8F7F5",ocean1:"#F1EFEA",land:"#FFFFFF",coast:"#A8A29A",grat:"#E5E2DC",trop:"rgba(122,31,34,0.35)",river:"rgba(107,114,120,0.45)",lgm:"rgba(23,25,30,0.8)"}:{ocean0:"#1A1A1A",ocean1:"#161616",land:"#262626",coast:"#8A8F98",grat:"rgba(229,226,220,0.12)",trop:"rgba(224,120,86,0.4)",river:"rgba(168,162,154,0.4)",lgm:"rgba(245,245,243,0.8)"};
+  var PAL=paper?{ocean0:"#171208",ocean1:"#20180F",land:"#3A2A14",coast:"#C9973F",grat:"rgba(201,151,63,0.18)",trop:"rgba(227,192,120,0.45)",river:"rgba(227,192,120,0.35)",lgm:"rgba(245,245,243,0.8)"}:{ocean0:"#171208",ocean1:"#241A0E",land:"#4A3517",coast:"#E9CD8F",grat:"rgba(201,151,63,0.20)",trop:"rgba(227,192,120,0.45)",river:"rgba(227,192,120,0.38)",lgm:"rgba(245,245,243,0.8)"};
   var bg=ctx.createLinearGradient(0,0,0,mH);
   bg.addColorStop(0,PAL.ocean0); bg.addColorStop(0.5,PAL.ocean1); bg.addColorStop(1,PAL.ocean0);
   ctx.fillStyle=bg;

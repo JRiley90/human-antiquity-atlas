@@ -799,7 +799,7 @@
     });
   }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }) : null;
 
-  function scan() {
+  function scan() { return; /* v360: legacy reveal off — one motion system in index */
     if (!io) return;
     var nodes = document.querySelectorAll(SEL);
     var perParent = new WeakMap();
@@ -929,3 +929,216 @@
   });
 })();
 
+
+
+/* Atlas v348 — animated parts everywhere (appended to
+   lane20-connected.js, no extra script tag). Jake approved v347
+   charcoal/gold direction and asked for other animated parts too.
+   Transform/opacity only, IO-gated, reduced-motion off, content
+   visible by default, watchdog reveals anything in viewport. */
+(function () {
+  "use strict";
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (mq.matches) return;
+  var root = document.documentElement;
+  root.classList.add("v348-motion");
+
+  /* ---- cinematic reveals across every section ---- */
+  var SEL = [
+    /* home / wings / records */
+    ".wing,.ewing,#cards .card,.jcard,.minicard,.v330-card,.hstrip-tile",
+    "#view-detail .factgrid,#view-detail .claim-group,#view-detail .detail-hero,#view-detail .record-hero",
+    /* map / timeline / graph */
+    ".map-tools,.map-legend-strip,.map-filterbar,.map-register>*",
+    "#view-timeline .era-count,#view-timeline .tl-row,#view-timeline .jumpbar>*",
+    "#graph-names li,#graph-listview li,.lg-item,#graph-legend-filter>*",
+    /* texts / lab / plates */
+    ".textcard,#texts-list>*,#tx-wings>*",
+    "#view-lab [class*='lab-'][class*='card'],#lab-mount>*",
+    "#view-photos figure,.plate-grid figure",
+    /* search / sources / updates / assistant / claims */
+    "#view-sources li,#view-updates li,#view-claims li,#view-listed li",
+    ".tour-step,.charter-tabpanel,.prefrow"
+  ].join(",");
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("v348-in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" }) : null;
+
+  function scan() { return; /* v360: legacy reveal off — one motion system in index */
+    if (!io) return;
+    var perParent = new WeakMap();
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (el.dataset.v348 || el.dataset.v346) return;
+      /* never hide interactive chrome already on screen at boot */
+      el.dataset.v348 = "1";
+      var parent = el.parentElement || document.body;
+      var i = perParent.get(parent) || 0;
+      perParent.set(parent, i + 1);
+      el.style.setProperty("--v348-i", String(i % 8));
+      el.classList.add("v348-reveal");
+      if (i % 4 === 1) el.classList.add("v348-from-l");
+      else if (i % 4 === 3) el.classList.add("v348-from-r");
+      else if (el.matches("figure,.detail-hero,.record-hero")) el.classList.add("v348-from-zoom");
+      io.observe(el);
+    });
+  }
+  scan();
+  /* watchdog: nothing in the viewport may stay hidden */
+  function watchdog() {
+    document.querySelectorAll(".v348-reveal:not(.v348-in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("v348-in");
+    });
+  }
+  setTimeout(watchdog, 2400);
+  var scanQueued = false;
+  new MutationObserver(function () {
+    if (scanQueued) return; scanQueued = true;
+    setTimeout(function () { scanQueued = false; scan(); watchdog(); }, 320);
+  }).observe(document.body, { childList: true, subtree: true });
+
+  /* ---- directional view transitions ---- */
+  var ORDER = ["view-explore","view-map","view-timeline","view-graph","view-texts","view-lab","view-photos","view-detail","view-listed","view-assistant","view-claims","view-sources","view-updates"];
+  var lastIdx = null, lastView = null;
+  function viewEnter() {
+    var v = document.querySelector(".view:not([hidden])");
+    if (!v || v === lastView) return;
+    var idx = ORDER.indexOf(v.id);
+    var cls = "v348-enter-fade";
+    if (lastIdx !== null && idx !== -1) cls = idx > lastIdx ? "v348-enter-fwd" : "v348-enter-back";
+    lastView = v; if (idx !== -1) lastIdx = idx;
+    v.classList.remove("v348-enter-fwd","v348-enter-back","v348-enter-fade");
+    void v.offsetWidth;
+    v.classList.add(cls);
+    setTimeout(function () { v.classList.remove(cls); scan(); watchdog(); }, 700);
+  }
+  window.addEventListener("hashchange", function () { setTimeout(viewEnter, 60); });
+  new MutationObserver(function () { viewEnter(); })
+    .observe(document.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+  viewEnter();
+
+  /* ---- animated counters beyond hero stats (exact finals) ---- */
+  function animateCounter(el) {
+    if (el.dataset.v348Counted) return;
+    var finalText = el.textContent.trim();
+    var m = finalText.match(/^([\d,]+)(.*)$/);
+    if (!m) return;
+    var target = parseInt(m[1].replace(/,/g, ""), 10);
+    if (!isFinite(target) || target < 20) return;
+    el.dataset.v348Counted = "1";
+    el.setAttribute("aria-label", finalText);
+    var suffix = m[2] || "", dur = 1000, t0 = null;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      if (p >= 1) { el.textContent = finalText; return; }
+      var eased = 1 - Math.pow(2, -10 * p);
+      el.textContent = Math.round(target * eased).toLocaleString("en-GB") + suffix;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { animateCounter(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.5 });
+    function scanCounters() {
+      document.querySelectorAll(".coll-count,.era-count,.count-line b,.wing-count,.ewing-count")
+        .forEach(function (el) { if (!el.dataset.v348Seen) { el.dataset.v348Seen = "1"; cio.observe(el); } });
+    }
+    scanCounters();
+    setInterval(scanCounters, 3000);
+  }
+
+  /* ---- map era label flip + timeline readout tick on change ---- */
+  function watchText(id, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var last = el.textContent;
+    new MutationObserver(function () {
+      if (el.textContent === last) return;
+      last = el.textContent;
+      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  }
+  watchText("map-era-label", "v348-flip");
+  document.querySelectorAll(".time-read").forEach(function (el, i) {
+    if (!el.id) el.id = "v348-time-read-" + i;
+    watchText(el.id, "v348-tick");
+  });
+
+  /* ---- tactile swipe: gold edge glow while a rail is being swiped ---- */
+  document.addEventListener("touchstart", function (e) {
+    var rail = e.target.closest && e.target.closest(".jrail,.minirail,.hero-strip");
+    if (rail) rail.style.boxShadow = "inset 0 -2px 0 rgba(196,147,43,.65)";
+  }, { passive: true });
+  document.addEventListener("touchend", function () {
+    document.querySelectorAll(".jrail,.minirail,.hero-strip").forEach(function (r) { r.style.boxShadow = ""; });
+  }, { passive: true });
+
+  /* ---- live reduced-motion toggle: stop, reveal all ---- */
+  if (mq.addEventListener) mq.addEventListener("change", function (e) {
+    if (!e.matches) return;
+    root.classList.remove("v348-motion");
+    document.querySelectorAll(".v348-reveal").forEach(function (el) { el.classList.add("v348-in"); });
+  });
+})();
+
+(function(){ // v349 ancient motion — OFF in v360 (one motion system)
+  return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;                       // static temple, all visible
+  document.documentElement.classList.add('v349-motion');
+  var SEL = '.card,.textcard,.ewing,.record-card,.v330-card,.claim,' +
+            '.l13-stat,.stat,.tl-row,.lab-at-row,.search-results>*';
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting) return;
+      e.target.classList.add('v349-in'); io.unobserve(e.target);
+      e.target.addEventListener('transitionend',function h(){
+        e.target.style.willChange=''; e.target.removeEventListener('transitionend',h);});
+    });},{rootMargin:'0px 0px -6% 0px'});
+  function scan(root){ (root||document).querySelectorAll(SEL).forEach(function(el,i){
+    if (el.dataset.v349) return; el.dataset.v349=1;
+    el.classList.add('v349-rise');
+    el.style.setProperty('--i', Math.min(i%8,7));
+    el.style.willChange='opacity,transform'; io.observe(el); }); }
+  scan();
+  // headings chisel in on view change; views rise as one slab
+  var mo = new MutationObserver(function(){ clearTimeout(mo._t);
+    mo._t=setTimeout(function(){ scan();
+      document.querySelectorAll('h1,h2').forEach(function(h){
+        if(!h.dataset.v349c){h.dataset.v349c=1;h.classList.add('v349-chisel');}});
+    },180); });
+  mo.observe(document.body,{childList:true,subtree:true});
+  setTimeout(function(){ document.querySelectorAll('.v349-rise:not(.v349-in)')
+    .forEach(function(el){ el.classList.add('v349-in'); }); },2400); // watchdog
+  // dust: desktop 22 motes, phone 8, none on save-data; CSS does the moving
+  if (!(navigator.connection && navigator.connection.saveData)){
+    var n = innerWidth<760 ? 8 : 22, d=document.createElement('div');
+    d.className='v349-dust'; d.setAttribute('aria-hidden','true');
+    for(var k=0;k<n;k++){ var m=document.createElement('i');
+      m.style.left=(Math.random()*100)+'%'; m.style.top=(18+Math.random()*76)+'%';
+      m.style.animationDuration=(9+Math.random()*10)+'s';
+      m.style.animationDelay=(-Math.random()*12)+'s'; d.appendChild(m); }
+    document.body.appendChild(d);
+    document.addEventListener('visibilitychange',function(){
+      d.style.display=document.hidden?'none':''; });
+  }
+})();
+
+/* v349 integrator guards: visibility pause, lite, will-change cleanup */
+(function(){try{
+ if((navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency||8)<=2)
+   document.documentElement.classList.add('v349-lite');
+ document.addEventListener('visibilitychange',function(){
+   document.documentElement.classList.toggle('v349-off',document.hidden);});
+ document.addEventListener('transitionend',function(e){
+   if(e.target&&e.target.style)e.target.style.willChange='';},true);
+}catch(e){}})();
+
+/* v360: literal count patchers / interval rewriters deleted here.
+   Counts come from the one generated truth in index.html (window.__V367). */

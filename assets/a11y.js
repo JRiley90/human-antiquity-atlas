@@ -45,7 +45,7 @@
     if (main && !document.getElementById("a11y-h1")) {
       var h = document.createElement("h1");
       h.id = "a11y-h1"; h.className = "a11y-sr-only";
-      h.textContent = "The Ancient History Cyclopedia Atlas";
+      h.textContent = "The Antiquity Compendium: The Old World Vault (Omnia Antiqua)";
       main.insertBefore(h, main.firstChild);
       /* Record view carries its own visible h1 (the record title, first
          in #view-detail): the site h1 stands down while it is shown so

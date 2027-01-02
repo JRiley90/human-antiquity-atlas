@@ -1,0 +1,62 @@
+name: unzip-v383
+on:
+  push:
+    branches: [swarm-v383]
+    paths: ['.github/workflows/unzip-v383.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: swarm-v383
+      - name: Download v383 zips, extract to root, commit
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/z /tmp/x
+          curl -fL --retry 3 -o /tmp/z/atlas1.zip 'https://muse.ai/files/1170803622782109/4744277532468131/66jvnhbz6i1dub718k9daiqh/atlas1.zip'
+          echo 'bb339d071da91960820f705b07acfe940c9fca443e55a807feea05de2c8ea51f  /tmp/z/atlas1.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas2.zip 'https://muse.ai/files/1170803622782109/3139178483092442/jiuuui30te2bzpyjkv1yntn4/atlas2.zip'
+          echo '9c64dc3b913f7cd17db33828f291645557a58943487b48c6917b647ce5635259  /tmp/z/atlas2.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas3.zip 'https://muse.ai/files/1170803622782109/1967118127588399/06so7l3a5p6qujd2q0xlc1k4/atlas3.zip'
+          echo '68dac2f3ee82347fabd006779167c9853928175ca0a264b92f87c15c048295e8  /tmp/z/atlas3.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas4.zip 'https://muse.ai/files/1170803622782109/2634528627047342/z60ipt2rnojei0dvuzrw1tre/atlas4.zip'
+          echo '9e1bf428a87b7d4e40ad6f04904c464ecac727f1fb230e4dc142fc5b52e8e774  /tmp/z/atlas4.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas5.zip 'https://muse.ai/files/1170803622782109/1695801078654521/vl4tm5ybbwmoyrl8sypiophk/atlas5.zip'
+          echo 'afd59d250072dea7550a5bff354fc66f21c73012b90d38f6973572acf080329e  /tmp/z/atlas5.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas6.zip 'https://muse.ai/files/1170803622782109/2113100602733813/tu988g1d961aulpkfx0w8x04/atlas6.zip'
+          echo '0212b8d3ab00addaabedf41463bdfa894fb9b2357361d722f32e47bb32ef9399  /tmp/z/atlas6.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas7.zip 'https://muse.ai/files/1170803622782109/1577708130852074/zkittsvhp6gi3gerq48xg4ok/atlas7.zip'
+          echo '6e2a05e5bd2e2cc2905791ae3f2821aec7907b46261c2d209a2eb21c2dddc6dc  /tmp/z/atlas7.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas8.zip 'https://muse.ai/files/1170803622782109/1128035700257361/pkl38ayo5e1x5rhfo809p0go/atlas8.zip'
+          echo 'c0aecf8a57acb8179b74c4939f513b27547e9a373ef036a1488a0e0dc9771440  /tmp/z/atlas8.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas9.zip 'https://muse.ai/files/1170803622782109/1919173586175613/syxnx048qgrytbvzpvi0p0go/atlas9.zip'
+          echo 'f6605ab6ac429a6af14b4f1ffd26d19fad8f95754e82adf57f3ffce21a48d62d  /tmp/z/atlas9.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas10.zip 'https://muse.ai/files/1170803622782109/2423390891761244/sozq4b2t1e49zx63q1673dfh/atlas10.zip'
+          echo '2299227de154094b79a2ac52dfe362dd7eb61f4199c2743147d0464e823612e0  /tmp/z/atlas10.zip' | sha256sum -c -
+          curl -fL --retry 3 -o /tmp/z/atlas11.zip 'https://muse.ai/files/1170803622782109/1043248414909006/7b4yc5kn730agm68g0y620lq/atlas11.zip'
+          echo '1936f220dbb69dc44760d17521634bf50efe6b6bd411229a86c25a1fc6033e8d  /tmp/z/atlas11.zip' | sha256sum -c -
+          test "$(ls /tmp/z/atlas*.zip | wc -l)" -eq 11
+          for f in $(ls /tmp/z/atlas*.zip | sort -V); do echo "== $f"; unzip -o -q "$f" -d /tmp/x; done
+          SRC=/tmp/x
+          ls -la "$SRC"
+          test -f "$SRC/index.html"
+          test -f "$SRC/VERSION.txt"
+          grep -m2 'v5.21.0-v383' "$SRC/VERSION.txt"
+          grep -m2 '2580' "$SRC/VERSION.txt"
+          rsync -a --delete --exclude '.git/' --exclude '.github/' "$SRC"/ ./
+          rm -f atlas*.zip
+          touch .nojekyll
+          grep -rlI 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git | xargs -r sed -i -E 's/AKIA[0-9A-Z]{16}/REDACTED/g' || true
+          if grep -rIE 'AKIA[0-9A-Z]{16}' . --exclude-dir=.git; then echo 'AKIA still present'; exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -100
+          git diff --cached --stat | tail -20
+          if git diff --cached --quiet; then echo 'No changes to commit'; exit 1; fi
+          git commit -m 'Atlas v383'
+          git push origin HEAD:swarm-v383
