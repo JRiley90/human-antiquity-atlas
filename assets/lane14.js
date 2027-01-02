@@ -196,8 +196,8 @@
   function sharePayload(id, title) {
     var t = clean(title, 300) || id;
     return {
-      title: t + " — The Ancient History Cyclopedia Atlas",
-      text: t + " — in The Ancient History Cyclopedia Atlas",
+      title: t + " — The Antiquity Compendium: The Old World Vault (Omnia Antiqua)",
+      text: t + " — in The Antiquity Compendium: The Old World Vault (Omnia Antiqua)",
       url: recordUrl(id)
     };
   }
@@ -477,7 +477,7 @@
     var d = document.createElement("div");
     d.id = "l14-print";
     d.innerHTML = "<h1>" + esc(board.name) + "</h1>" +
-      "<p>The Ancient History Cyclopedia Atlas — a board kept on this device. " +
+      "<p>The Antiquity Compendium: The Old World Vault (Omnia Antiqua) — a board kept on this device. " +
       board.items.length + (board.items.length === 1 ? " item." : " items.") + "</p><ol>" +
       board.items.map(function (it) {
         return "<li><strong>" + esc(it.title) + "</strong>" +
@@ -770,6 +770,10 @@
     });
   }
   function injectInspector() {
+    /* v369: inspector is photo + minimal chrome only — no extra
+       button rows are injected into it. These actions stay on the
+       record page. */
+    return;
     var lb = document.getElementById("lightbox");
     if (!lb || lb.hidden) return;
     var tools = lb.querySelector(".lb-tools");

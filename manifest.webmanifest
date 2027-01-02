@@ -1,0 +1,16 @@
+{
+ "name": "The Antiquity Compendium: The Old World Vault (Omnia Antiqua)",
+ "short_name": "Antiquity Compendium",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#14100C",
+ "theme_color": "#14100C",
+ "icons": [
+  {
+   "src": "icon.webp",
+   "sizes": "512x512",
+   "type": "image/webp",
+   "purpose": "any maskable"
+  }
+ ]
+}

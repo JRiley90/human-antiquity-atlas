@@ -1,28 +1,28 @@
 {
- "build": "v4.88.0-v344",
+ "build": "v5.21.0-v383",
  "pack_version": "4.36.0",
- "generated": "2026-12-31",
- "records": 2038,
- "claims": 23454,
+ "generated": "2027-01-02",
+ "records": 2580,
+ "claims": 25495,
  "sources": 7207,
  "relationships": 2277,
  "established_claims": 1957,
  "media": {
   "core_media": 1249,
-  "record_photos": 429,
-  "counted_record_media": 1678,
-  "shown": 1608,
+  "record_photos": 589,
+  "counted_record_media": 1838,
+  "shown": 1768,
   "suppressed": 68,
   "withheld": 1,
   "nc_not_displayed": 1,
-  "shown_records": 977,
-  "photoless_records": 1060,
-  "stub_photoless_records": 1430,
+  "shown_records": 1099,
+  "photoless_records": 938,
+  "stub_photoless_records": 1308,
   "texts_photos_separate_denominator": 160,
-  "rule": "counted_record_media = core_media 1249 + record_photos 429 (426 RECORD_PHOTOS + 3 main PHOTOS in v338-fix.js) = 1678; shown 1608 (core 1235 + record photographs 373) + suppressed 68 (12 core + 56 empty-licence record photographs) + withheld 1 (Madjedbebe) + 1 NC record photograph not displayed (Singa) = 1678; records shown 977 + photoless 1060 + withheld 1 = 2038; 20 further NC tablet photographs not displayed, texts-wing denominator separate; TEXT_PHOTOS excluded",
+  "rule": "counted_record_media = core_media 1249 + record_photos 429 (426 RECORD_PHOTOS + 3 main PHOTOS in v338-fix.js) = 1678; shown 1608 (core 1235 + record photographs 373) + suppressed 68 (12 core + 56 empty-licence record photographs) + withheld 1 (Madjedbebe) + 1 NC record photograph not displayed (Singa) = 1678; records shown 977 + photoless 1060 + withheld 1 = 2038; 20 further NC tablet photographs not displayed, texts-wing denominator separate; TEXT_PHOTOS excluded; v362: +20 Met CC0 record photographs (449 record_photos, 1698 counted, 1628 shown); v364: +40 Met CC0 record photographs (489 record_photos, 1738 counted, 1668 shown); v365: +20 Met CC0 record photographs (509 record_photos, 1758 counted, 1688 shown); v366: +20 Met CC0 record photographs (529 record_photos, 1778 counted, 1708 shown); v367: +20 Met CC0 record photographs (549 record_photos, 1798 counted, 1728 shown); v371: +20 Met CC0 record photographs (569 record_photos, 1818 counted, 1748 shown; shown_records +2 Quanzhou/Khitan core-media-0); v377: +20 exact Commons record photographs (licences verified from file pages at wiring), shown in Photographs and on their records",
   "nc_excluded_from_this_package": 21
  },
- "reader_items": 10853,
+ "reader_items": 10877,
  "nc_segregated_from_github_package": [
   "assets/rm-0b478c887476.webp",
   "assets/rm-0b6e8af5cc5c.webp",
@@ -66,12 +66,22 @@
   "cup-and-ring-marked-rocks -> cup-and-ring-marks"
  ],
  "overlay_newly_added": {
-  "records": 94,
-  "claims": 503,
+  "records": 542,
+  "claims": 1975,
   "merged_duplicate_claims_on_afanasievo": 6,
-  "exact_images": 55,
-  "honest_plates": 39,
-  "total_records": 2132,
-  "total_claims": 23963
+  "total_records": 2580,
+  "wing_totals": {
+   "civilisation": 866,
+   "discovery": 620,
+   "humans": 217,
+   "technology": 244,
+   "texts": 243,
+   "unresolved": 390
+  },
+  "core_records": 2038,
+  "plotted_pins": 861,
+  "no_pin": 1719,
+  "dated_records": 1267,
+  "note": "core 2038 + overlay 404 = 2442; plotted 815 + no-pin 1627 = 2442; dated 1267 + label-only 1175 = 2442; claims 23454 + 1621 + 6 merged = 25081; v371: +20 records (18 READY ESTABLISHED + Jeju PROVISIONAL 9,522 vs 18,846 ha + Koguryo PROVISIONAL 63 vs 30 tombs; 13 Civilisation + 4 Technology + 3 Discoveries, all pin-null HOLD, honest plates), +20 Met CC0 photos (object pages opened, Object Numbers verified); v377: +20 records/60 claims (17 Civilisation, 2 Discoveries, 1 Tools & technology; Bagerhat PROVISIONAL, Lenggong STRONGLY_SUPPORTED with UNESCO-attributed 1.83 Ma), +6 sourced pins from the data pack and +12 sourced pins for existing records with precision labels (815+18=833 plotted, 1,629 no-pin), +8 verbatim public-domain texts in the Texts reader (reader items 10,853+8=10,861); v379: +98 records/294 claims (v373-data 20 + OPERATION GLOBAL 78; 2 duplicates skipped: derveni-papyrus and tabula-peutingeriana already in main collection, not double-counted), +54 exact record photographs (53 Commons licences verified on file pages at wiring + 1 PLOS CC BY figure; 2 claimed photos unverified -> honest plates), +16 Met CC0 photographs with guards, +8 verbatim public-domain partial texts (reader 10,861+8=10,869), +12 sourced precision-labelled pins for existing records +4 sourced pins on new records (833+16=849 plotted, 1,711 no-pin); counts one truth regenerated: wings sum 2,560, plotted+no-pin 2,560, dated+label-only 2,560"
  }
 }

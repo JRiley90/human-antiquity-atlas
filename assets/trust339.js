@@ -86,7 +86,7 @@
       (info.id ? "#/record/" + encodeURIComponent(info.id) : location.hash);
     var lines = [];
     lines.push("J. Riley, \u201C" + (info.title || "Untitled record") +
-      ".\u201D The Ancient History Cyclopedia Atlas, build " + BUILD +
+      ".\u201D The Antiquity Compendium: The Old World Vault (Omnia Antiqua), build " + BUILD +
       (pack ? " (data pack v" + pack + ")" : "") + ".");
     var bits = [];
     if (info.id) bits.push("Record " + info.id);
@@ -202,7 +202,7 @@
     '<li><strong>Separate denominators, not added in:</strong> 20 non-commercial ' +
     'tablet photographs are not displayed here either (of 36 photographed tablet ' +
     'rows; 16 lawful tablet photographs are shown). Texts-wing photographs are ' +
-    'counted separately (160). The 94 newly added records carry 55 exact images and 39 honest plates; ' +
+    'counted separately (160). The 542 newly added records carry exact images where proven and honest plates elsewhere; ' +
     'their licence breakdown has ' +
     'not yet been reconciled into this table, so the credit and licence beside ' +
     'each image govern.</li>' +
@@ -312,7 +312,7 @@
       '<div class="trust339-dialog-body">' +
       '<button type="button" class="trust339-close" data-trust339-close>Close \u2715</button>' +
       '<h3>Cite, rights &amp; trust</h3>' +
-      '<p>The Ancient History Cyclopedia Atlas \u00B7 build ' + esc(BUILD) +
+      '<p>The Antiquity Compendium: The Old World Vault (Omnia Antiqua) \u00B7 build ' + esc(BUILD) +
       ' \u00B7 AI-assisted, not peer-reviewed.</p>' +
       '<div class="trust339-tabs" role="tablist" aria-label="Cite, rights and trust">' +
       '<button type="button" role="tab" class="trust339-tab" data-trust339-tab="cite" aria-selected="true">Cite this record</button>' +

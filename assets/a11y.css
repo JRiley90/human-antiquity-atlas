@@ -84,3 +84,18 @@ html.large-text table{display:block;overflow-x:auto;max-width:100%}
     border:2px solid LinkText}
   button,a,input,select,textarea,summary{forced-color-adjust:auto}
 }
+html body header#topbar.topbar .brand-line1{color:#FFF8E8!important;-webkit-text-fill-color:#FFF8E8!important;font-weight:800!important}
+html body header#topbar.topbar .brand-line2{color:#FFD98A!important;-webkit-text-fill-color:#FFD98A!important;font-weight:800!important;background:none!important;opacity:1!important}
+html body #view-map .map-tools button{width:44px!important;max-width:44px!important;min-width:44px!important;height:44px!important;overflow:hidden!important;padding:0!important}
+html body #view-map .mz-micro{display:none!important}
+#v351-era-labels{display:grid!important}
+#view-explore button{background:#2A2114!important;color:#FFF8E8!important;border:1px solid #8A6A2F!important}
+#view-explore button *{color:#FFF8E8!important}
+.l7-hint{background:#FFF3D6!important;color:#241A0E!important}
+.l7-hint p,.l7-hint b{color:#241A0E!important;opacity:1!important}
+.hero-carousel,.hcar-stage,.hero-photo{background:#171208 url('baalbek-trilithon.webp') center/cover no-repeat!important}
+#wings img{opacity:1!important;visibility:visible!important}
+#wings [class*=inspect],#wings [aria-label*=Inspect i]{width:auto!important;height:auto!important;max-width:92px!important;border-radius:999px!important;font-size:11px!important;padding:3px 8px!important}
+html body header#topbar.topbar button#textmode-toggle,html body header#topbar.topbar button#charter-open,html body header#topbar.topbar .charter-btn{background:#2A2114!important;color:#FFF8E8!important;-webkit-text-fill-color:#FFF8E8!important;border:1px solid #C9A24B!important}
+.lb-loupe-badge{animation:none!important;transform:translateX(-50%)!important;max-width:92vw!important;white-space:normal!important;text-align:center!important}
+#lightbox{opacity:1!important}

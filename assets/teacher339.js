@@ -223,7 +223,7 @@ function buildPackHTML(pack) {
   });
   var h = "";
   h += '<article class="t339-sheet">';
-  h += '<header class="t339-cover"><p class="t339-kicker">The Ancient History Cyclopedia Atlas — teacher pack</p>';
+  h += '<header class="t339-cover"><p class="t339-kicker">The Antiquity Compendium: The Old World Vault (Omnia Antiqua) — teacher pack</p>';
   h += "<h1>" + esc(pack.title) + "</h1>";
   h += '<p class="t339-meta">' + esc(pack.origin) + " · " + pack.records.length +
        (pack.records.length === 1 ? " record" : " records") + " · " + esc(AGE_BANDS[pack.band] || AGE_BANDS.general) +

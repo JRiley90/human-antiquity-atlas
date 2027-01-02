@@ -16,7 +16,7 @@
 
   /* ================= pure core (headless-tested) ================= */
 
-  var WINGS = ["civilisation", "humans", "discovery", "technology", "texts", "unresolved"];
+  var WINGS = ["civilisation", "discovery", "humans", "technology", "texts", "unresolved"];
   var WING_LABEL = {
     civilisation: "Civilisations", humans: "Ancient humans", discovery: "Discoveries",
     technology: "Tools & technology", texts: "Texts & scripts", unresolved: "Unresolved archive"

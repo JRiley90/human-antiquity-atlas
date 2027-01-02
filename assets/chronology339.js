@@ -295,7 +295,7 @@ function renderMatrix(m) {
 function summaryHtml(m) {
   return "<p class=\"c339-note\"><strong>" + n(m.dated) + " dated</strong> and <strong>" +
     n(m.undated) + " undated</strong> of <strong>" + n(m.total) +
-    " records</strong> (core index plus the 94 newly added overlay records). " +
+    " records</strong> (core index plus the 542 newly added overlay records). " +
     "Only dated records are placed in era cells. A record whose span crosses " +
     "several eras is counted in each era it overlaps, so the era cells add to " +
     n(m.cellSum) + ", not " + n(m.dated) + ". Era bands are Atlas convenience " +

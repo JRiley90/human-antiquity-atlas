@@ -65,7 +65,7 @@
     var stamp = (now || new Date()).toISOString().replace(/[-:]/g, "")
       .replace(/\.\d{3}/, "");
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
-      "PRODID:-//Ancient History Cyclopedia Atlas//Today in Deep Time//EN",
+      "PRODID:-//Antiquity Compendium//Today in Deep Time//EN",
       "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
       "X-WR-CALNAME:Atlas — Today in Deep Time"];
     for (var i = 0; i < (days || 7); i++) {

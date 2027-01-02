@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Ancient History Cyclopedia Atlas — newly added records and Today in Deep Time</title>
-  <subtitle>2,132 records (2,038 main collection + 94 newly added). New entries appear when the Atlas is rebuilt and this feed is regenerated; the Today entry names the same daily pick the app shows.</subtitle>
+  <title>Antiquity Compendium — newly added records and Today in Deep Time</title>
+  <subtitle>2,442 records (2,038 main collection + 404 newly added). New entries appear when the Atlas is rebuilt and this feed is regenerated; the Today entry names the same daily pick the app shows.</subtitle>
   <link href="https://jriley90.github.io/human-antiquity-atlas/"/>
   <link rel="self" href="https://jriley90.github.io/human-antiquity-atlas/feed.xml"/>
   <id>https://jriley90.github.io/human-antiquity-atlas/feed.xml</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>J. Riley</name></author>
   <entry>
-    <title>Today in Deep Time (2026-12-31): The Wheel — Earliest Evidence (c. 3500 BCE)</title>
+    <title>Today in Deep Time (2027-01-01): The Wheel — Earliest Evidence (c. 3500 BCE)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/the-wheel-earliest-evidence"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/the-wheel-earliest-evidence</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Today in Deep Time"/>
     <category term="Tools &amp; technology"/>
-    <summary type="text">Today in Deep Time for 2026-12-31: The Wheel — Earliest Evidence (c. 3500 BCE) (3,340 BCE – 3,030 BCE; Slovenia (wheel); Iraq, Poland, Germany (comparative evidence); Tools &amp; technology; record grade Established; 29 claims from 10 sources). Wheeled vehicles appear in the archaeological record… One discovery a day, the same for everyone — a daily pick from Established / Strongly Supported records, not an anniversary. Open the record for graded claims and sources.</summary>
+    <summary type="text">Today in Deep Time for 2027-01-01: The Wheel — Earliest Evidence (c. 3500 BCE) (3,340 BCE – 3,030 BCE; Slovenia (wheel); Iraq, Poland, Germany (comparative evidence); Tools &amp; technology; record grade Established; 29 claims from 10 sources). Wheeled vehicles appear in the archaeological record… One discovery a day, the same for everyone — a daily pick from Established / Strongly Supported records, not an anniversary. Open the record for graded claims and sources.</summary>
   </entry>
   <entry>
     <title>Talayotic Menorca</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/talayotic-menorca"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/talayotic-menorca</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Prehistoric Menorcan society known for mortarless monumental stone building: talayots, T-shaped taula sanctuaries, boat-shaped navetas, circular houses, rock-cut burials and pillar-supported roofs, spread through farming and herding landscapes. (1,600 BCE – 123 BCE; Spain; Civilisation; best claim grade Established; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -29,7 +29,7 @@
     <title>Gumelnița culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/gumelnita-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/gumelnita-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Fifth-millennium BCE Eneolithic culture of the north-eastern Balkans, named for the Gumelnița tell near Oltenița. Tell settlements, decorated ceramics, flint/bone/horn working, copper and gold, and small figurines; part of the Kodjadermen-Gumelnița-Karanovo VI complex. (4,700 BCE – 3,900 BCE; Romania and Bulgaria; Civilisation; best claim grade Established; 7 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -38,7 +38,7 @@
     <title>Únětice culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/unetice-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/unetice-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Bronze Age culture of central Europe named after Únětice near Prague: shared burial customs and pottery, farming settlements, expanding bronze production and trade, metal hoards and exceptionally rich mound burials. (2,200 BCE – 1,600 BCE; Czech Republic, Germany, Austria and Poland; Civilisation; best claim grade Established; 8 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -47,7 +47,7 @@
     <title>Gonur Depe</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/gonur-depe"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/gonur-depe</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Large Bronze Age proto-urban settlement in south-eastern Turkmenistan, ancient Margiana / BMAC: major central settlement, temple or palace structures and extensive cemeteries. (2,300 BCE – 1,500 BCE; Turkmenistan; Civilisation; best claim grade Established; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -56,7 +56,7 @@
     <title>Chenla</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/chenla"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/chenla</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Name in Chinese records for early Khmer political formations before Angkor. Best-documented royal centre Ishanapura (Sambor Prei Kuk, Cambodia), flourishing late 6th-early 7th century CE, with temple, hydraulic and inscriptional traditions later important at Angkor. (550 CE – 657 CE; Cambodia and Laos; Civilisation; best claim grade Established; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -65,7 +65,7 @@
     <title>Maungaroa Cultural Landscape, Rarotonga</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/maungaroa-rarotonga"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/maungaroa-rarotonga</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Forested valley landscape on western Rarotonga: marae, house platforms/terraces, paths and garden remains of Vaka Puaikura / Tinomana line, also a defensive upland position before 19th-century coastal relocation. (1300 CE – 1823 CE; Cook Islands; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -74,7 +74,7 @@
     <title>Khaemwaset and Isetnofret sarcophagi shaft, Saqqara</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/khaemwaset-isetnofret-saqqara-shaft-2026"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/khaemwaset-isetnofret-saqqara-shaft-2026</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. December 2026 announcement: deep shaft at East Tabbet el-Geish, southern Saqqara, chambers with three granite sarcophagi inscribed for Isetnofret I and Prince Khaemwaset, canopic jars and amulets in a reportedly sealed chamber. Original burial vs later deposit unestablished; no publication/remains confirmed. (1,292 BCE – 1,189 BCE; Egypt; Discovery; best claim grade Provisional; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -83,7 +83,7 @@
     <title>Archaic two-entrance temple and expanded cemetery at ancient Tenea</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/tenea-archaic-temple-cemetery-2026"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/tenea-archaic-temple-cemetery-2026</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. 2026 season near Chiliomodi, Corinthia: Archaic temple on Kastraki-Dafnias hill (16.85×9.5m, 766m, double eastern entrance + southern doorway, deity unnamed); Roman cemetery around Funerary Monument III now 116 burials; Archaic road and marble-revetted Roman building. (600 BCE – 480 BCE; Greece; Discovery; best claim grade Provisional; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -92,7 +92,7 @@
     <title>Colosseum ghost inscription re-read as a Domitian dedication</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/colosseum-ghost-inscription-domitian-2026"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/colosseum-ghost-inscription-domitian-2026</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Unresolved"/>
     <summary type="text">Newly added to the Atlas. 2026 JRA paper: two architrave blocks (found 1813, reinscribed 5th c.) retain only dowel holes of an earlier metal-letter inscription. Laser scan of 66 holes argues many were cut away; authors tentatively propose Domitian completed the arena, challenging 1995 Vespasian/Titus spoils reconstruction. Authors stress not verifiable from holes alone. (81 CE – 96 CE; Italy; Unresolved; best claim grade Provisional; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -101,7 +101,7 @@
     <title>Hallan Çemi</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/hallan-cemi"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/hallan-cemi</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Small Pre-Pottery Neolithic A mound on the Sason Stream, Batman Province, south-eastern Anatolia. Semi-subterranean huts, two larger bench-and-hearth structures, carved stone bowls/pestles, obsidian from Van/Bingöl, and a wild-resource subsistence with no wild cereals reported and early pig husbandry argued by the excavators. (9,700 BCE – 9,300 BCE; Türkiye; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -110,7 +110,7 @@
     <title>Hassuna culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/hassuna-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/hassuna-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Sixth-millennium BCE Pottery Neolithic culture of northern Mesopotamia, named from Tell Hassuna south of Mosul. Archaic-to-Standard Hassuna pottery sequence, pisé/mud-brick village levels at Tell Hassuna and a 12-horizon sequence at Yarim Tepe I in the Sinjar valley. (6,000 BCE – 5,000 BCE; Iraq; Civilisation; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -119,7 +119,7 @@
     <title>Funnel Beaker culture (TRB)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/funnel-beaker-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/funnel-beaker-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Neolithic farming societies of the North European Plain and southern Scandinavia, c.4100/4000-2800 BCE, named for funnel-necked beakers. Megalithic dolmens and passage graves, causewayed enclosures, long mounds and flat graves; regional groups varied and the transition to farming was gradual and uneven. (4,100 BCE – 2,800 BCE; Denmark, Germany, Netherlands, Poland, Sweden and Norway (modern states across the TRB area); Civilisation; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -128,7 +128,7 @@
     <title>Lchashen-Metsamor culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/lchashen-metsamor-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/lchashen-metsamor-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Bronze Age to Iron I material-culture horizon of the southern Caucasus highlands, mainly present-day Armenia, defined from type-site excavations at Lchashen and Metsamor. Fortresses, shrines, cemeteries and ephemeral residential sites associated by Project ArAGATS with hierarchically organised mobile pastoralists. (1,550 BCE – 800 BCE; Armenia (with related material in neighbouring South Caucasus); Civilisation; best claim grade Established; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -137,7 +137,7 @@
     <title>Dian culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/dian-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/dian-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Bronze Age culture of east-central Yunnan around Lake Dian, known chiefly from rich cemeteries such as Shizhaishan and Lijiashan: bronze drums, cowrie containers, weapons and modelled figures. Present from at least the 8th century BCE until Han conquest in 109 BCE, with later Dian material into the 1st century CE in some schemes. (800 BCE – 109 BCE; China; Civilisation; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -146,7 +146,7 @@
     <title>Kodumanal</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/kodumanal"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/kodumanal</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Iron Age / early historic habitation, industrial and megalithic burial site on the northern bank of the Noyyal River, Erode District, Tamil Nadu. Iron and crucible-steel furnaces, quartz/bead and shell working, Tamil-Brahmi inscribed sherds and non-local materials including carnelian and lapis lazuli. (300 BCE – 300 CE; India; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -155,7 +155,7 @@
     <title>Dorset culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/dorset-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/dorset-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Palaeo-Inuit culture of the central and eastern North American Arctic and Greenland, c.800 BCE to c.1300-1400 CE in Early/Middle/Late Dorset phases. Figurative art, small tools, snow-knives and longhouses; genetically and culturally distinct from later Thule Inuit, with disappearance cause debated. (800 BCE – 1400 CE; Canada and Greenland; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -164,7 +164,7 @@
     <title>Unguja Ukuu, Zanzibar</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/unguja-ukuu"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/unguja-ukuu</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Swahili coastal port on the Makime Peninsula, south-western Unguja, Zanzibar. Settled in the 6th-7th centuries CE and connected to Indian Ocean trade from its earliest levels, with imported ceramics/glass/beads, iron and shell-bead manufacture, a busy waterfront and a probable early mosque by the shore. (550 CE – 1100 CE; Tanzania; Civilisation; best claim grade Established; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -173,7 +173,7 @@
     <title>Satsumon culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/satsumon-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/satsumon-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Hokkaido culture of roughly the 7th/8th to 12th/13th centuries CE, following Zoku-Jōmon and preceding historic Ainu culture. Haji-like earthenware and iron implements replace cord-marked pottery and stone tools; estuary settlements combined hunting/fishing with millet cultivation and trade with Honshu. (700 CE – 1200 CE; Japan; Civilisation; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -182,7 +182,7 @@
     <title>Manteño culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/manteno-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/manteno-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late pre-Hispanic chiefdom polities of the central Ecuadorian coast and Puná Island, c.800 CE to Spanish invasion in 1531 in Lunniss's scheme. Maize agriculture, black polished portrait pottery, U-shaped stone seats in the north, Cerro Jaboncillo ceremonial centre, balsa rafts and Spondylus exchange. (800 CE – 1531 CE; Ecuador; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -191,7 +191,7 @@
     <title>Oneota culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/oneota-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/oneota-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late prehistoric intensive agricultural culture of the Upper Mississippi Valley/upper Midwest. Globular shell-tempered pottery dominates after c.1150 CE until French contact; emergence from Late Woodland/Middle Mississippian interaction is debated, with Apple River and Red Wing as key early localities. (1100 CE – 1650 CE; United States; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -200,7 +200,7 @@
     <title>Begho (Hani-Begho)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/begho"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/begho</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Market town in the Bono Region of Ghana, described as the largest town in the interior of the Gold Coast when the Portuguese arrived in 1471. At least six quarters including Brong and Mande-speaking Muslim Kramo quarters, brass-working, cloth production and gold-trade weights; excavated 1970-79. (1100 CE – 1700 CE; Ghana; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -209,7 +209,7 @@
     <title>Körtik Tepe</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/kortik-tepe"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/kortik-tepe</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Small mound near where Batman Creek enters the Tigris in south-eastern Anatolia, occupied across the Younger Dryas to Early Holocene transition into the Pre-Pottery Neolithic A. Round-plan buildings in at least six layers and very large numbers of intrasite burials make it a key early sedentary-hunter-gatherer site, though how permanent and how early its first phase was remain debated. (9,660 BCE – 9,320 BCE; Türkiye; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -218,7 +218,7 @@
     <title>Capsian culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/capsian-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/capsian-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Holocene hunter-gatherer tradition of the Maghreb, known mainly from inland open-air shell-and-ash middens. Its Typical and Upper facies share microlithic toolkits, ochre, shell adornments and engraved ostrich eggshell, but whether they were sequential, partly contemporaneous, or even a single coherent entity is actively debated. (9,000 BCE – 5,400 BCE; Algeria / Tunisia; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -227,7 +227,7 @@
     <title>Starčevo culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/starcevo-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/starcevo-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Neolithic farming culture of the Central Balkans and Middle Danube, part of the wider Starčevo-Körös-Criş complex through which farming spread from Greece toward Central Europe. Settlements sat on river terraces near water, were often short-lived, and gave way around 5300 BCE to the Vinča world, though the culture's origins have no consensus. (6,200 BCE – 5,300 BCE; Serbia / Croatia / Bosnia and Herzegovina / North Macedonia / Kosovo; Civilisation; best claim grade Strongly Supported; 7 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -236,7 +236,7 @@
     <title>Narva culture (Narva stage)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/narva-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/narva-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Eastern Baltic pottery tradition adopted by hunter-gatherer-fishers without an immediate farming package. In the north, Narva-type pottery dates about 5200-3900 cal BCE; in the south the Narva designation is extended to a pottery tradition lasting to about 1750 cal BCE, so a single unqualified date range would mislead. (5,200 BCE – 3,900 BCE; Estonia / Latvia / Lithuania / Russia / Belarus; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -245,7 +245,7 @@
     <title>Ozieri culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/ozieri-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/ozieri-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Neolithic culture of Sardinia, named from the San Michele cave near Ozieri and the first Sardinian culture evidenced across the whole island. Rock-cut domus de janas tombs, decorated ceramics, Mother Goddess figurines and the island's earliest copper and silver working belong to this horizon, though its beginning date and tomb associations are difficult. (4,200 BCE – 2,800 BCE; Italy; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -254,7 +254,7 @@
     <title>Ahar-Banas culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/ahar-banas-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/ahar-banas-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Chalcolithic farming culture of Mewar in south-east Rajasthan, along the Banas and its tributaries, contemporary with but distinct from the Harappan world. White Painted Black and Red Ware, substantial settlements such as Balathal, Gilund and Pachamta, and compartmented mud-brick structures mark a regional culture that reached an incipient urban stage. (3,600 BCE – 1,500 BCE; India; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -263,7 +263,7 @@
     <title>Globular Amphora culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/globular-amphora-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/globular-amphora-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Neolithic cultural complex across Central and Eastern Europe at the turn of the 4th to 3rd millennium BCE, from the Holstein Baltic coast to the Dnieper. Western, central (Polish) and eastern (Ukraine/Moldova) groups are distinguished; small permanent settlements and seasonal camps, intensive animal husbandry, heterogeneous burials and cattle depositions characterise the western group, which overlaps in time with Corded Ware. (3,100 BCE – 2,600 BCE; Germany / Poland / Ukraine / Moldova; Civilisation; best claim grade Strongly Supported; 8 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -272,7 +272,7 @@
     <title>Urewe culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/urewe-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/urewe-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Iron Age tradition of the East African Great Lakes, recognised by incised Urewe ware with beveled rims and dimple bases and by iron smelting. Its chronology rests largely on problematic charcoal dates and varies by region, and its often-claimed link to the Bantu expansion remains contentious. (800 BCE – 700 CE; Rwanda / Burundi / Kenya / Tanzania; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -281,7 +281,7 @@
     <title>Karasuk culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/karasuk-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/karasuk-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Bronze Age culture of the Minusinsk Basin in southern Siberia, succeeding Andronovo in the regional sequence. Traditional dating puts it in the 13th-8th centuries BCE while radiocarbon on human bone suggests the 14th-10th, and its economy is described as sheep/cattle herding with horse riding, bronze casting and only ancillary farming. (1,400 BCE – 800 BCE; Russia; Civilisation; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -290,7 +290,7 @@
     <title>Koban culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/koban-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/koban-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Bronze to Early Iron Age culture of the North and Central Caucasus, named from the Koban necropolis in North Ossetia and famous for ornate bronzes with zoomorphic and geometric decoration. Elite burials, advanced metallurgy, terraced agriculture and cattle husbandry characterise it, with contacts toward Transcaucasia, the Near East, Cimmerians and later Scythians. (1,200 BCE – 400 BCE; Russia / Georgia; Civilisation; best claim grade Strongly Supported; 7 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -299,7 +299,7 @@
     <title>Villanovan culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/villanovan-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/villanovan-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Iron Age material culture of Tyrrhenian central Italy and the southern Po plain, the formative phase from which Etruscan civilisation developed. Large plateau settlements, formal cremation in biconical urns and diagnostic bronzes define it, though whether outlying Villanovan-looking sites were colonies or local formations is debated. (1,000 BCE – 700 BCE; Italy; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -308,7 +308,7 @@
     <title>Michelsberg culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/michelsberg-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/michelsberg-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Younger/Middle Neolithic archaeological complex of west-central Europe, known especially for large ditched enclosures and undecorated pottery. Its arrival in Lower Alsace about 4000 cal BC ended the local Middle Neolithic sequence; origins and regional chronology remain debated. (4,250 BCE – 3,500 BCE; Germany / France / Belgium / Netherlands; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -317,7 +317,7 @@
     <title>Baden culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/baden-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/baden-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Copper Age archaeological complex of the Carpathian Basin. Calibrated radiocarbon work has revised its chronology and refuted derivation from a north-western Anatolian migration; classical Baden dating and its late regional variants remain variant-prone. (3,500 BCE – 2,900 BCE; Hungary / Slovakia / Austria / Croatia / Serbia / Romania; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -326,7 +326,7 @@
     <title>Jorwe culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/jorwe-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/jorwe-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Chalcolithic archaeological culture of the Deccan, named after its type site in the Pravara valley. At Inamgaon its Early and Late phases follow Malwa occupation in an older site scheme whose absolute dates need modern checking before display as culture-wide fact. (1,400 BCE – 800 BCE; India; Civilisation; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -335,7 +335,7 @@
     <title>Malwa culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/malwa-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/malwa-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Chalcolithic culture of central India and the northern Deccan continuum, known for wheel-thrown black-painted red and buff-orange pottery. At Inamgaon its occupation precedes Early Jorwe in the older published scheme. (1,700 BCE – 1,400 BCE; India; Civilisation; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -344,7 +344,7 @@
     <title>Tagar culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/tagar-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/tagar-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Iron Age culture of the Minusinsk Basin in southern Siberia, known primarily from thousands of burials, including monumental late Tagar kurgans at Salbyk. Its formation and external influences remain debated. (800 BCE – 100 BCE; Russia; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -353,7 +353,7 @@
     <title>Kintampo Tradition</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/kintampo-tradition"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/kintampo-tradition</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Stone Age tradition of Ghana's savanna-forest and forest zones, associated with semi-sedentary settlements, early food production, figurative art and personal adornment. Its dates, subsistence and origins are all incompletely understood. (2,100 BCE – 1,400 BCE; Ghana; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -362,7 +362,7 @@
     <title>Wankarani Complex</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/wankarani-complex"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/wankarani-complex</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Formative Period village complex of the Bolivian southern/central Altiplano, characterised by agro-pastoral subsistence, camelid herding and long-distance trade without marked ranking in the excavated sample. Evidence staged here is dissertation-abstract only and capped accordingly. (1,800 BCE – 400 CE; Bolivia; Civilisation; best claim grade Provisional; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -371,7 +371,7 @@
     <title>Thulamela</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/thulamela"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/thulamela</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Iron Age stone-walled hill settlement between the Limpopo and Luvuvhu rivers in Kruger National Park, with gold items and gold-working evidence. Its 1990s research is incomplete and under-reported, so kingdom, royal-burial and ethnic attributions must be presented as contested interpretation, not settled fact. (1447 CE – 1643 CE; South Africa; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -380,7 +380,7 @@
     <title>Jiroft / Konar Sandal (Halil Rud)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/jiroft-konar-sandal"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/jiroft-konar-sandal</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Bronze Age settlement network in the Halil Rud basin of south-eastern Iran, pivoted on Konar Sandal South and North, brought to wide attention by massive looting in 2000. Distinctive chlorite/steatite vessels, monumental architecture and unprovenanced objects make provenance limits central to any honest account. (2,880 BCE – 2,200 BCE; Iran; Civilisation; best claim grade Strongly Supported; 7 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -389,7 +389,7 @@
     <title>Mureybet (Tell Mureybit)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/mureybet"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/mureybet</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Tell on the north Syrian Euphrates with Natufian, Khiamian, Mureybetian (PPNA) and early/middle PPNB phases, key to debates over early sedentary communities before regular agriculture. Its chronology is laboratory-dependent and the Khiamian entity itself is disputed. (10,150 BCE – 7,950 BCE; Syria; Civilisation; best claim grade Strongly Supported; 7 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -398,7 +398,7 @@
     <title>Bianfu Cave Denisovans</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/bianfu-cave-denisovans"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/bianfu-cave-denisovans</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Ancient humans"/>
     <summary type="text">Newly added to the Atlas. More than 60,000 bone fragments from Bianfu Cave in Southwest China were screened; proteomic analysis identified Denisovan remains — two parietal fragments, one proximal radial fragment and two teeth — from layers dated about 167,000–134,000 years ago. (167,000 BCE – 134,000 BCE; China; Ancient humans; best claim grade Strongly Supported; 2 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -407,7 +407,7 @@
     <title>Salzgitter-Lebenstedt Neanderthal ochre hide-working</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/salzgitter-lebenstedt-ochre-lissoirs"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/salzgitter-lebenstedt-ochre-lissoirs</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Three horse-rib bone tools (lissoirs) from Salzgitter-Lebenstedt in northern Germany, at least 51,000 years old, bear reddish mineral residues concentrated on their working surfaces — evidence the team presents as Neanderthals processing animal hides with red ochre. (date not securely known; Germany; Discovery; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -416,7 +416,7 @@
     <title>Dhofar Nubian Levallois — a stalled expansion out of Africa</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/dhofar-nubian-levallois-stalled-expansion"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/dhofar-nubian-levallois-stalled-expansion</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Ancient humans"/>
     <summary type="text">Newly added to the Atlas. Three stratified Nubian Levallois sites on the Nejd Plateau in Dhofar, southern Oman, dated by eight OSL ages to about 107,000–95,000 years ago, record a discrete expansion out of Africa that disappeared with aridification. (109,200 BCE – 95,100 BCE; Oman; Ancient humans; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -425,7 +425,7 @@
     <title>Lynsted Anglo-Saxon die stamp</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/lynsted-anglo-saxon-die-stamp"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/lynsted-anglo-saxon-die-stamp</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. A small copper-alloy die stamp found near Lynsted in Kent, dated late 6th to early 7th century, closely comparable to panels on the Sutton Hoo helmet and described as the only confirmed example of its kind found in Britain. (570 CE – 630 CE; United Kingdom; Discovery; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -434,7 +434,7 @@
     <title>Tashtyk culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/tashtyk-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/tashtyk-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Iron Age archaeological culture of the Minusinsk Basin and upper Yenisei, flourishing in the 1st-7th centuries CE after the Tagar horizon. Oglakhty burials combine mummified bodies with painted plaster masks and cremated remains placed in life-size leather effigies; silk finds point to long-distance connections whose route remains interpretive. (1 CE – 700 CE; Russia; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -443,7 +443,7 @@
     <title>Kelteminar culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/kelteminar-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/kelteminar-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Central Asian Neolithic hunter-fisher complex south of the Aral Sea and in the lower Zeravshan, with large semi-subterranean huts, crude scratched/carved ceramics and a lamellate flint industry. Published date ranges differ by source and must not be flattened. (6,000 BCE – 3,000 BCE; Uzbekistan / Turkmenistan; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -452,7 +452,7 @@
     <title>Samarra culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/samarra-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/samarra-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Neolithic central/northern Mesopotamian tradition between Hassuna, Halaf and Ubaid, known for Samarran painted pottery at Tell es-Sawwan, Choga Mami and Baghouz, mud-brick villages with buttressed walls, and an economy apparently based primarily on experimental irrigation agriculture. Origin and development remain little known. (5,500 BCE – 4,800 BCE; Iraq / Syria; Civilisation; best claim grade Provisional; 7 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -461,7 +461,7 @@
     <title>Lengyel culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/lengyel-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/lengyel-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Neolithic culture of the Carpathian Basin and Middle Danube, known for circular ditch enclosures (rondels/Kreisgrabenanlagen) among Central Europe's oldest known monumental sites. The staged dating covers the formative and rondel horizon documented in the opened sources, not a proven whole-culture terminal date. (4,940 BCE – 4,195 BCE; Hungary / Slovakia / Austria; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -470,7 +470,7 @@
     <title>Fatyanovo-Balanovo culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/fatyanovo-balanovo-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/fatyanovo-balanovo-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Easternmost Corded Ware extension across a large area of European Russia, introducing animal husbandry and probably crop cultivation into the forest belt. Settlement evidence is scarce and chronology, origins and economy remain incompletely understood. (2,900 BCE – 2,050 BCE; Russia; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -479,7 +479,7 @@
     <title>Srubnaya (Timber Grave) culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/srubnaya-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/srubnaya-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Bronze Age complex of the eastern Pontic-Caspian steppe and Volga region, counterpart and contact partner of Andronovo. Timber-lined pit burials beneath kurgans give it the Timber Grave name, though timber construction is less common than once thought. (1,900 BCE – 1,200 BCE; Russia / Ukraine; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -488,7 +488,7 @@
     <title>Jeulmun (Chulmun) pottery period</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/jeulmun-pottery-period"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/jeulmun-pottery-period</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Korean Neolithic comb-pattern pottery period before Mumun: sedentary hunter-gatherer-fishers with intensified marine-resource use, food storage and low-level millet cultivation, mostly in small pit-house settlements with shell middens. (8,000 BCE – 1,500 BCE; South Korea / North Korea; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -497,7 +497,7 @@
     <title>Okhotsk culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/okhotsk-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/okhotsk-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Maritime foragers of northeast Hokkaido and Sakhalin, 5th-12th centuries AD, between Epi-Jomon and Satsumon/Ainu formation: formal cemeteries, intensive sea-mammal hunting, domestic pigs, ritualised bear husbandry, iron tools and substantial social differentiation. (401 CE – 1200 CE; Japan / Russia; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -506,7 +506,7 @@
     <title>Machalilla culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/machalilla-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/machalilla-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Formative complex of the Ecuadorian coast between Valdivia and Chorrera, described as the least known and worst understood culture of that coast. Its chronology is fuzzy: an expected 1430-830 cal BC range sits against older late-Valdivia contemporaneity estimates. (1,430 BCE – 830 BCE; Ecuador; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -515,7 +515,7 @@
     <title>Qohaito (Qoahito) cultural landscape</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/qohaito"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/qohaito</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Eritrean highland plateau landscape between Adulis and Aksum, with archaeological sites from around 700 BC and a majority relating to extended early settlement in the 2nd-7th centuries AD. Very little is known of its socio-economic background; the UNESCO entry is a State Party tentative-list submission and claims are capped accordingly. (700 BCE – 900 CE; Eritrea; Civilisation; best claim grade Provisional; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -524,7 +524,7 @@
     <title>Barnham — earliest evidence of making fire (Suffolk)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/barnham-earliest-fire-making"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/barnham-earliest-fire-making</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Tools &amp; technology"/>
     <summary type="text">Newly added to the Atlas. Evidence of fire-making on a 400,000-year-old buried landsurface at Barnham in Suffolk: heated sediments and fire-cracked flint handaxes found alongside two fragments of iron pyrite, a mineral used in later periods to strike sparks with flint. Pyrite is locally rare, suggesting it was brought deliberately to the site for fire-making (Davis et al., Nature). (400,000 BCE; United Kingdom; Tools &amp; technology; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -533,7 +533,7 @@
     <title>Latnija Cave, Malta — hunter-gatherer sea voyages 8,500 years ago</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/latnija-malta-hunter-gatherer-sea-voyages"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/latnija-malta-hunter-gatherer-sea-voyages</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Ancient humans"/>
     <summary type="text">Newly added to the Atlas. Hunter-gatherers crossed at least 100 km of open water to reach Malta 8,500 years ago, a thousand years before the first farmers — the oldest true long-distance seafaring in the Mediterranean (Scerri et al., Nature, via the Max Planck Institute of Geoanthropology). Latnija cave in northern Mellieħa held stone tools, hearths and cooked food waste: red deer, tortoises, birds, seal, fish, marine gastropods, crabs and sea urchins. (date not securely known; Malta; Ancient humans; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -542,7 +542,7 @@
     <title>Bété I, Côte d'Ivoire — wet tropical forest occupation c.150,000 years ago</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/bete-i-wet-tropical-forest-cote-divoire"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/bete-i-wet-tropical-forest-cote-divoire</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Ancient humans"/>
     <summary type="text">Newly added to the Atlas. Stone tools at Bété I, c.20 km north of Abidjan, in a layer dated c.150,000 years ago, with more delicate tools c.20,000 years ago in a higher layer; sediment pollen indicates wet tropical forest (Ben Arous et al., Nature, via the Natural History Museum London). The original 1980s tools are lost and the site has since been destroyed by mining. (150,000 BCE – 20,000 BCE; Côte d'Ivoire; Ancient humans; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -551,7 +551,7 @@
     <title>Caleta Huelén 42, Chile — directly dated wooden spear-throwers c.5,000 cal BP</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/caleta-huelen-42-spear-throwers"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/caleta-huelen-42-spear-throwers</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Wooden spear-throwers excavated in the 1970s at Caleta Huelén 42, a Late Archaic settlement on the Atacama coast at the Loa River mouth. Direct radiocarbon dates on two specimens fall around 5,000 cal BP — the first direct dates for spear-throwers in the Andes and the oldest currently known there (Ballester &amp; de Souza, Antiquity). (4,550 BCE – 2,050 BCE; Chile; Discovery; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -560,7 +560,7 @@
     <title>Deinham, Austria — La Tène iron-bar assemblage from the Danube</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/deinham-iron-bars-danube"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/deinham-iron-bars-danube</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. At least 500 double-pointed iron semi-products weighing more than one tonne in total, found during industrial gravel extraction at Deinham and donated to a state museum collection — the most abundant and largest-mass find of prehistoric/Iron Age iron bars currently known in Europe (Trebsche &amp; Berranger, via Antiquity). (450 BCE – 1 BCE; Austria; Discovery; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -569,7 +569,7 @@
     <title>Catacomb culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/catacomb-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/catacomb-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Bronze Age steppe complex named for shaft graves with side burial chambers under kurgans, spread from the northwestern Caucasus and Lower Don/Volga across southern Ukraine to Moldova and Romania. Regional Donets, Inhul, Middle Don and Cis-Caucasian traditions were never culturally homogeneous; the opened synthesis dates it c.2800-2000 BC in three stages. (2,800 BCE – 2,000 BCE; Ukraine / Russia / Moldova / Romania; Civilisation; best claim grade Provisional; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -578,7 +578,7 @@
     <title>Pit-Comb Ware (Comb Ceramic) culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/pit-comb-ware-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/pit-comb-ware-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Pottery-using hunter-gatherer-fisher culture named for vessels ornamented with deep pits and horizontal comb impressions. The opened Ukrainian evidence places it in the northern forest and forest-steppe, mostly the Desna basin, with competing chronologies; the broader north-eastern European distribution is noted but its regional chronologies are not flattened into the staged span. (4,900 BCE – 3,500 BCE; Ukraine and north-eastern Europe (opened evidence centred on Ukraine); Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -587,7 +587,7 @@
     <title>Patayan (Hakataya) culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/patayan-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/patayan-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Archaeological tradition of the lower Colorado River and neighbouring deserts, defined by distinctive pottery, petroglyph/pictograph motifs, intaglios/geoglyphs and a riverine focus. Floodwater-farming villages on the Gila and Colorado contrasted with highly mobile upland encampments; phase end-dates differ between the opened sources. (700 CE – 1900 CE; United States (Arizona, California, Nevada) and Mexico (Baja California); Civilisation; best claim grade Provisional; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -596,7 +596,7 @@
     <title>Chorrera culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/chorrera-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/chorrera-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Late Formative Ecuadorian tradition known for specialist ceramics: hollow mould-fronted human figures, animal/plant vessels and highly polished slips. It is a group of related cultures united partly by artistic style, not a demonstrated single polity; dating and the role of the 467 BCE Pululahua eruption remain qualified in the opened sources. (1,300 BCE – 300 BCE; Ecuador; Civilisation; best claim grade Provisional; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -605,7 +605,7 @@
     <title>Peiligang culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/peiligang-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/peiligang-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Neolithic culture of the middle Yellow River valley, among the region's first Neolithic settlements, combining broad-spectrum foraging with low-level millet and rice cultivation. Opened phytolith studies show broomcorn millet and rice together by c.7800 cal BP at Tanghu, while wild plants remained predominant at the type site. (7,000 BCE – 5,000 BCE; China; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -614,7 +614,7 @@
     <title>Daxi culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/daxi-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/daxi-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Middle Yangtze Neolithic known in the opened archaeobotanical literature chiefly through Chengtoushan on the Liyang Plain, where Daxi-period plant remains show important rice cultivation with wet-rice weeds and foxtail millet as a possible risk-buffering crop. The opened source gives variant Daxi spans, so the staged dating is explicitly composite. (4,500 BCE – 3,500 BCE; China; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -623,7 +623,7 @@
     <title>Wilton industry</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/wilton-industry"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/wilton-industry</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Holocene microlithic Later Stone Age industry of southern Africa, defined by highly standardized small stone tools rather than a single people or culture. Opened chronology work gives c.4-8 ka (uncalibrated summary) with the transition at c.8 ka BP, and warns that industry boundaries are only approximately dated across the region. (6,000 BCE – 2,000 BCE; South Africa and southern Africa; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -632,7 +632,7 @@
     <title>Safety Harbor culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/safety-harbor-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/safety-harbor-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Gulf-coast Florida culture centred on Tampa Bay, organised in nucleated villages with platform mound and plaza, burial mounds and middens, ruled by caciques in what were probably simple chiefdoms. The opened NPS synthesis finds no evidence of agriculture: subsistence was fishing, gathering and hunting. (900 CE – 1725 CE; United States (Florida); Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -641,7 +641,7 @@
     <title>Ezero culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/ezero-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/ezero-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Bronze Age culture named for the Ezero tell south-east of Nova Zagora, a benchmark stratified sequence for the Balkan Early Bronze Age. The staged span is the generally agreed interval for tell horizons XIII-IV only; metal finds show copper (not tin-bronze) working across the horizons. (3,100 BCE – 2,500 BCE; Bulgaria; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -650,7 +650,7 @@
     <title>Baodun culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/baodun-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/baodun-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Third-millennium BC Chengdu Plain culture of walled enclosures associated with the first farming communities moving into the region, combining paddy rice with upland millet. The staged span is directly dated type-site activity; the opened supplement warns deposits are substantially mixed, so phase-by-phase archaeobotany cannot be read naively. (2,700 BCE – 2,000 BCE; China; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -659,7 +659,7 @@
     <title>Zhaigou, Loess Highland, Shaanxi</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/zhaigou-loess-highland-shaanxi"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/zhaigou-loess-highland-shaanxi</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Yinxu period 1300-1050 BC site in Shaanxi with monumental architecture, elite burials and craft production, marked social stratification and interaction with Shang capital Anyang; authors argue peer polity, not Shang state extension, local elites wielding limited power via prestige-goods access. (1,300 BCE – 1,050 BCE; place not securely known; Civilisation; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -668,7 +668,7 @@
     <title>Sanam Temple faience workshop, Napata, Kush</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/sanam-temple-faience-workshop-napata-kush"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/sanam-temple-faience-workshop-napata-kush</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Tools &amp; technology"/>
     <summary type="text">Newly added to the Atlas. Mid-7th-century BCE faience workshop outside Sanam Temple (built by Taharqo c.690-664 BCE) at Napata: three firing pits, two mudbrick basins, ashy layers with wasters, hundreds of disk beads, vessel fragments, thousands of shells, grindstones. Authors: first securely identified Middle Napatan (c.780-656 BCE) faience workshop. Shabti mould matches workshop shabti; Griffith moulds match Nuri royal shabtis. Crushed shells as lime source; bivalve most likely Red Sea Transkeia globosa, gastropod origin uncertain. (date not securely known; place not securely known; Tools &amp; technology; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -677,7 +677,7 @@
     <title>Tapeh Tyalineh seal-impression corpus, western Iran</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/tapeh-tyalineh-seal-impression-corpus-western-iran"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/tapeh-tyalineh-seal-impression-corpus-western-iran</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Formal excavation uncovered 7,048 seal impressions, more than 200 clay figurines, several clay tokens and two cylinder seals, c.5,000 years ago / early third millennium BC; journal calls corpus unprecedented for exchange/accounting/administration/storage, indicating a major administrative centre with similarities to western Iran, Mesopotamia and Arslantepe. (3,000 BCE – 2,000 BCE; place not securely known; Discovery; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -686,7 +686,7 @@
     <title>Semiyarka Bronze Age settlement, Kazakh steppe</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/semiyarka-bronze-age-settlement-kazakh-steppe"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/semiyarka-bronze-age-settlement-kazakh-steppe</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. 140-hectare planned Late Bronze Age settlement above Irtysh River, north-eastern Kazakhstan, around 1600 BC: rectilinear earthworks, enclosed household compounds, central monumental building, likely copper/tin-bronze industrial zone with crucibles, slag and tin-bronze artefacts. Team: Toraighyrov University, UCL, Durham University. (1,600 BCE; place not securely known; Civilisation; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -695,7 +695,7 @@
     <title>Melsonby Hoard, North Yorkshire</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/melsonby-hoard-north-yorkshire"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/melsonby-hoard-north-yorkshire</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. More than 800 Iron Age items near Melsonby, buried initially assessed first century AD; found Dec 2021 by Peter Heads, excavated 2022 by Durham University with British Museum advice and Historic England funding; Southampton mu-VIS CT scanning. More than seven wagons/chariots, 28 iron tyres, harness for at least 14 ponies, three ceremonial spears, two ornate cauldrons; much burnt/broken, no human remains. British Museum curator: largest single deposit of horse harness and vehicle parts excavated in Britain (attributed). (1 CE – 100 CE; place not securely known; Discovery; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -704,7 +704,7 @@
     <title>Unknown Abydos Dynasty king's tomb, Anubis Mountain</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/unknown-abydos-dynasty-king-s-tomb-anubis-mountain"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/unknown-abydos-dynasty-king-s-tomb-anubis-mountain</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Found Jan 2025 nearly 23 feet underground at Anubis Mountain, Abydos: c.3,600-year-old limestone burial chamber, decorated entryway, rooms with 16-foot mudbrick vaults. Second Intermediate Period (1640-1540 BCE) Abydos Dynasty king, name unreadable due to ancient robber damage to painted hieroglyphic texts; possibly predecessor of Seneb-Kay; much larger than Seneb-Kay's tomb; in/around Neferhotep I enclosure. (1,640 BCE – 1,540 BCE; place not securely known; Discovery; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -713,7 +713,7 @@
     <title>Kach Kouch farming settlement, north-west Morocco</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/kach-kouch-farming-settlement-north-west-morocco"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/kach-kouch-farming-settlement-north-west-morocco</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. c.1 ha limestone-outcrop site overlooking lower Oued Laou Valley, Tetouan Province, c.10 km from coast; discovered 1988, excavated 1992, resumed 2021 (INSAP/University of Barcelona). 16 radiocarbon dates: KK1 2200-2000 cal BC (sparse basal context), hiatus, KK2 stable wattle-and-daub farming settlement c.1300-900 cal BC, continuity to c.600 BC. Authors: first Bronze Age settled occupation in NW Maghreb (attributed). (2,200 BCE – 600 BCE; place not securely known; Civilisation; best claim grade Strongly Supported; 3 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -722,7 +722,7 @@
     <title>Glazkovo culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/glazkovo-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/glazkovo-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Bronze Age mortuary tradition of Cis-Baikal hunter-gatherers around Lake Baikal and the Upper Lena, defined less by rare metal goods than by grave orientation, with fishing, seal hunting and terrestrial game diets and no domesticates except dog in the opened sequence. (2,650 BCE – 1,780 BCE; Russia (Cis-Baikal, Siberia); Civilisation; best claim grade Established; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -731,7 +731,7 @@
     <title>Shangshan culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/shangshan-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/shangshan-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Early Holocene culture of the Lower Yangzi/Qiantang valley in Zhejiang (c.10,000-8,000 cal BP in the opened literature), with residential dwellings, storage pits, plant-tempered pottery and some of the earliest evidence for rice use, partly domesticated rice and rice-based fermentation. (8,000 BCE – 6,000 BCE; China; Civilisation; best claim grade Established; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -740,7 +740,7 @@
     <title>Xianrendong Cave</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/xianrendong-cave"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/xianrendong-cave</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Jiangxi cave whose earliest pottery-bearing contexts date to 20,000-19,000 cal BP, made by mobile Late Glacial foragers some ten millennia before farming villages in China. The staged span is the earliest sherd horizon only, not the cave's whole occupation history. (18,000 BCE – 17,000 BCE; China; Civilisation; best claim grade Established; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -749,7 +749,7 @@
     <title>Kulli culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/kulli-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/kulli-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Southern Balochistan culture contemporary with the Harappan/Indus civilisation, known from mound settlements such as Nindowari, painted ceramics with animal friezes, figurines, dam-associated irrigation and exchange with Indus sites. Claims are capped provisional: one opened review synthesis only. (2,600 BCE – 1,900 BCE; Pakistan; Civilisation; best claim grade Provisional; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -758,7 +758,7 @@
     <title>Jama-Coaque culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/jama-coaque-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/jama-coaque-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Coastal Ecuadorian tradition of northern Manabi famed for fine anthropomorphic and zoomorphic ceramics with lavish post-fire colour, mound-centred communities and specialised potters. Dating span is disputed between a long tradition to the Spanish conquest and a shorter Regional Developmental horizon. (240 BCE – 1532 CE; Ecuador; Civilisation; best claim grade Established; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -767,7 +767,7 @@
     <title>Vicus culture</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/vicus-culture"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/vicus-culture</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Far north-coast Peruvian culture of the upper Piura Valley, known from Cerro Vicus ceremonial architecture, negative/resist-painted ceramics and accomplished gold and copper metalwork, with unresolved relations to Gallinazo and Moche neighbours. (100 BCE – 700 CE; Peru; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -776,7 +776,7 @@
     <title>Kansyore tradition</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/kansyore-tradition"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/kansyore-tradition</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. East African ceramic tradition of lake- and river-shore fisher-foragers around Lake Victoria and beyond, first documented on Kansyore Island in the Kagera valley, with comb-stamped and punctate pottery, shell middens and a long, discontinuous and contested date range; western Ugandan evidence adds farming and herding. (6,000 BCE – 500 CE; Kenya, Uganda and Tanzania; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -785,7 +785,7 @@
     <title>Ingombe Ilede</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/ingombe-ilede"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/ingombe-ilede</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Zambezi cemeteries just north of the river near the Zambia-Zimbabwe border, whose richly appointed Central Cemetery burials held copper cross ingots, gold, bronze, ironwork and imported Indian Ocean beads, now directly dated from the 14th to 17th centuries with the richer burials no earlier than the mid-15th century. (1300 CE – 1665 CE; Zambia; Civilisation; best claim grade Strongly Supported; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -794,7 +794,7 @@
     <title>Palau earthworks (Babeldaob)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/palau-earthworks-babeldaob"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/palau-earthworks-babeldaob</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Civilisation"/>
     <summary type="text">Newly added to the Atlas. Earthwork Era landscape of Babeldaob, Palau, where clusters of step-terraces, crowns, ditches and platforms shaped at least a fifth of the island and defined sociopolitical districts for over a millennium, centuries before monumental architecture in most other Pacific island societies. (450 BCE – 850 CE; Palau; Civilisation; best claim grade Established; 6 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -803,7 +803,7 @@
     <title>Curak copper mine, Jarmovac Valley, Serbia</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/curak-copper-mine-jarmovac-serbia"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/curak-copper-mine-jarmovac-serbia</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Fourth-millennium BC copper mine in the Jarmovac Valley near Priboj, south-west Serbia, published 2025: a 12 x 9 m open cast (max c.3 m deep) with a c.3 m Western Drift, hammer stones and antler tools in mining residues. Radiocarbon/Bayesian modelling places a first Final Chalcolithic exploitation episode probably starting 3800-3500 cal BC, during the supposed Balkan copper 'bust'; authors argue fewer artefacts need not mean societal collapse. Lead-isotope/trace-element provenance did NOT match the analysed Balkan artefact set, so where Curak ore went is unresolved. (3,800 BCE – 3,500 BCE; Serbia; Discovery; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -812,7 +812,7 @@
     <title>Wadi Nafun collective Neolithic tomb DM28.46, Oman</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/wadi-nafun-collective-tomb-dm28-46-oman"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/wadi-nafun-collective-tomb-dm28-46-oman</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Newly discovered collective grave DM28.46 on the western edge of Wadi Nafun, Oman, published 2025: two circular mounds (only Mound 1 fully excavated), 1.5 m-thick limestone/dolomite slab wall, oval chamber 6 x 5.5 m, remains of more than 70 individuals of both sexes/all ages deposited after decomposition, skulls along walls. Bayesian modelling of reservoir-corrected radiocarbon dates puts use at more than 300 years in the first half of the fifth millennium BC. Authors call it the first/oldest collective Neolithic megalithic tomb of its kind in Oman/South Arabia (attributed superlative). (5,000 BCE – 4,500 BCE; Oman; Discovery; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -821,7 +821,7 @@
     <title>Tel Dor Iron Age ship cargoes (Dor M, L1, L2)</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/tel-dor-iron-age-ship-cargoes"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/tel-dor-iron-age-ship-cargoes</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Three submerged Iron Age cargoes excavated 2023-2024 in the Dor/Tantura Lagoon at Tel Dor, Carmel Coast, published 2025 - authors: first Iron Age cargoes found in an anchorage/port-city context in Israel, only up to 25% of the sandbar excavated. Dor M (12th-11th c. BC): rare Iron I storage jars, ballast pile, stone anchor with apparent Cypro-Minoan sign. Dor L1 (late 9th-early 8th c. BC): Phoenician-style storage jars, thin-walled bowls. Dor L2 (late 7th-early 6th c. BC): basket-handle amphorae, nine iron blooms (5.10-10.45 kg), wood-and-lead anchor stock, ballast. (1,100 BCE – 600 BCE; Israel; Discovery; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -830,7 +830,7 @@
     <title>San Isidro Bolinas figurines, El Salvador</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/san-isidro-bolinas-figurines-el-salvador"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/san-isidro-bolinas-figurines-el-salvador</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Five ceramic Bolinas-type figurines (410-380 BC per article abstract; c.400 BC in journal release) found in a rich offering without human remains atop the largest pyramidal structure at the previously unexcavated site of San Isidro, Sonsonate, western El Salvador, published 2025. Three larger figurines have articulated heads; authors suggest ritual 'puppets' arranged in a tableau. Journal: only the second such group found in situ and the first to feature a male figure (attributed). Jade pendants and figurine style point to Guatemala/Isthmo-Colombian connections, challenging El Salvador isolation readings. (410 BCE – 380 BCE; El Salvador; Discovery; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -839,7 +839,7 @@
     <title>Oued Beht early farming society, Morocco</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/oued-beht-farming-society-morocco"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/oued-beht-farming-society-morocco</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Previously unknown farming society at Oued Beht, Morocco, dated c.3400-2900 BC, published 2024 from Cambridge/INSAP/CNR-ISPC fieldwork (OBAP, from 2021). Domesticated plant/animal remains, pottery, lithics and extensive deep storage pits; University of Cambridge calls it the earliest and largest agricultural complex yet found in Africa beyond the Nile, similar in size to Early Bronze Age Troy (attributed superlatives). Contemporaneous pit sites in Iberia suggest Maghreb involvement in fourth-millennium BC western Mediterranean developments. (3,400 BCE – 2,900 BCE; Morocco; Discovery; best claim grade Strongly Supported; 4 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -848,7 +848,7 @@
     <title>Koskarli Cave Epipalaeolithic occupation, Turkiye</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/koskarli-cave-epipalaeolithic-turkiye"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/koskarli-cave-epipalaeolithic-turkiye</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Cave 40 km south of Trabzon at 1030 m asl, discovered 2019, systematic excavation from 2024 (Trabzon Museum/Karadeniz Technical University, permit Ministry of Culture and Tourism; project SBA-2024-15946), published 2026. Below a disturbed upper layer, an intact Epipalaeolithic deposit with in situ fireplace FP1 is radiocarbon-dated c.12900-12000 cal BC (TUBITAK-4157 charcoal 12916-12183 cal BC 95.4%; TUBITAK-4075 bone 12413-12070 cal BC 88.4%). Blade/bladelet lithics with lunates, microgravette points, backed pieces; grooved antler and perforated tooth pendants. Authors: first systematic investigation of this period in the eastern Black Sea region (attributed). (12,900 BCE – 12,000 BCE; Turkiye; Discovery; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
@@ -857,9 +857,489 @@
     <title>Ursoaia Chalcolithic kiln, Romania</title>
     <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/ursoaia-kiln-cucuteni-trypillia-romania"/>
     <id>https://jriley90.github.io/human-antiquity-atlas/#/record/ursoaia-kiln-cucuteni-trypillia-romania</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <updated>2027-01-01T00:00:00Z</updated>
     <category term="Newly added"/>
     <category term="Discovery"/>
     <summary type="text">Newly added to the Atlas. Bicameral updraught pottery kiln excavated 2025 at Ursoaia, Iasi County, north-eastern Romania, published 2026. Settlement c.8 ha with c.60 burnt dwellings and at least eight kilns (2024 magnetometry); excavated kiln set into ditch inner slope, lower chamber c.3.10 x 2.40 m, working surface c.7.5 m2 on removable modular slabs, estimated height 2.2-2.5 m / upper volume c.12 m3. Four radiocarbon dates on associated fauna (Poz-197933/197934/198001/198002) indicate use second half of 40th to 39th century BCE, Cucuteni B1/Trypillia BII-CI. Authors: largest securely documented Cucuteni-Trypillia kiln (attributed), production likely beyond domestic needs. (3,963 BCE – 3,651 BCE; Romania; Discovery; best claim grade Strongly Supported; 5 graded claims with opened sources.) Feed date is the Atlas build date — the Atlas does not record a separate added-on date per record, so none is claimed.</summary>
+  </entry>
+  <entry>
+    <title>Amiens Cathedral</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/amiens-cathedral"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/amiens-cathedral</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">One of the largest and most complete 13th-century Gothic churches in France, built rapidly after the 1218 fire and influential on later Gothic.</summary>
+  </entry>
+  <entry>
+    <title>Chartres Cathedral</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/chartres-cathedral"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/chartres-cathedral</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Reference point of French Gothic art and medieval pilgrimage church, famed for homogeneous stained glass of about 1210–1250.</summary>
+  </entry>
+  <entry>
+    <title>Mont-Saint-Michel and its Bay</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/mont-saint-michel-and-its-bay"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/mont-saint-michel-and-its-bay</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Gothic Benedictine abbey and village on a rocky tidal islet at the Normandy–Brittany limit, a major medieval pilgrimage site.</summary>
+  </entry>
+  <entry>
+    <title>Historic Fortified City of Carcassonne</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-fortified-city-of-carcassonne"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-fortified-city-of-carcassonne</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Outstanding fortified medieval city with two enclosures over late-antique/Roman defences, heavily restored in the 19th century.</summary>
+  </entry>
+  <entry>
+    <title>Durham Castle and Cathedral</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/durham-castle-and-cathedral"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/durham-castle-and-cathedral</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Norman cathedral and castle on a rocky peninsula over the Wear, housing relics of St Cuthbert and the Venerable Bede.</summary>
+  </entry>
+  <entry>
+    <title>Canterbury Cathedral, St Augustine&#x27;s Abbey, and St Martin&#x27;s Church</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/canterbury-cathedral-st-augustine-s-abbey-and-st-martin-s-church"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/canterbury-cathedral-st-augustine-s-abbey-and-st-martin-s-church</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Three-component property tracing the reintroduction of Christianity to southern Britain by St Augustine and the Becket pilgrimage.</summary>
+  </entry>
+  <entry>
+    <title>Venice and its Lagoon</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/venice-and-its-lagoon"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/venice-and-its-lagoon</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">City spread over 118 small islands in a 70,176.4 ha lagoon, major maritime power by the 10th century, meeting all six UNESCO criteria.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre of Florence</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-florence"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-florence</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Renaissance symbol of the early Medici period, with continuous creation over six centuries inside 14th-century walls.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre of Prague</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-prague"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-prague</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Serial property on both banks of the Vltava: supreme medieval urbanism, Gothic, High Baroque and early modernism, plus Průhonice Park.</summary>
+  </entry>
+  <entry>
+    <title>Medieval City of Rhodes</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/medieval-city-of-rhodes"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/medieval-city-of-rhodes</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Knights of St John fortified city within a 4 km wall, with Street of the Knights, Great Hospital and later Islamic monuments.</summary>
+  </entry>
+  <entry>
+    <title>Meteora</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/meteora"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/meteora</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Monasteries on sandstone peaks in central Greece; PROVISIONAL because present community count is given as four and six in different UNESCO sections.</summary>
+  </entry>
+  <entry>
+    <title>The Sassi and the Park of the Rupestrian Churches of Matera</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/the-sassi-and-the-park-of-the-rupestrian-churches-of-matera"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/the-sassi-and-the-park-of-the-rupestrian-churches-of-matera</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Rock-cut districts and rupestrian churches in the Murgia caves of Basilicata, over a thousand dwellings, shops and workshops in 1,016 ha.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre of Siena</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-siena"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-siena</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Embodiment of a medieval city around Piazza del Campo; PROVISIONAL because UNESCO page gives both 170 ha and 107 ha for the property.</summary>
+  </entry>
+  <entry>
+    <title>Old Town of Segovia and its Aqueduct</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/old-town-of-segovia-and-its-aqueduct"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/old-town-of-segovia-and-its-aqueduct</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Rocky-bluff old town in Castile and León where Moors, Christians and Jews coexisted, dominated by the Roman aqueduct, Alcázar and late Gothic cathedral.</summary>
+  </entry>
+  <entry>
+    <title>Historic City of Toledo</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-city-of-toledo"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-city-of-toledo</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">City of three cultures on a steep rock skirted by the Tagus, about 260 ha, with Roman, Visigothic, Andalusi and Jewish testimony and Mudéjar style.</summary>
+  </entry>
+  <entry>
+    <title>Santiago de Compostela (Old Town)</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/santiago-de-compostela-old-town"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/santiago-de-compostela-old-town</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Galician pilgrimage old town around the cathedral of St James, terminus of the Camino, with Romanesque core and Baroque Obradoiro façade. Tomb identification is tradition, labelled as such.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre of Brugge</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-brugge"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-brugge</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Medieval trading city of canals and brick Gothic, birthplace of the Flemish Primitives; English name Bruges, UNESCO name Brugge.</summary>
+  </entry>
+  <entry>
+    <title>Plantin-Moretus House-Workshops-Museum Complex</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/plantin-moretus-house-workshops-museum-complex"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/plantin-moretus-house-workshops-museum-complex</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Texts &amp; scripts"/>
+    <summary type="text">Only surviving Renaissance/Baroque printing workshop and publishing house in the world, in Antwerp, with presses, foundry, library and Officina Plantiniana archives.</summary>
+  </entry>
+  <entry>
+    <title>Mill Network at Kinderdijk-Elshout</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/mill-network-at-kinderdijk-elshout"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/mill-network-at-kinderdijk-elshout</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">Nineteen drainage mills with polders, channels, dikes, pumping stations and sluices — Dutch hydraulic technology over nearly a millennium, still functioning as fall-back.</summary>
+  </entry>
+  <entry>
+    <title>Struve Geodetic Arc</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/struve-geodetic-arc"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/struve-geodetic-arc</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">Chain of survey triangulations over 2,820 km from Hammerfest to the Black Sea through ten countries, first accurate measuring of a long meridian segment.</summary>
+  </entry>
+  <entry>
+    <title>Bourges Cathedral</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/bourges-cathedral"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/bourges-cathedral</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Gothic cathedral in Bourges noted for unity of interior space, proportions, sculpture and stained glass.</summary>
+  </entry>
+  <entry>
+    <title>Cathedral of Notre-Dame, Former Abbey of Saint-Rémi and Palace of Tau, Reims</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/cathedral-of-notre-dame-former-abbey-of-saint-remi-and-palace-of-tau-reims"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/cathedral-of-notre-dame-former-abbey-of-saint-remi-and-palace-of-tau-reims</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Reims coronation cathedral with the former Abbey of Saint-Rémi and the Palace of Tau.</summary>
+  </entry>
+  <entry>
+    <title>Strasbourg, Grande-Île and Neustadt</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/strasbourg-grande-ile-and-neustadt"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/strasbourg-grande-ile-and-neustadt</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Historic urban ensemble of Strasbourg: island old town and later Neustadt, with French and Germanic influences.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre of Avignon: Papal Palace, Episcopal Ensemble and Avignon Bridge</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-avignon-papal-palace-episcopal-ensemble-and-avignon-bridge"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-avignon-papal-palace-episcopal-ensemble-and-avignon-bridge</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Papal Avignon ensemble of palace, episcopal buildings and the surviving arches of the Saint-Bénézet Bridge.</summary>
+  </entry>
+  <entry>
+    <title>Episcopal City of Albi</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/episcopal-city-of-albi"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/episcopal-city-of-albi</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Complete fired-brick episcopal ensemble at Albi, built as a defensive and spiritual programme after suppression of the Albigensian heresy.</summary>
+  </entry>
+  <entry>
+    <title>Alhambra, Generalife and Albayzín, Granada</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/alhambra-generalife-and-albayzin-granada"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/alhambra-generalife-and-albayzin-granada</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Nasrid palatine city and gardens above Granada, with the Albayzín residential district.</summary>
+  </entry>
+  <entry>
+    <title>Old City of Salamanca</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/old-city-of-salamanca"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/old-city-of-salamanca</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">University old city of Salamanca, a serial property of old quarter and seven outlying components.</summary>
+  </entry>
+  <entry>
+    <title>Old Town of Ávila with its Extra-Muros Churches</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/old-town-of-avila-with-its-extra-muros-churches"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/old-town-of-avila-with-its-extra-muros-churches</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Fortified medieval city in Castile and León with walls, extra-muros Romanesque churches and later convents. PROVISIONAL because UNESCO texts disagree on the tower count.</summary>
+  </entry>
+  <entry>
+    <title>Burgos Cathedral</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/burgos-cathedral"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/burgos-cathedral</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Gothic cathedral in Burgos exhibiting the evolution of Gothic art over more than four centuries of building.</summary>
+  </entry>
+  <entry>
+    <title>Würzburg Residence with the Court Gardens and Residence Square</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/wurzburg-residence-with-the-court-gardens-and-residence-square"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/wurzburg-residence-with-the-court-gardens-and-residence-square</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Baroque prince-bishops&#x27; residence in Würzburg, a joint achievement of European architects, painters and sculptors.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre of Warsaw</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-warsaw"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-warsaw</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Comprehensively reconstructed historic centre of Warsaw, rebuilt from records to its late-18th-century appearance after deliberate destruction.</summary>
+  </entry>
+  <entry>
+    <title>Vilnius Historic Centre</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/vilnius-historic-centre"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/vilnius-historic-centre</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Medieval-foundation capital of the Grand Duchy of Lithuania, with three castles, radial plan and Gothic to Classical buildings.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre (Old Town) of Tallinn</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-old-town-of-tallinn"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-old-town-of-tallinn</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Exceptionally complete medieval northern European trading city: Toompea upper town and Hanseatic lower town within common walls.</summary>
+  </entry>
+  <entry>
+    <title>Natural and Culturo-Historical Region of Kotor</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/natural-and-culturo-historical-region-of-kotor"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/natural-and-culturo-historical-region-of-kotor</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Fortified cities and settlements of the inner Bay of Kotor, harmonised with a steep terraced coastal landscape.</summary>
+  </entry>
+  <entry>
+    <title>Historic City of Trogir</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-city-of-trogir"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-city-of-trogir</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Island city of urban continuity on a Hellenistic street grid, with Romanesque churches and Venetian Renaissance and Baroque buildings.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centres of Berat and Gjirokastra</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centres-of-berat-and-gjirokastra"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centres-of-berat-and-gjirokastra</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Two fortified southern Albanian towns bearing witness to Ottoman-period urban life in continuity with medieval cultures; one serial record, not two.</summary>
+  </entry>
+  <entry>
+    <title>Historic Centre of Urbino</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-urbino"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-centre-of-urbino</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Renaissance hill town of Urbino inside virtually intact Renaissance walls, court of Federico da Montefeltro.</summary>
+  </entry>
+  <entry>
+    <title>Assisi, the Basilica of San Francesco and Other Franciscan Sites</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/assisi-the-basilica-of-san-francesco-and-other-franciscan-sites"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/assisi-the-basilica-of-san-francesco-and-other-franciscan-sites</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">City-sanctuary of Assisi, birthplace of Saint Francis and the Franciscan movement, with Umbrian-Roman continuity.</summary>
+  </entry>
+  <entry>
+    <title>Zollverein Coal Mine Industrial Complex in Essen</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/zollverein-coal-mine-industrial-complex-in-essen"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/zollverein-coal-mine-industrial-complex-in-essen</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">Complete coal-mining and coking complex in Essen, Modern Movement industrial architecture in the Bauhaus graphic language.</summary>
+  </entry>
+  <entry>
+    <title>Völklingen Ironworks</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/volklingen-ironworks"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/volklingen-ironworks</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">Complete integrated pig-iron works at Völklingen, preserved exactly as when production ceased in 1986.</summary>
+  </entry>
+  <entry>
+    <title>Historic Monuments of Ancient Kyoto (Kyoto, Uji and Otsu Cities)</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-monuments-of-ancient-kyoto-kyoto-uji-and-otsu-cities"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-monuments-of-ancient-kyoto-kyoto-uji-and-otsu-cities</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Seventeen components in Kyoto, Uji and Otsu; all religious except Nijo-jo castle.</summary>
+  </entry>
+  <entry>
+    <title>Historic Villages of Shirakawa-go and Gokayama</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-villages-of-shirakawa-go-and-gokayama"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-villages-of-shirakawa-go-and-gokayama</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Ogimachi, Ainokura and Suganuma along the Sho River, with Gassho-style farmhouses.</summary>
+  </entry>
+  <entry>
+    <title>Shrines and Temples of Nikko</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/shrines-and-temples-of-nikko"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/shrines-and-temples-of-nikko</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Toshogu and Futarasan shrines and Rinno-ji temple in a sacred mountain setting, Tochigi.</summary>
+  </entry>
+  <entry>
+    <title>Iwami Ginzan Silver Mine and its Cultural Landscape</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/iwami-ginzan-silver-mine-and-its-cultural-landscape"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/iwami-ginzan-silver-mine-and-its-cultural-landscape</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">Pre-modern silver-mining landscape in Shimane: mines, settlements, routes and ports.</summary>
+  </entry>
+  <entry>
+    <title>Hiraizumi – Temples, Gardens and Archaeological Sites Representing the Buddhist Pure Land</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/hiraizumi-temples-gardens-and-archaeological-sites-representing-the-buddhist-pure-land"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/hiraizumi-temples-gardens-and-archaeological-sites-representing-the-buddhist-pure-land</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Four Pure Land gardens and temple complexes of the Oshu Fujiwara, Iwate.</summary>
+  </entry>
+  <entry>
+    <title>Ogasawara Islands</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/ogasawara-islands"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/ogasawara-islands</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Discoveries"/>
+    <summary type="text">Oceanic islands about 1,000 km south of the main Japanese archipelago, exceptional endemism.</summary>
+  </entry>
+  <entry>
+    <title>Fujisan, sacred place and source of artistic inspiration</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/fujisan-sacred-place-and-source-of-artistic-inspiration"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/fujisan-sacred-place-and-source-of-artistic-inspiration</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Mount Fuji (3,776 m), pilgrimage routes, shrines and revered natural features.</summary>
+  </entry>
+  <entry>
+    <title>Tomioka Silk Mill and Related Sites</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/tomioka-silk-mill-and-related-sites"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/tomioka-silk-mill-and-related-sites</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">French machinery and expertise imported for integrated raw-silk mass production in Gunma.</summary>
+  </entry>
+  <entry>
+    <title>Sites of Japan&#x27;s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/sites-of-japan-s-meiji-industrial-revolution-iron-and-steel-shipbuilding-and-coal-mining"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/sites-of-japan-s-meiji-industrial-revolution-iron-and-steel-shipbuilding-and-coal-mining</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">23 components in 11 sites across 8 areas, mainly Kyushu-Yamaguchi.</summary>
+  </entry>
+  <entry>
+    <title>Sacred Island of Okinoshima and Associated Sites in the Munakata Region</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/sacred-island-of-okinoshima-and-associated-sites-in-the-munakata-region"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/sacred-island-of-okinoshima-and-associated-sites-in-the-munakata-region</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Sacred island 60 km off Kyushu with votive deposits, linked to Munakata Taisha.</summary>
+  </entry>
+  <entry>
+    <title>Sado Island Gold Mines</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/sado-island-gold-mines"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/sado-island-gold-mines</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Tools &amp; technology"/>
+    <summary type="text">Nishimikawa placer mine and Aikawa-Tsurushi gold and silver mines, Niigata.</summary>
+  </entry>
+  <entry>
+    <title>Yakushima</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/yakushima"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/yakushima</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Discoveries"/>
+    <summary type="text">Primeval temperate rainforest island 60 km off southern Kyushu.</summary>
+  </entry>
+  <entry>
+    <title>Jongmyo Shrine</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/jongmyo-shrine"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/jongmyo-shrine</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Confucian royal ancestral shrine of Joseon kings and queens, Seoul.</summary>
+  </entry>
+  <entry>
+    <title>Changdeokgung Palace Complex</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/changdeokgung-palace-complex"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/changdeokgung-palace-complex</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Joseon palace harmonised with topography and rear Secret Garden, northern Seoul.</summary>
+  </entry>
+  <entry>
+    <title>Jeju Volcanic Island and Lava Tubes</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/jeju-volcanic-island-and-lava-tubes"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/jeju-volcanic-island-and-lava-tubes</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Discoveries"/>
+    <summary type="text">Geomunoreum lava tubes, Seongsan Ilchulbong tuff cone and Mount Halla.</summary>
+  </entry>
+  <entry>
+    <title>Namhansanseong</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/namhansanseong"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/namhansanseong</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Emergency-capital mountain fortress 25 km south-east of Seoul, defended by Buddhist soldier-monks.</summary>
+  </entry>
+  <entry>
+    <title>Sansa, Buddhist Mountain Monasteries in Korea</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/sansa-buddhist-mountain-monasteries-in-korea"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/sansa-buddhist-mountain-monasteries-in-korea</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Tongdosa, Buseoksa, Bongjeongsa, Beopjusa, Magoksa, Seonamsa and Daeheungsa.</summary>
+  </entry>
+  <entry>
+    <title>Seowon, Korean Neo-Confucian Academies</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/seowon-korean-neo-confucian-academies"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/seowon-korean-neo-confucian-academies</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Neo-Confucian academies across central and southern Republic of Korea.</summary>
+  </entry>
+  <entry>
+    <title>Complex of Koguryo Tombs</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/complex-of-koguryo-tombs"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/complex-of-koguryo-tombs</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Stone-chambered mound tombs with wall paintings around Pyongyang.</summary>
+  </entry>
+  <entry>
+    <title>Historic Monuments and Sites in Kaesong</title>
+    <link href="https://jriley90.github.io/human-antiquity-atlas/#/record/historic-monuments-and-sites-in-kaesong"/>
+    <id>https://jriley90.github.io/human-antiquity-atlas/#/record/historic-monuments-and-sites-in-kaesong</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="Civilisation"/>
+    <summary type="text">Twelve components of the Koryo capital: walls, palace site, gate, schools, tombs.</summary>
   </entry>
 </feed>
