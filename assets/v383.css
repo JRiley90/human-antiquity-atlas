@@ -144,7 +144,9 @@ body.v383-wing figure,body.v383-wing img{background:#14100A!important}
 .v383-alldoor span{position:absolute;inset:auto 0 0 0;padding:20px 10px 8px;font-weight:800;color:#FFF8E8;
  background:linear-gradient(transparent,rgba(8,5,2,.92) 60%)}
 /* deck + inspector */
-#v383-deck,#v383-insp{position:fixed;inset:0;z-index:30000;background:#0D0903;color:#FFF8E8;
+#v383-deck{position:fixed;inset:0;z-index:29500;background:#0D0903;color:#FFF8E8;
+ display:flex;flex-direction:column}
+#v383-insp{position:fixed;inset:0;z-index:30500;background:#0D0903;color:#FFF8E8;
  display:flex;flex-direction:column}
 #v383-deck[hidden],#v383-insp[hidden]{display:none!important}
 #v383-deck .bar,#v383-insp .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;

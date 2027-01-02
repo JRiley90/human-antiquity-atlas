@@ -14,7 +14,7 @@ var GROUPS = [
 ["uncertainty","Uncertainties","What the evidence does not establish."],
 ["dispute","Disputes","Where qualified researchers disagree, or a claim has been formally corrected."]
 ];
-var REL_LABEL = {material_source:"Material source",geographic_proximity:"Geographic proximity",same_project:"Same project",textual_reference:"Textual reference",attributed_to:"Attributed to",found_at:"Found at",part_of:"Part of",textual_parallel:"Textual parallel",contemporary_with:"Contemporary with",rebuts_or_disputes:"Rebuts or disputes",trade_link:"Trade link",phylogenetic_or_ancestry_link:"Ancestry / lineage link",technological_development_from:"Technological development",political_succession:"Political succession"};
+var REL_LABEL = {material_source:"Material source",geographic_proximity:"Geographic proximity",same_project:"Same project",textual_reference:"Textual reference",attributed_to:"Attributed to",found_at:"Found at",part_of:"Part of",textual_parallel:"Textual parallel",contemporary_with:"Contemporary with",rebuts_or_disputes:"Rebuts or disputes",trade_link:"Trade link",phylogenetic_or_ancestry_link:"Ancestry / lineage link",technological_development_from:"Technological development",political_succession:"Political succession",maker_of:"Maker of",made_of:"Made of (material)",issued_by:"Issued by (authority)",insufficient_evidence:"Link held — evidence insufficient (not drawn)"};
 var DICTPACK32=(function(){
 var ESC="\u0100", M1="\u0001", M4="\u0004", TIER2="\u07FF", TIER1_CAP=1790;
 var PREFIXES=["https://commons.wikimedia.org/wiki/File:","https://thumb.wikimedia.org/wikipedia/commons/thumb/","https://upload.wikimedia.org/wikipedia/commons/","https://doi.org/","https://www.","https://"];
@@ -3861,6 +3861,7 @@ if(e.evidence_classification==="HYPOTHESIS" && context==="expedition") return fa
 return true;
 }
 function arcTypeVisible(e){
+if(e.relationship_type==="insufficient_evidence") return false;
 if(e.relationship_type==="phylogenetic_or_ancestry_link"){
 if(!arcEligible(e,"lineage")) return false;
 } else if(!arcEligible(e, journey? "expedition" : "selection")) return false;
@@ -6501,12 +6502,14 @@ var gCentre=null, gHops=1, gMode="ego", gBack=[], gTypeSet=null, gSheet=null;
 var gExpanded=false, gView={k:1,fitK:1,tx:0,ty:0}, gBBox=null, gPos={}, gStage={w:360,h:456};
 var gAdj=null, gEdgeById=null, gDeg={}, gVisible=null, gLastRenderMs=null;
 var gList={kind:"ego",page:0,wing:null}, gTrace=null, gTraceIds={from:null,to:null};
-var REL_TYPE_STYLE={"contemporary_with": {"label": "Contemporary with", "colour": "#E69F00", "dash": "", "marker": "none (plain ends)", "width": 2}, "geographic_proximity": {"label": "Near (geography only)", "colour": "#999999", "dash": "1 6 dotted", "marker": "open circle both ends", "width": 1.5}, "textual_reference": {"label": "Text mentions", "colour": "#56B4E9", "dash": "8 4 dashed", "marker": "filled triangle at target", "width": 2}, "textual_parallel": {"label": "Textual parallel", "colour": "#0072B2", "dash": "8 3 2 3 dash-dot", "marker": "diamond midpoint", "width": 2}, "phylogenetic_or_ancestry_link": {"label": "Ancestry / lineage", "colour": "#009E73", "dash": "double solid (two parallel lines)", "marker": "filled arrow at descendant", "width": 2}, "technological_development_from": {"label": "Developed from (technology)", "colour": "#F0E442", "dash": "", "marker": "open chevron at later end", "width": 2.5}, "trade_link": {"label": "Traded / exchanged with", "colour": "#D55E00", "dash": "12 4 long-dash", "marker": "double-headed arrows", "width": 2.5}, "political_succession": {"label": "Succeeded by (polity/ruler)", "colour": "#CC79A7", "dash": "", "marker": "filled square at successor", "width": 2.5}, "material_source": {"label": "Material from", "colour": "#E69F00", "dash": "4 3 short-dash", "marker": "filled circle at source", "width": 2}, "part_of": {"label": "Part of (whole)", "colour": "#56B4E9", "dash": "", "marker": "bar (T) at whole", "width": 3}, "found_at": {"label": "Excavated / found at", "colour": "#009E73", "dash": "2 3 dotted-dash", "marker": "cross (x) at place", "width": 2}, "attributed_to": {"label": "Attributed to (maker/author)", "colour": "#CC79A7", "dash": "6 3 6 3", "marker": "open diamond at maker", "width": 2}, "rebuts_or_disputes": {"label": "Disputes / rebuts", "colour": "#D55E00", "dash": "3 3 tight-dash", "marker": "crossed arrowhead at target", "width": 2}};
+var REL_TYPE_STYLE={"contemporary_with": {"label": "Contemporary with", "colour": "#E69F00", "dash": "", "marker": "none (plain ends)", "width": 2}, "geographic_proximity": {"label": "Near (geography only)", "colour": "#999999", "dash": "1 6", "marker": "open circle both ends", "width": 1.5}, "textual_reference": {"label": "Text mentions", "colour": "#56B4E9", "dash": "8 4", "marker": "filled triangle at target", "width": 2}, "textual_parallel": {"label": "Textual parallel", "colour": "#0072B2", "dash": "8 3 2 3", "marker": "diamond midpoint", "width": 2}, "phylogenetic_or_ancestry_link": {"label": "Ancestry / lineage", "colour": "#009E73", "dash": "double", "marker": "filled arrow at descendant", "width": 2}, "technological_development_from": {"label": "Developed from (technology)", "colour": "#F0E442", "dash": "", "marker": "open chevron at later end", "width": 2.5}, "trade_link": {"label": "Traded / exchanged with", "colour": "#D55E00", "dash": "12 4", "marker": "double-headed arrows", "width": 2.5}, "political_succession": {"label": "Succeeded by (polity/ruler)", "colour": "#CC79A7", "dash": "", "marker": "filled square at successor", "width": 2.5}, "material_source": {"label": "Material from", "colour": "#E69F00", "dash": "4 3", "marker": "filled circle at source", "width": 2}, "part_of": {"label": "Part of (whole)", "colour": "#56B4E9", "dash": "", "marker": "bar (T) at whole", "width": 3}, "found_at": {"label": "Excavated / found at", "colour": "#009E73", "dash": "2 3", "marker": "cross (x) at place", "width": 2}, "attributed_to": {"label": "Attributed to (maker/author)", "colour": "#CC79A7", "dash": "6 3 6 3", "marker": "open diamond at maker", "width": 2}, "rebuts_or_disputes": {"label": "Disputes / rebuts", "colour": "#D55E00", "dash": "3 3", "marker": "crossed arrowhead at target", "width": 2}, "maker_of": {"label": "Maker of", "colour": "#B388FF", "dash": "10 3 3 3", "marker": "open diamond at made object", "width": 2.5}, "made_of": {"label": "Made of (material)", "colour": "#FF8A65", "dash": "2 2 8 2", "marker": "half-filled circle at material", "width": 2.5}, "issued_by": {"label": "Issued by (authority)", "colour": "#4DD0E1", "dash": "14 3 3 3", "marker": "double bar at issuing authority", "width": 2.5}};
 var REL_GRADE_OPACITY={ESTABLISHED:1,STRONGLY_SUPPORTED:1,PROVISIONAL:0.65,DISPUTED:0.85,HYPOTHESIS:0.45,UNKNOWN:0.45,RETRACTED:0,SUPERSEDED:0};
 function relStyle(t){return REL_TYPE_STYLE[t]||null;}
 function gTypeOn(t){ return !gTypeSet || !!gTypeSet[t]; }
 function gMarkerSvg(t,x,y,colour){
  var m=(relStyle(t)||{}).marker||"none";
+ if(m.indexOf("half-filled")>-1) return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="none" stroke="'+colour+'" stroke-width="1.8"/><path d="M'+x+','+(y-4.5)+' A4.5,4.5 0 0 1 '+x+','+(y+4.5)+' z" fill="'+colour+'"/>';
+ if(m.indexOf("double bar")>-1) return '<path d="M'+(x-2.5)+','+(y-6)+' L'+(x-2.5)+','+(y+6)+' M'+(x+2.5)+','+(y-6)+' L'+(x+2.5)+','+(y+6)+'" stroke="'+colour+'" stroke-width="2.2"/>';
  if(m.indexOf("triangle")>-1) return '<path d="M'+(x-4)+','+(y-4)+' L'+(x+5)+','+y+' L'+(x-4)+','+(y+4)+' z" fill="'+colour+'"/>';
  if(m.indexOf("diamond")>-1) return '<path d="M'+x+','+(y-5)+' L'+(x+5)+','+y+' L'+x+','+(y+5)+' L'+(x-5)+','+y+' z" fill="none" stroke="'+colour+'" stroke-width="1.8"/>';
  if(m.indexOf("square")>-1) return '<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="'+colour+'"/>';
@@ -6532,6 +6535,7 @@ gAdjLen=RELS.length;
 gAdj={}; gEdgeById={}; gDeg={};
 RELS.forEach(function(e){
 gEdgeById[e.id]=e;
+if(e.relationship_type==="insufficient_evidence") return;
 (gAdj[e.source_record_id]=gAdj[e.source_record_id]||[]).push({e:e,to:e.target_record_id});
 (gAdj[e.target_record_id]=gAdj[e.target_record_id]||[]).push({e:e,to:e.source_record_id});
 gDeg[e.source_record_id]=(gDeg[e.source_record_id]||0)+1;
@@ -6564,6 +6568,7 @@ frontier=nxt;
 }
 var counts={}, egoEdges=[];
 RELS.forEach(function(e){
+if(e.relationship_type==="insufficient_evidence") return;
 var a=level[e.source_record_id], b=level[e.target_record_id];
 if(a==null||b==null) return;
 if(gHops===1 && !(a===0||b===0)) return;
@@ -6583,7 +6588,7 @@ var cand=Object.keys(fLevel).filter(function(id){ return id!==gCentre; })
 byId[x].title.localeCompare(byId[y].title); });
 var shown=cand.slice(0,G_HUB_CAP), overflow=cand.slice(G_HUB_CAP);
 var disp={}; disp[gCentre]=1; shown.forEach(function(id){ disp[id]=1; });
-var allEdges=RELS.filter(function(e){ return disp[e.source_record_id] && disp[e.target_record_id] && gTypeOn(e.relationship_type); });
+var allEdges=RELS.filter(function(e){ return disp[e.source_record_id] && disp[e.target_record_id] && gTypeOn(e.relationship_type) && relStyle(e.relationship_type); });
 /* Edge display cap (DOM budget): centre edges first, then each shown
 node's connecting edge, then strongest grades. The full ego edge
 list stays available in the paginated list view; the stage
@@ -7085,7 +7090,7 @@ var _st=relStyle(e.relationship_type);
 if(_st && REL_GRADE_OPACITY[e.evidence_classification]!==0){
 html+='<line class="gedge'+(e.relationship_type==="phylogenetic_or_ancestry_link"?" gedge-lineage":"")+'" data-eline="'+esc(e.id)+'" data-dash="'+_dash+'" '+gEdgeStyle(e)+marker
 +' style="stroke-width:'+((_st.width||2)/k)+'px" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"></line>';
-if((e.source_record_id===gCentre||e.target_record_id===gCentre)&&(window.__v384LabelN=(window.__v384LabelN||0)+1)<=6)html+='<text class="gedge-label" x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2)+'" text-anchor="middle">'+esc(_st.label)+'</text>';
+if(e.relationship_type==="maker_of"||e.relationship_type==="made_of"||e.relationship_type==="issued_by"){html+=gMarkerSvg(e.relationship_type,(x1+x2)/2,(y1+y2)/2,_st.colour);html+='<text class="gedge-label" x="'+((x1+x2)/2)+'" y="'+(((y1+y2)/2)-9)+'" text-anchor="middle">'+esc(_st.label)+'</text>';}else if((e.source_record_id===gCentre||e.target_record_id===gCentre)&&(window.__v384LabelN=(window.__v384LabelN||0)+1)<=6)html+='<text class="gedge-label" x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2)+'" text-anchor="middle">'+esc(_st.label)+'</text>';
 }
 });
 var labelCands=nodes.slice().sort(function(x,y){
