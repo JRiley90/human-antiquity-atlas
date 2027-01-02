@@ -2,8 +2,8 @@ var DATA={"photos382": [{"id": "naveta-des-tudons", "title": "Naveta des Tudons 
 /* v383: swipe every photograph, one inspector everywhere, read the actual
    deciphered text paged in-app. Classic script, no runtime count swaps. */
 (function(){"use strict";
-var COUNTS={records:2580,claims:25495,wings:{civilisation:866,discovery:620,humans:217,technology:244,texts:243,unresolved:390},
- plotted:861,nopin:1719,dated:1267,labelOnly:1313,readerTotal:10877,readerReadable:10693,readerCatalogue:184,
+var COUNTS={records:2600,claims:25555,wings:{civilisation:875,discovery:624,humans:219,technology:246,texts:245,unresolved:391},
+ plotted:861,nopin:1739,dated:1287,labelOnly:1313,readerTotal:10877,readerReadable:10693,readerCatalogue:184,
  readerByClass:{tablets:[9544,112],bibles:[720,8],ancient:[429,64]}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -979,7 +979,7 @@ function banner(id,html,hostSel){
 function doors(){
  var h=location.hash||"";
  if(/^#\/browse/.test(h)){
-  banner("v383-browse","<h2>Browse all records</h2><p>2,580 records in six wings. "
+  banner("v383-browse","<h2>Browse all records</h2><p>2,600 records in six wings. "
    +"Pick a wing, or search by name — every card is pictured or carries a readable honest plate.</p>"
    +'<div class="v383-doors">'
    +'<a href="wing-civilisation.html">I · Civilisations<small>866 records</small></a>'
@@ -1007,7 +1007,7 @@ function doors(){
   banner("v383-explore","<h2>Connections — how records link</h2><p>Relationships between records, "
    +"graded like every claim. For the pictured chronological finds, go Home; for every wing, Browse.</p>"
    +'<div class="v383-doors"><a href="#/home">Home<small>Most important finds, oldest first</small></a>'
-   +'<a href="#/browse">Browse all records<small>Six wings, 2,580 records</small></a></div>',
+   +'<a href="#/browse">Browse all records<small>Six wings, 2,600 records</small></a></div>',
    "#view-graph, main");
  }
  var m=h.match(/^#\/record\/([a-z0-9-]+)$/);
