@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>The Antiquity Compendium: The Old World Vault (Omnia Antiqua) — newly added records and Today in Deep Time</title>
-  <subtitle>2,580 records (2,038 main collection + 542 newly added). New entries appear when the Compendium is rebuilt and this feed is regenerated; the Today entry names the same daily pick the app shows.</subtitle>
+  <subtitle>2,600 records (2,038 main collection + 562 newly added). New entries appear when the Compendium is rebuilt and this feed is regenerated; the Today entry names the same daily pick the app shows.</subtitle>
   <link href="https://jriley90.github.io/human-antiquity-atlas/"/>
   <link rel="self" href="https://jriley90.github.io/human-antiquity-atlas/feed.xml"/>
   <id>https://jriley90.github.io/human-antiquity-atlas/feed.xml</id>

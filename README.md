@@ -9,16 +9,16 @@ scholarly edition and does not claim to be one.
 
 ## Current version and counts (single truth)
 
-- **Version: v5.23.0-v385** (2 January 2027). `VERSION.txt` in this package is
+- **Version: v5.24.0-v386** (2 January 2027). `VERSION.txt` in this package is
   the version truth for the package; the live site's own `VERSION.txt` is the
   truth for what is actually live.
-- **2,580 records · 25,495 graded claims**
-  (2,038 main-collection records + 542 newly added records).
-- Wings: **I Civilisation 866 · II Discoveries 620 · III Ancient humans 217 ·
-  IV Tools & technology 244 · V Texts & scripts 243 · VI Unresolved 390**
-  (866 + 620 + 217 + 244 + 243 + 390 = 2,580).
-- Claim-count reconciliation: the per-record claim files sum to 25,489
-  (23,454 main collection + 2,035 newly added); the headline 25,495 adds the
+- **2,600 records · 25,555 graded claims**
+  (2,038 main-collection records + 562 newly added records).
+- Wings: **I Civilisation 875 · II Discoveries 624 · III Ancient humans 219 ·
+  IV Tools & technology 246 · V Texts & scripts 245 · VI Unresolved 391**
+  (875 + 624 + 219 + 246 + 245 + 391 = 2,600).
+- Claim-count reconciliation: the per-record claim files sum to 25,549
+  (23,454 main collection + 2,095 newly added); the headline 25,555 adds the
   6 merged-duplicate supplement claims preserved on the Afanasievo record.
   Both numbers are shown so neither has to be taken on trust.
 - Photographs in the swipe deck: 1,909. Texts: 10,877 reader items
@@ -184,3 +184,19 @@ v327 benchmark layer (31 Dec 2026): Today in Deep Time daily prediction discover
 - `assets/rm-eba4fe0a9d6c.webp`
 - `assets/rm-f514fdf52fa9.webp`
 - `assets/singa-cranium-fig2-1985.webp`
+
+## v386 (2 January 2027)
+
+- Cuneiform deep-link (`#/cuneiform`, `#/cuneiform/<id>`) works cold; slim
+  index + hashed detail shards; null-skeleton counts, single data manifest.
+- 18 exact cuneiform tablet photographs (17 hi-res with natural-resolution
+  tile pyramids for loupe/pinch, no distortion, zoom capped at natural
+  pixels) + 11 honest plates. Enuma Elish IV and Nergal/Ereshkigal EA 357
+  (British Museum part only) filled from public-domain plates.
+- Continuous scroll reader for texts/tablets; duplicate bars/captions,
+  ghosting and right-column bleed fixed; white-button contrast tokens;
+  self-hosted Noto Sans Cuneiform (OFL) subset.
+- 20 new global records / 60 graded claims (9 exact lawful photographs,
+  11 honest plates, all pin-null), 643 relationship retypes
+  (mentions_in_atlas list-only, member_of_taxon), 10 claim grade/statement
+  caps, SEO record pages 300. AI audit, not peer review.

@@ -77,7 +77,7 @@ function doorHtml(){
  var n=deckTablets();
  return '<img src="'+HERO+'" alt="Gilgamesh cuneiform tablet photograph">'
   +'<span><b>Cuneiform Tablets</b><small data-v385-door-count>'
-  +"29 exact tablet entries (16 photographed) · 9,656 cuneiform texts · swipe, tap to inspect, read transliteration + translation"
+  +"29 exact tablet entries (18 photographed) · 9,656 cuneiform texts · swipe, tap to inspect, read transliteration + translation"
   +'</small></span><span class="go" aria-hidden="true">›</span>';
 }
 function makeDoor(cls){
@@ -132,7 +132,7 @@ function doors(){
  /* refresh counts once the deck knows them (never 0) */
  Array.prototype.forEach.call(
    document.querySelectorAll("[data-v385-door-count]"), function(el){
-     el.textContent="29 exact tablet entries (16 photographed) · 9,656 cuneiform texts · swipe, tap to inspect, read transliteration + translation";
+     el.textContent="29 exact tablet entries (18 photographed) · 9,656 cuneiform texts · swipe, tap to inspect, read transliteration + translation";
    });
 }
 
@@ -193,7 +193,7 @@ function countsHtml(){
   +cell(c.full,"tablets with their lines held here")
   +cell(c.total,"cuneiform texts in the app in total")
   +'</div>'
-  +'<p class="v385-note">Exact cuneiform tablet entries below: 29 — 16 with the exact tablet photographed, 13 honest no-photo plates; 21 further tablet photos are excluded (non-commercial licence or missing file) and never shown. Of the '+fmt(c.full)+' tablets with lines held here, '
+  +'<p class="v385-note">Exact cuneiform tablet entries below: 29 — 18 with the exact tablet photographed, 11 honest no-photo plates; 21 further tablet photos are excluded (non-commercial licence or missing file) and never shown. Of the '+fmt(c.full)+' tablets with lines held here, '
   +fmt(c.withTransliteration)+' carry a transliteration and '+fmt(c.withTranslation)
   +' carry English (human, public-domain, provisional or automated — labelled on every tablet, never dressed up). '
   +fmt(c.withGloss)+' carry a word-by-word gloss. The rest are honest catalogue gaps: '
