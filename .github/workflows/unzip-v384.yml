@@ -1,0 +1,30 @@
+name: unzip-v384
+on:
+  push:
+    branches: [swarm-v384]
+    paths: ['.github/workflows/unzip-v384.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: swarm-v384
+      - name: Download v384 discovery data, extract, commit
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o /tmp/discovery-v384.zip 'https://muse.ai/files/1170803622782109/1103184342787407/910vis9uc0ar71t1fz08c4sv/discovery-v384.zip'
+          echo '7bfa4c92ba3500b494556fda40f18af2c21c2691d0469b82ae4bcbc42bfad68c  /tmp/discovery-v384.zip' | sha256sum -c -
+          unzip -o -q /tmp/discovery-v384.zip -d .
+          echo '7eb8704e389c5ba7b9da8d0911a4cc56a49c488ecafa5afc350cd3570cd1a6bf  assets/data/atlas-records-discovery.json' | sha256sum -c -
+          grep -m2 'v5.22.0-v384' VERSION.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/atlas-records-discovery.json
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo 'No changes to commit'; exit 1; fi
+          git commit -m 'Atlas v384 discovery data'
+          git push origin HEAD:swarm-v384
