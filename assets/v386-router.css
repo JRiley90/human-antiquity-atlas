@@ -1,0 +1,144 @@
+/* v386 Lane A patch CSS — load in <head> with v386-router.js.
+   Overlay sizing/discipline, null-count skeleton, gesture lock.
+   No visual redesign: colours and layout stay v385's. */
+
+/* --- overlays: full dynamic viewport height, contained overscroll ---
+   100dvh tracks the mobile URL bar collapsing/expanding; 100vh first
+   as the fallback for older engines. */
+#v385-cuneiform,
+#v383-deck,
+#v383-insp,
+#v383-reader {
+  /* inset-driven full viewport (100dvh): height:100dvh alone left the
+     bottom nav bleeding under the section in emulation evidence, so
+     top/bottom pin the overlay and dvh is the minimum. */
+  top: 0; bottom: 0; left: 0; right: 0;
+  height: auto;
+  min-height: 100dvh;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+#v385-cuneiform {
+  /* one-finger vertical scroll inside the section; pinch belongs to the
+     inspector, horizontal rail swipe stays native */
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+#v385-cuneiform .v385-bar {
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+#v385-cuneiform .v385-rail {
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+#v385-cuneiform .v385-plate { scroll-snap-align: start; }
+
+/* --- modal open: background cannot scroll or be reached --- */
+html.v386-modal-open,
+html.v386-modal-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* --- null-count skeleton: a count that is not known yet reads as a
+   shimmering placeholder, never as 0 --- */
+.v386-skeleton {
+  position: relative;
+  color: transparent !important;
+  min-width: 2ch;
+}
+.v386-skeleton::after {
+  content: "…";
+  position: absolute;
+  inset: 0 auto auto 0;
+  color: #E8DCC2;
+  animation: v386-pulse 1.1s ease-in-out infinite;
+}
+p.v386-skeleton {
+  color: #E8DCC2 !important;
+  animation: v386-pulse 1.1s ease-in-out infinite;
+}
+p.v386-skeleton::after { content: none; }
+@keyframes v386-pulse {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v386-skeleton::after, p.v386-skeleton { animation: none; }
+}
+
+/* --- gesture lock: while two fingers are down on the inspector, the
+   stage owns every pointer; nothing scrolls, selects or clicks through --- */
+#v383-insp.v386-gesture-lock .stage,
+#v383-insp .stage {
+  touch-action: none;
+}
+#v383-insp.v386-gesture-lock {
+  user-select: none;
+  -webkit-user-select: none;
+}
+#v383-insp.v386-gesture-lock .bar,
+#v383-insp.v386-gesture-lock .plaque {
+  pointer-events: none;
+}
+
+/* --- focus visibility inside overlays (keyboard / switch users) --- */
+#v385-cuneiform button:focus-visible,
+#v383-deck button:focus-visible,
+#v383-insp button:focus-visible,
+#v383-reader button:focus-visible,
+.v385-door:focus-visible,
+.v385-alldoor:focus-visible {
+  outline: 3px solid #E8B34B;
+  outline-offset: 2px;
+}
+
+/* --- door prefetch affordance: no layout shift when counts settle --- */
+.v385-door small { min-height: 1.2em; }
+
+/* --- true hi-res tile loupe (Jake video P0) ---
+   Tiles render at natural resolution, aspect locked by explicit w/h;
+   smooth resampling only, never pixelated, never stretched. */
+.v385-lens { overflow: hidden; border-radius: 50%; isolation: isolate; }
+.v386-tile-layer {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 50%;
+  background: #14100A; pointer-events: none;
+}
+.v386-tile {
+  position: absolute; max-width: none; object-fit: fill;
+  image-rendering: auto; -webkit-user-drag: none; user-select: none;
+}
+#v383-insp #v383-icard img { image-rendering: auto; }
+
+/* --- duplicate zoom bars / captions, overlay bleed ---
+   One zoom bar anchored inside the stage; captions contained in the
+   plaque below the stage, never bleeding over the picture. */
+#v383-insp .stage, #v383-deck .stage { overflow: hidden; isolation: isolate; }
+#v383-insp .v385-zoombar {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 10px; z-index: 7; display: flex; align-items: center; gap: 6px;
+  background: rgba(23,18,8,.92); border: 1px solid rgba(201,151,63,.65);
+  border-radius: 999px; padding: 6px 8px; max-width: calc(100% - 16px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+#v383-insp .plaque, #v383-deck .plaque {
+  position: relative; z-index: 5; flex: none;
+  max-height: 30dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: #171208;
+}
+#v383-insp .plaque p, #v383-deck .plaque p {
+  display: block; -webkit-line-clamp: unset; overflow: visible;
+}
+
+/* --- counter / title truncation ---
+   Counter and zoom % never shrink or clip; the title ellipsises. */
+#v383-insp .bar, #v383-deck .bar { flex-wrap: wrap; }
+#v383-insp .bar b, #v383-deck .bar b {
+  flex: 1 1 120px; min-width: 0; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+#v383-dcount, .v385-pct {
+  flex: none; white-space: nowrap; overflow: visible;
+  font-variant-numeric: tabular-nums; min-width: 4ch; text-align: center;
+}
+#v383-insp .bar button, #v383-deck .bar button { flex: none; }

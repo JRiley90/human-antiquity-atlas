@@ -6,18 +6,18 @@
     {
      "offset": 0,
      "path": "assets/data/atlas-records-discovery.part001.json",
-     "sha256": "7a2f8fb41c6b94f9adfb242e7c573c04b08ebbbafdaad56823b4a449deaeeb4c",
+     "sha256": "849b5cedf41f8e10fb5e4d7e1422fb1d156f73b6c41a21c4439f2d0d9aef8714",
      "size": 4000000
     },
     {
      "offset": 4000000,
      "path": "assets/data/atlas-records-discovery.part002.json",
-     "sha256": "550a18d2927c137df41018191211127ab2126de36b527c36b2ae21fbcfedc74c",
-     "size": 2048409
+     "sha256": "715fc5bbaa8e6873aa4ebbfb6a3379aee445cd41d13fa57422116c9369a1298c",
+     "size": 2048740
     }
    ],
-   "sha256": "88a4f7c5fa3f7ed583be7120fffe5a29a1fd178648f0b7e55ea1f3287e925855",
-   "size": 6048409,
+   "sha256": "4fcb31675caf348edd0cbce9702aba73e0657605ef437bf46569b86b8d8bb480",
+   "size": 6048740,
    "type": "application/json"
   },
   "assets/data/atlas-sources.json": {
@@ -25,18 +25,18 @@
     {
      "offset": 0,
      "path": "assets/data/atlas-sources.part001.json",
-     "sha256": "8770d76b4072dab654284033b5994361a2b7aff0ea3839c28076abf7478bd939",
+     "sha256": "b6ba49f4a91e7b3dc04e50e27c0c7635357b1b89180b93f3b0d2f5541c84b1ed",
      "size": 4000000
     },
     {
      "offset": 4000000,
      "path": "assets/data/atlas-sources.part002.json",
-     "sha256": "4faf67a6b374cdb950ce4164efdda7702b5752739b55f100988218f73aaa0ac0",
-     "size": 2300557
+     "sha256": "48503ff7765811659b4a3373793879f407f2e324fcd6e09d1dd5c0e9c40e35a7",
+     "size": 2418763
     }
    ],
-   "sha256": "702bbed5f71f1d523578468d62e22b410d626244df9dc2b044d792944afe7bdd",
-   "size": 6300557,
+   "sha256": "f6e68f304da930f425e035c7b19745fd97cd7c422289d16dab7231903db51127",
+   "size": 6418763,
    "type": "application/json"
   }
  },

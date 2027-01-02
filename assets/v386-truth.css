@@ -1,0 +1,75 @@
+/* Atlas v386-truth — load LAST (end of <body>, after v385-fix.css).
+   Gemini Neon High audit e749a85a521acc95 lane E. No white-on-light anywhere:
+   every interactive surface pins bg + color + -webkit-text-fill-color together
+   from one token pair, so a later layer can never split them. */
+:root{
+  color-scheme:dark;
+  --v386-btn-bg:#241b10;        --v386-btn-fg:#fff8e8;   /* 13.9:1 */
+  --v386-btn-bg-hover:#332612;  --v386-btn-fg-hover:#fff8e8;
+  --v386-btn-border:#c9a45c;
+  --v386-badge-bg:#2a2114;      --v386-badge-fg:#f0d9a8; /* 10.4:1 */
+  --v386-danger-bg:#4a1414;     --v386-danger-fg:#ffe9e0;
+  --v386-scrim:linear-gradient(180deg,rgba(12,9,5,.55),rgba(12,9,5,.92));
+  --v386-scrim-solid:#171208;   --v386-on-scrim:#fff8e8;
+  --v386-focus:#ffd98a;
+  --v386-cun-font:"Noto Sans Cuneiform","Segoe UI Historic","Noto Sans Symbols 2",sans-serif;
+  --v386-translit-font:Georgia,"Palatino Linotype",serif;
+}
+/* appearance: kill native white button rendering (iOS/Android WebView default) */
+button,input[type=button],input[type=submit],select,.inspect-btn,.backbtn,
+.jump-pill,.chip,.tbtn,.v383-btn,.v383-more,.l14-btn,.l15-btn,.trust339-btn,
+.dtabs button,.spec-thumb,#d-inspect,#hcar-inspect,#v383-dinspect,#d-map,
+#d-tl,#d-star{
+  -webkit-appearance:none;appearance:none;
+  background:var(--v386-btn-bg)!important;background-image:none!important;
+  color:var(--v386-btn-fg)!important;-webkit-text-fill-color:var(--v386-btn-fg)!important;
+  border:1px solid var(--v386-btn-border);border-radius:999px;
+  min-height:44px;padding:.55rem 1rem;font:inherit;cursor:pointer;
+}
+button:hover,.inspect-btn:hover,.backbtn:hover,.jump-pill:hover,.chip:hover{
+  background:var(--v386-btn-bg-hover)!important;color:var(--v386-btn-fg-hover)!important;
+  -webkit-text-fill-color:var(--v386-btn-fg-hover)!important}
+#d-cite{background:var(--v386-danger-bg)!important;color:var(--v386-danger-fg)!important;
+  -webkit-text-fill-color:var(--v386-danger-fg)!important}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--v386-focus);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+/* badges / licence / grade pills: same token discipline, never white surface */
+.lic,.badge,.grade-pill,.fb-badge,.scope-badge,.spec-badge,.lab-compact-badge{
+  background:var(--v386-badge-bg)!important;background-image:none!important;
+  color:var(--v386-badge-fg)!important;-webkit-text-fill-color:var(--v386-badge-fg)!important;
+  border:1px solid var(--v386-btn-border);border-radius:999px;padding:.15rem .6rem}
+.badge.b-UNKNOWN{border-style:dotted}
+/* scrims: text/buttons over photos always sit on a dark scrim, never bare image */
+.v386-scrim,.lb-plaque,.sheet-panel,#more-sheet{
+  background:var(--v386-scrim-solid)!important;color:var(--v386-on-scrim)!important}
+.v386-photo-scrim{position:relative}
+.v386-photo-scrim::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;
+  background:var(--v386-scrim);pointer-events:none}
+.v386-photo-scrim>*{position:relative;z-index:1}
+@media (forced-colors:active){
+  button,.inspect-btn,.backbtn,.jump-pill,.chip,.badge,.lic{
+    forced-color-adjust:none;border:1px solid ButtonText}}
+/* ---- Cuneiform: line-locked transliteration / translation / provenance ---- */
+.cun-text{font-family:var(--v386-translit-font);color:var(--v386-on-scrim)}
+.cun-signs{font-family:var(--v386-cun-font);font-size:1.35rem;line-height:1.5;
+  letter-spacing:.04em;overflow-wrap:anywhere}
+.cun-line{display:grid;grid-template-columns:3.4rem 1fr;gap:.25rem .75rem;
+  padding:.7rem .8rem;border-bottom:1px solid rgba(201,164,92,.25);
+  background:#1c150c;border-radius:.6rem;margin-bottom:.5rem}
+.cun-line .cun-no{grid-row:1/span 4;color:var(--v386-badge-fg);font-weight:700;
+  font-variant-numeric:tabular-nums}
+.cun-translit{font-style:italic;overflow-wrap:anywhere}
+.cun-translation{overflow-wrap:anywhere}
+.cun-gloss{color:#d8c9a8;font-size:.88rem;overflow-wrap:anywhere}
+.cun-gap{color:#e8b4a0;font-style:italic} /* gap shown as gap, never filled */
+.cun-prov{font-size:.78rem;color:#cbbd9d;border-top:1px dotted rgba(201,164,92,.4);
+  padding-top:.35rem;overflow-wrap:anywhere}
+.cun-prov-missing{color:#ffb59d;font-weight:700}
+@media (max-width:480px){.cun-line{grid-template-columns:2.6rem 1fr;padding:.6rem}}
+.cun-line>*{grid-column:2}.cun-line>.cun-no{grid-column:1}
+
+/* v386 integrator: self-hosted cuneiform font (Noto Sans Cuneiform, OFL),
+   subset U+12000-1247F woff2; no hotlink, offline-safe. */
+@font-face{font-family:"Noto Sans Cuneiform";src:url("NotoSansCuneiform.woff2") format("woff2");
+  font-display:swap;unicode-range:U+12000-1247F;}

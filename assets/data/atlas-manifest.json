@@ -1,12 +1,12 @@
 {
- "build": "v5.23.0-v385",
+ "build": "v5.24.0-v386",
  "pack_version": "4.36.0",
  "generated": "2027-01-02",
- "records": 2580,
- "claims": 25495,
+ "records": 2600,
+ "claims": 25555,
  "sources": 7207,
  "relationships": 2277,
- "established_claims": 1949,
+ "established_claims": 1967,
  "media": {
   "core_media": 1249,
   "record_photos": 589,
@@ -66,30 +66,30 @@
   "cup-and-ring-marked-rocks -> cup-and-ring-marks"
  ],
  "overlay_newly_added": {
-  "records": 542,
-  "claims": 2035,
+  "records": 562,
+  "claims": 2095,
   "merged_duplicate_claims_on_afanasievo": 6,
-  "total_records": 2580,
+  "total_records": 2600,
   "wing_totals": {
-   "civilisation": 866,
-   "discovery": 620,
-   "humans": 217,
-   "technology": 244,
-   "texts": 243,
-   "unresolved": 390
+   "civilisation": 875,
+   "discovery": 624,
+   "humans": 219,
+   "technology": 246,
+   "texts": 245,
+   "unresolved": 391
   },
   "core_records": 2038,
   "plotted_pins": 861,
-  "no_pin": 1719,
-  "dated_records": 1267,
-  "note": "One truth v384: core 2,038 records / 23,454 claims + newly added 542 records / 2,035 claims + 6 merged-duplicate supplement claims on Afanasievo = 2,580 records / 25,495 graded claims. Wings 866+620+217+244+243+390=2,580. Plotted 861 + no-pin 1,719 = 2,580. Dated 1,267 + label-only 1,313 = 2,580."
+  "no_pin": 1739,
+  "dated_records": 1287,
+  "note": "One truth v386: core 2,038 records / 23,454 claims + newly added 562 records / 2,095 claims + 6 merged-duplicate supplement claims on Afanasievo = 2,600 records / 25,555 graded claims. Wings 875+624+219+246+245+391=2,600. Plotted 861 + no-pin 1,739 = 2,600 (20 global records pin-null HOLD). Dated 1,287 + label-only 1,313 = 2,600."
  },
  "claim_arithmetic": {
   "core_claims": 23454,
-  "newly_added_claims": 2035,
+  "newly_added_claims": 2095,
   "merged_duplicate_supplement_claims": 6,
-  "total_claims": 25495,
-  "equation": "23454 + 2035 + 6 = 25495"
+  "total_claims": 25555,
+  "equation": "23454 + 2095 + 6 = 25555"
  },
  "v384_assessment": {
   "locator_extensions_applied": 79,
@@ -172,5 +172,19 @@
    "atlas-records-discovery.json"
   ],
   "audit_label": "AI audit, not peer review; Muse self-audit as Jake"
+ },
+ "v386": {
+  "relationship_retype_rows": 643,
+  "claim_patch_rows": 10,
+  "seo_record_pages": 300,
+  "global_records_added": 20,
+  "global_claims_added": 60,
+  "global_photos_exact": 9,
+  "global_honest_plates": 11,
+  "cuneiform_exact_photographs": 18,
+  "cuneiform_honest_plates": 11,
+  "cuneiform_hires_images": 17,
+  "cuneiform_tiles": 632,
+  "audit_label": "AI audit, not peer review; Muse self-audit as Jake; Gemini audit parent leg"
  }
 }
